@@ -1,2 +1,39 @@
-# life-tree
-life tree
+# Life Tree
+
+Life Tree is a genealogy software project designed to record, manage, investigate and visualize genealogical information.
+
+## Development status
+
+Life Tree is in an early stage of development.
+
+The project is currently establishing its domain requirements, technical foundations and development processes.
+
+No production-ready application is available yet.
+
+## Project approach
+
+Life Tree is intended to be self-hosted.
+
+The repository provides the application source code, project documentation and, in the future, installation and configuration guidance.
+
+Privacy, security and responsible handling of genealogical information are fundamental project principles.
+
+## Documentation
+
+| Document | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Binding instructions for development agents |
+| [PROJECT.md](PROJECT.md) | Project goals and domain principles |
+| [TECHNICAL.md](TECHNICAL.md) | Technical foundations, decisions and findings |
+| [TODO.md](TODO.md) | Planned work and open investigations |
+| [HANDOFF.md](HANDOFF.md) | Development status and next work step |
+
+## Development
+
+Development follows the working rules defined in AGENTS.md.
+
+Active development takes place on the develop branch.
+
+## License
+
+See [LICENSE](LICENSE).

@@ -1,0 +1,75 @@
+# Life Tree – Technical Specification
+
+**Status:** Initial baseline – architecture and security investigations pending
+
+## 1. Confirmed technology foundations
+
+- Programming language: Python
+- Database management system: PostgreSQL
+
+No complete application architecture has been approved.
+
+## 2. Infrastructure
+
+The infrastructure follows the self-hosted operating model defined in PROJECT.md.
+
+Installation and configuration requirements will be documented as the technical foundations mature.
+
+## 3. Existing prototype
+
+The existing file source/lifetree/app.py serves as a technical connectivity experiment between Python and PostgreSQL.
+
+It does not establish a binding application architecture.
+
+The technologies and implementation patterns used by this experiment must not automatically be treated as approved architectural decisions.
+
+## 4. Security requirements
+
+The technical security concept must implement the privacy and trust requirements defined in PROJECT.md.
+
+Confirmed requirements:
+
+- Access restrictions must be enforced technically.
+- Private genealogical content must be protected through encryption.
+- The security architecture must prevent the installation operator from independently decrypting protected private genealogical content.
+- A general operator-controlled master decryption key is excluded.
+- Security requirements must not be weakened without explicit approval.
+
+The threat model, protected data scope, key management, authorization model and recovery procedures remain subject to investigation.
+
+No security architecture has been implemented or verified against these requirements.
+
+## 5. Searchability of encrypted information
+
+Encrypted genealogical information must remain meaningfully searchable using SQL-based queries in PostgreSQL.
+
+The required search operations, suitable cryptographic mechanisms and acceptable information leakage must be investigated.
+
+No specific searchable encryption technique or indexing mechanism has been approved.
+
+## 6. Development and testing environment
+
+A local test environment has been established by the project owner.
+
+Its configuration, installed components, database state and test results have not yet been comprehensively documented in the repository.
+
+The environment must be investigated before it becomes a binding technical reference.
+
+Real genealogical data used for private local investigations must not be committed to the public repository.
+
+## 7. Architecture status
+
+The following areas remain open:
+
+- Application architecture
+- Database schema and domain model
+- User identity and authentication
+- Authorization and access control
+- Encryption and key management
+- Searchability of encrypted information
+- Collaboration and information sharing
+- Recovery and succession mechanisms
+- Installation and deployment procedures
+- Automated testing
+
+Open investigations are tracked in TODO.md.
