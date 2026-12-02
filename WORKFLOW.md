@@ -58,6 +58,7 @@ Use an equivalent text format when interactive controls are unavailable. A separ
 | AGENTS.md | Project-independent working rules |
 | WORKFLOW.md | Project-specific working conventions |
 | PROJECT.md | Project goals and domain requirements |
+| GLOSSARY.md | Domain terminology and detailed domain principles |
 | TECHNICAL.md | Technical specifications, decisions and findings |
 | HANDOFF.md | Current work context and next concrete step |
 | TODO.md | Planned work and open investigations |

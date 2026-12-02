@@ -15,6 +15,8 @@ The process review is concluded by explicit owner approval of the three revised 
 
 The revised process is to be evaluated through practical use in B.4 rather than further theoretical refinement. See the [previous handoff](https://github.com/ChristianEngel19820128/life-tree/blob/a0a4fc0a92c43e34c1e3eb6944ca23b9363f1f13/HANDOFF.md) for prior acceptance results and the process-review history.
 
+B.4 is in progress. The glossary location and compact entry structure have been agreed. B.4.1 (persons and genealogical identity) has been confirmed and documented in [GLOSSARY.md](GLOSSARY.md), including intentional project-specific person representations, collaboration-only cross-project matching and consolidation of information without unifying person objects. Separate physical database tables remain a proposed implementation, not an approved architecture.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -23,8 +25,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4 – Consolidate the domain glossary and requirements.**
+**B.4.2 – Consolidate relationships, relationship types, relationship networks and family trees.**
 
-Use Chapter 10 of the knowledge transfer and the approved project specification as the primary basis. Apply the revised working rules in practice and address process issues only when justified.
+Use Chapter 10 of the knowledge transfer (especially F12–F14 and F16–F17) and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.

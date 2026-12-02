@@ -24,6 +24,7 @@ Privacy, security and responsible handling of genealogical information are funda
 |---|---|
 | [AGENTS.md](AGENTS.md) | Binding instructions for development agents |
 | [PROJECT.md](PROJECT.md) | Project goals and domain principles |
+| [GLOSSARY.md](GLOSSARY.md) | Domain terminology and detailed domain principles |
 | [TECHNICAL.md](TECHNICAL.md) | Technical foundations, decisions and findings |
 | [TODO.md](TODO.md) | Planned work and open investigations |
 | [HANDOFF.md](HANDOFF.md) | Development status and next work step |
