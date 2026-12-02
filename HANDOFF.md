@@ -2,113 +2,86 @@
 
 **Date:** 2026-12-02
 
-## 1. Getting started
+## 1. Working context
 
-Before beginning project work:
+- Repository: ChristianEngel19820128/life-tree
+- Development branch: `develop`
+- Reference branch: `main`
+- Working instructions: [AGENTS.md](AGENTS.md), version 1.1
+- Default authorization: READ-ONLY
 
-1. Read AGENTS.md.
-2. Verify the current repository and development branch.
-3. Establish access to the relevant project documents.
-4. Follow the context availability rules in AGENTS.md.
-5. Review the current work step in this document.
+Read the applicable working instructions and verify the actual repository state before continuing.
 
-The default authorization is READ-ONLY.
+Last verified revisions before this handoff update:
 
-## 2. Repository baseline
+- develop: `97bd7a090ecec6ead0df157053d019537fdac2a6`
+- main: `d005fd213f353b835608d408e92a31519143bd9f`
 
-Repository: ChristianEngel19820128/life-tree
+## 2. Current development status
 
-- Development branch: develop
-- Reference branch: main
-- Agent instructions: Version 1.1
+Phase A and work steps B.1–B.3 are complete.
 
-Last verified revisions after the initial merge and before this handoff commit:
+- B.1: Project knowledge inventory completed and accepted.
+- B.2: Confirmed decisions, hypotheses and open questions reconciled.
+- B.3: [PROJECT.md](PROJECT.md) consolidated, committed and accepted.
 
-- develop: d005fd213f353b835608d408e92a31519143bd9f
-- main: d005fd213f353b835608d408e92a31519143bd9f
+The consolidated knowledge from B.2 is preserved in Chapter 10 of the Space page Life Tree – Wissenstransfer, revision 14.
 
-These are historical verification references, not a declaration of the current branch heads.
+The historical concept archive remains available as a supplementary source.
 
-Always verify the actual repository state.
+## 3. Verification
 
-## 3. Completed work
+The project owner confirmed:
 
-Phase A – Working foundations is complete.
+- Working instructions across chat modes: 8/8.
+- Knowledge inventory B.1: 10/10.
+- Historical concept archive: 5/5.
+- B.2 content validation: 27/27.
+- B.2 final acceptance: 12/12.
+- Chapter 10 knowledge preservation: 6/6.
+- B.3 draft review: 12/12.
+- B.3 final acceptance: 8/8.
 
-The project has established:
+Commit `97bd7a0` was verified through repository inspection. PROJECT.md matched the approved draft. All other repository files, main and Space page revisions remained unchanged.
 
-- Approved general development rules.
-- Approved Space working rules.
-- A develop/main branch workflow.
-- Rules for context changes and limited source access.
-- Documentation responsibilities and language conventions.
-- The initial repository documentation structure, reviewed and verified.
-- The first approved reference state on main, established by an explicitly authorized fast-forward merge.
+No application or security tests were performed as part of the knowledge consolidation.
 
-## 4. Verification results
+## 4. Current investigation – Development process review
 
-Repository changes establishing AGENTS.md versions 1.0 and 1.1 were verified through repository inspection.
+Before continuing with B.4, review the effectiveness and proportionality of the existing development process.
 
-The project owner subsequently tested the working instructions in a normal chat and a Work chat within the Life Tree Space.
+The project owner raised the following concerns:
 
-Reported result: 8 of 8 test points confirmed.
+- Administrative effort and quality assurance must remain proportionate to their benefits.
+- Working rules should remain lean and have a flat hierarchy.
+- Creative exploration should not be restricted by unnecessary formal procedures.
+- General agent instructions should be reusable across projects.
+- Project-specific and workspace-specific rules should be separated from general instructions.
+- Specifications must remain separate from working rules.
+- Agents should identify disproportionate effort and risks to development progress.
+- Context limits and unexpected chat interruptions should trigger a process review.
+- Handoff information must remain sufficiently current for an unexpected context change.
 
-Both tested environments were reported to have read the working instructions.
+These concerns provide the direction for the current review. No revised working rules have been approved yet.
 
-Long-term compliance with these instructions has not been verified.
+Review AGENTS.md and the supplementary workspace rules against these concerns. Prepare focused proposals before requesting approval for any changes.
 
-The initial documentation baseline (commit 108820557165d3bdd1ecc51659aa1085e2286695) was verified through repository inspection. All six approved files (README.md, PROJECT.md, TECHNICAL.md, TODO.md, HANDOFF.md and .gitignore) matched their approved contents exactly. README.md link targets were present, and AGENTS.md, LICENSE, .gitattributes and the existing Python source were unchanged. Only the six approved files were changed; main remained unchanged.
+## 5. Remaining limitations
 
-The project owner explicitly approved the fast-forward merge of develop into main at commit d005fd213f353b835608d408e92a31519143bd9f. Before the merge, develop was four commits ahead of main and zero commits behind. The comparison contained only the seven approved documentation and repository configuration files. The merge was performed without force or an additional merge commit. Subsequent repository inspection confirmed that both branches pointed to the approved revision and the full documentation structure was present. The existing Python source remained unchanged.
+- The complete historical development conversation is unavailable.
+- The detailed domain specification remains incomplete.
+- The existing Python experiment does not establish a binding application architecture.
+- The local test environment requires practical investigation.
+- The security architecture and the combined feasibility of encryption and SQL-based searchability remain unverified.
 
-This handoff update is committed to develop only; main remains the approved initial reference state.
+## 6. Next development step
 
-No application or security tests, or practical tests of .gitignore behavior, were performed as part of this documentation work.
+After the development process review and any approved adjustments, continue with:
 
-## 5. Authoritative specifications
+**B.4 – Consolidate the domain glossary and requirements.**
 
-- Project goals and domain principles: PROJECT.md
-- Technical requirements and decisions: TECHNICAL.md
-- Working rules: AGENTS.md
-- Planned work: TODO.md
+Use Chapter 10 of the knowledge transfer and the approved project specification as the primary basis for this work.
 
-The initial project and technical specifications are incomplete and require knowledge consolidation.
+Further development tasks are tracked in [TODO.md](TODO.md).
 
-## 6. Known limitations
-
-The previous chat could access the GitHub repository but could not directly inspect the Space pages.
-
-The reason for this limitation has not been established.
-
-Existing domain investigations have not yet been fully reconciled with the repository documentation.
-
-The existing Python connectivity experiment is not a binding application architecture.
-
-## 7. Next work step
-
-**B.1 – Inventory existing project knowledge in the Space.**
-
-Phase A and the initial repository baseline are complete. Begin Phase B with the read-only inventory described in section 8. Verify the actual branch state and source availability before proceeding. No further merge is authorized by this handoff.
-
-## 8. Current investigation – B.1
-
-Inventory the existing Life Tree Space pages.
-
-Identify:
-
-- Available pages and their purpose.
-- Previously documented domain investigations.
-- Explicitly confirmed decisions.
-- Hypotheses and proposed solutions.
-- Open questions.
-- Contradictions and documentation gaps.
-- Domain glossary status.
-- Documented technical foundations.
-
-Identify the source of each relevant finding.
-
-Distinguish information actually read from independent conclusions.
-
-Do not establish new domain or technical decisions during this inventory.
-
-No repository or Space modifications are authorized by this handoff.
+No implementation, publication, merge or further documentation change is authorized by this handoff.

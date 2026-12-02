@@ -27,9 +27,9 @@ The current concrete work step is defined in HANDOFF.md.
 
 ## Phase B – Knowledge consolidation
 
-- [ ] B.1 – Inventory existing project knowledge in the Space.
-- [ ] B.2 – Reconcile confirmed decisions, hypotheses and open questions.
-- [ ] B.3 – Consolidate PROJECT.md.
+- [x] B.1 – Inventory existing project knowledge in the Space.
+- [x] B.2 – Reconcile confirmed decisions, hypotheses and open questions.
+- [x] B.3 – Consolidate PROJECT.md.
 - [ ] B.4 – Consolidate the domain glossary and requirements.
 - [ ] B.5 – Consolidate TECHNICAL.md.
 - [ ] B.6 – Update TODO.md and HANDOFF.md.
