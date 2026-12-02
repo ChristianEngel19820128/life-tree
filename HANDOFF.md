@@ -66,6 +66,20 @@ These concerns provide the direction for the current review. No revised working 
 
 Review AGENTS.md and the supplementary workspace rules against these concerns. Prepare focused proposals before requesting approval for any changes.
 
+### Agreed direction of the process review
+
+- AGENTS.md will serve as a lean, project-independent foundation.
+- WORKFLOW.md will contain project-specific working conventions and references to supplementary workspace rules.
+- Working rules and specifications must remain separate.
+- Quality assurance and documentation effort should be proportionate to risk and complexity.
+- During continuous development, an interval of approximately 10–20 minutes between commits serves as an empirical reference, not a mandatory target.
+- Agents should identify disproportionate administrative effort and context-related risks early.
+- Handoff information should remain current throughout development.
+
+The next concrete step is to prepare and jointly review a streamlined AGENTS.md and the corresponding WORKFLOW.md, including the necessary adjustments to existing workspace rules.
+
+No revised working rules have been approved for implementation yet.
+
 ## 5. Remaining limitations
 
 - The complete historical development conversation is unavailable.
