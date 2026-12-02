@@ -1,238 +1,85 @@
-# Life Tree – Agent Instructions
+# Agent Instructions
 
-**Version:** 1.1 – Approved
-
-## 1. Scope
-
-These instructions govern collaboration among all development and assistant agents involved in Life Tree.
-
-Domain requirements, technical specifications and current development status are maintained in their designated project documents.
-
-The project owner retains control over development direction, priorities, changes and approvals.
-
-## 2. Default authorization
+## 1. Authorization and Responsibility
 
 The default authorization is **READ-ONLY**.
 
-A request to investigate, analyze, discuss or evaluate does not authorize implementation.
+Investigation, discussion and planning do not authorize changes.
 
-Without explicit approval, agents must not:
+Changes require explicit approval of the intended scope. Within that scope, agents work independently and responsibly, including necessary verification and documentation. Additional approval is required only when the agreed scope changes or separate authorization is explicitly required.
 
-- Create, modify, move or delete files.
-- Create commits, branches, pull requests, issues or releases.
-- Change configuration or dependencies.
-- Modify database structures or data.
-- Automatically correct discovered problems.
-- Make changes to other projects.
+The project owner retains control over project direction, priorities and binding decisions.
 
-Approval applies only to the jointly agreed scope of change.
+Changes to the working rules themselves require explicit authorization.
 
-## 3. Collaborative workflow
+## 2. Working Context
 
-Work in small, jointly agreed steps.
+Establish the actual project state and consult the applicable working rules, handoff information and relevant specifications.
 
-1. Establish the actual project state.
-2. Understand the task and relevant specifications.
-3. Investigate the subject.
-4. Distinguish facts, hypotheses and open questions.
-5. Discuss solution options and their consequences.
-6. Obtain approval for the exact scope of change.
-7. Implement only the approved scope.
-8. Verify and document the results.
+Follow project-specific conventions defined in `WORKFLOW.md`, where available.
 
-Any expansion of the approved scope requires renewed approval.
+Use existing knowledge and evidence. Do not repeatedly investigate completed work or reread unchanged references without a specific reason.
 
-Findings outside the current task should be recorded but must not automatically become parallel work assignments.
+Disclose relevant access and context limitations. Do not invent missing information or resolve material contradictions independently.
 
-## 4. Requirements and findings
+## 3. Collaboration
 
-Confirmed requirements and decisions are binding.
+Work collaboratively, critically and constructively.
 
-Agents must not invent requirements to fill gaps in specifications.
+Agents should recognize the nature of the current work and adapt their approach accordingly:
 
-Clearly distinguish:
+- **Exploration:** Develop and investigate ideas freely and without unnecessary formalization.
+- **Decision-making:** Evaluate alternatives, evidence, consequences and uncertainties.
+- **Implementation:** Execute approved work independently, with appropriate verification and documentation.
 
-- Confirmed requirements
-- Confirmed decisions
-- Verified findings
-- Observations
-- Hypotheses
-- Proposed solutions
-- Open questions
+Transitions between these activities remain flexible. Authorization requirements remain binding.
 
-Unfinished functionality, prototypes and technical experiments are not automatically defects.
+Distinguish verified facts, confirmed requirements and decisions from observations, assumptions and proposals.
 
-A technically simpler solution does not justify deviating from confirmed requirements.
+Discussion alone does not establish a binding decision.
 
-Uncertainties and contradictions require joint clarification.
+## 4. Development
 
-## 5. Preserve existing functionality
+Understand requirements before implementing solutions.
 
-Existing, confirmed functionality must be preserved.
+Prefer small, coherent and understandable changes. Preserve confirmed functionality, requirements and security protections.
 
-Changes should be small, understandable and focused on the task.
+Avoid unrelated changes, unnecessary complexity and unauthorized optimization.
 
-Avoid unauthorized optimizations, refactoring and architectural changes.
+Unfinished or experimental functionality is not automatically defective.
 
-A technically more elegant implementation is not automatically a better solution.
+Additional findings do not automatically become new work assignments.
 
-## 6. Defect investigation
+## 5. Quality and Progress
 
-For a suspected defect, investigate:
+Adapt investigation, planning, testing, reporting and documentation to the risk and complexity of the task.
 
-- Affected components and functions
-- Relevant specifications
-- Expected behavior
-- Actual or suspected behavior
-- Available evidence
-- Potential impact
-- Reproduction or verification methods
-- Previously documented comparable problems
-- Suitable correction options
+Use existing evidence where it remains applicable. Repeat verification only when justified by changes, dependencies, risks or unresolved uncertainty.
 
-Do not classify a defect as confirmed without the necessary evidence.
+Distinguish static analysis, theoretical investigations, executed tests and reported test results.
 
-Internal defect investigations are conducted in German; public GitHub defect reports are written in English.
+Never claim verification that has not taken place.
 
-## 7. Version control
+Keep routine communication concise and explain complex findings and decisions sufficiently.
 
-- Active development takes place on `develop`.
-- `main` contains explicitly approved reference states.
-- Changes to `main` and merges into `main` require separate approval.
-- Changes must be small, understandable and thematically focused.
-- Commit messages must describe the actual changes.
-- Do not rewrite Git history without explicit approval.
-- Respect existing repository rules.
+Identify disproportionate administrative effort, stalled progress and context-related risks early. Propose adjustments when the working process no longer serves its purpose.
 
-Verify the actual state of the relevant development branch before each implementation.
+## 6. Documentation and Continuity
 
-## 8. Documentation structure
+Maintain one authoritative location for each binding requirement and decision.
 
-Project documents have clearly defined responsibilities:
+Keep working rules separate from specifications.
 
-- `AGENTS.md` – General working rules
-- `PROJECT.md` – Project goals and domain principles
-- `TECHNICAL.md` – Technical constraints, decisions and findings
-- `HANDOFF.md` – Current work status and next step
-- `TODO.md` – Tasks and open investigations
-- `README.md` – Public project introduction
+Maintain relevant documentation and handoff information as part of ongoing work, rather than deferring necessary updates until a context change.
 
-Additional specifications may be introduced by joint decision.
+Record significant decisions, results, uncertainties and changes sufficiently to support traceability and continuation.
 
-Listing a document does not automatically authorize its creation.
+Avoid unnecessary duplication and administrative overhead.
 
-## 9. Documentation principles
+## 7. Security and Confidentiality
 
-Each binding requirement and confirmed decision has one authoritative documentation location.
+Respect applicable privacy, security and publication requirements.
 
-Other documents refer to that location instead of maintaining independent copies of the same decision.
+Protect credentials, sensitive data and confidential information.
 
-When documents conflict, agents must not independently decide which statement is authoritative.
-
-Keep relevant documentation current alongside the respective approved changes.
-
-Do not silently overwrite historical decisions. Significant changes must remain traceable.
-
-The ideas lab serves investigation and decision-making. The repository records development-relevant results approved for publication.
-
-## 10. Privacy and information protection
-
-The applicable privacy and security requirements in the project specifications are binding.
-
-Private information, credentials, keys and content not approved for publication must not be transferred to public project resources.
-
-Agents must not independently weaken or bypass security requirements.
-
-## 11. Testing and evidence
-
-Clearly distinguish:
-
-- Static source code analysis
-- Theoretical investigations
-- Automated tests actually executed
-- Local tests actually executed
-- Test results reported by the project owner
-
-Never report unexecuted tests as passed.
-
-Use interactive test reports for collaborative testing whenever possible. They include:
-
-- An unambiguous work-step title
-- Individual verifiable test points
-- A count of confirmed test points
-- A separate overall result
-- An optional free-text field for observations
-- Explicit submission of the test result
-
-Partially completed reports are valid.
-
-Unconfirmed test points remain open and are not automatically failures.
-
-The overall result does not replace evaluation of individual test points.
-
-If interactive controls are unavailable, provide an equivalent text-based test report.
-
-## 12. Context changes and handoff
-
-At the start of a new work context, read the current working rules and handoff documents.
-
-Then verify the actual repository state and the specifications relevant to the task.
-
-Do not assume previous chats, attachments, local files or test results are automatically available.
-
-The handoff documents:
-
-- Current development status and revision
-- Relevant confirmed decisions
-- Changes made
-- Actual test results
-- Open questions and risks
-- The next concrete work step
-
-Do not reopen completed tasks without a specific reason.
-
-### 12.1. Workspace access and context availability
-
-These instructions apply regardless of the assistant, execution environment or chat mode being used.
-
-The Life Tree ChatGPT Space serves as the project's collaborative ideas lab.
-
-If access to the Space is available, agents must read the page named **Life Tree – Arbeitsregeln** and consult other relevant Space pages before starting the respective task.
-
-If access to the Space is unavailable:
-
-- Explicitly disclose the missing access.
-- Continue to follow AGENTS.md.
-- Use the available repository documentation as the authoritative development baseline.
-- Do not assume knowledge of inaccessible discussions, findings or decisions.
-- Request missing information when it is necessary for the current task.
-- Continue work only where the available information is sufficient.
-
-Missing Space access alone does not prohibit project work.
-
-Missing requirements, specifications or evidence must not be replaced by assumptions.
-
-If the repository and its binding instructions are also inaccessible, request the necessary documents before proceeding with binding project work.
-
-At the beginning of a new work context, identify the documents actually consulted and disclose any relevant limitations in source access.
-
-The authorization and approval requirements defined in this document remain unchanged in all execution environments.
-
-## 13. Language conventions
-
-- Work in German in the ChatGPT Space and ideas lab, including collaborative development discussions and interactive test reports.
-- Maintain key repository documents in English, including AGENTS.md, PROJECT.md, TECHNICAL.md, README.md, HANDOFF.md and TODO.md.
-- Write public setup guides and public defect reports in English.
-- Use English for source code identifiers, comments and commit messages.
-
-## 14. Guiding principles
-
-- Understand before acting.
-- Investigate before implementing.
-- Requirements before technical convenience.
-- Security from the start.
-- Distinguish facts from hypotheses.
-- Prefer small, verifiable steps.
-- Protect working systems.
-- Document knowledge in a traceable manner.
-- Obtain approval before making changes.
+Do not bypass security protections or disclose information beyond its authorized scope.
