@@ -1,6 +1,6 @@
 # Life Tree – Agent Instructions
 
-**Version:** 1.0 – Approved
+**Version:** 1.1 – Approved
 
 ## 1. Scope
 
@@ -190,6 +190,33 @@ The handoff documents:
 - The next concrete work step
 
 Do not reopen completed tasks without a specific reason.
+
+### 12.1. Workspace access and context availability
+
+These instructions apply regardless of the assistant, execution environment or chat mode being used.
+
+The Life Tree ChatGPT Space serves as the project's collaborative ideas lab.
+
+If access to the Space is available, agents must read the page named **Life Tree – Arbeitsregeln** and consult other relevant Space pages before starting the respective task.
+
+If access to the Space is unavailable:
+
+- Explicitly disclose the missing access.
+- Continue to follow AGENTS.md.
+- Use the available repository documentation as the authoritative development baseline.
+- Do not assume knowledge of inaccessible discussions, findings or decisions.
+- Request missing information when it is necessary for the current task.
+- Continue work only where the available information is sufficient.
+
+Missing Space access alone does not prohibit project work.
+
+Missing requirements, specifications or evidence must not be replaced by assumptions.
+
+If the repository and its binding instructions are also inaccessible, request the necessary documents before proceeding with binding project work.
+
+At the beginning of a new work context, identify the documents actually consulted and disclose any relevant limitations in source access.
+
+The authorization and approval requirements defined in this document remain unchanged in all execution environments.
 
 ## 13. Language conventions
 
