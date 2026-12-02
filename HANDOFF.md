@@ -22,9 +22,9 @@ Repository: ChristianEngel19820128/life-tree
 - Reference branch: main
 - Agent instructions: Version 1.1
 
-Last verified revisions before preparation of the initial documentation baseline:
+Last verified revisions before the final handoff update:
 
-- develop: addf9648c6048fb42cb84a9f41d826f7dc46680f
+- develop: 108820557165d3bdd1ecc51659aa1085e2286695
 - main: 21dc170bc0d9d2c67c281e8d60b9fddc83ced0b1
 
 These are historical verification references, not a declaration of the current branch heads.
@@ -42,6 +42,7 @@ The project has established:
 - A develop/main branch workflow.
 - Rules for context changes and limited source access.
 - Documentation responsibilities and language conventions.
+- The initial repository documentation structure, reviewed and verified.
 
 ## 4. Verification results
 
@@ -55,7 +56,9 @@ Both tested environments were reported to have read the working instructions.
 
 Long-term compliance with these instructions has not been verified.
 
-No application or security tests were performed as part of this documentation work.
+The initial documentation baseline (commit 108820557165d3bdd1ecc51659aa1085e2286695) was verified through repository inspection. All six approved files (README.md, PROJECT.md, TECHNICAL.md, TODO.md, HANDOFF.md and .gitignore) matched their approved contents exactly. README.md link targets were present, and AGENTS.md, LICENSE, .gitattributes and the existing Python source were unchanged. Only the six approved files were changed; main remained unchanged.
+
+No application or security tests, or practical tests of .gitignore behavior, were performed as part of this documentation work.
 
 ## 5. Authoritative specifications
 
@@ -78,9 +81,9 @@ The existing Python connectivity experiment is not a binding application archite
 
 ## 7. Next work step
 
-**Complete the initial repository documentation baseline and obtain separate approval for its merge into main.**
+**Pending: obtain separate approval for the initial merge of the verified documentation baseline into main and verify the resulting reference state.**
 
-After the initial reference state has been established, the next handoff must identify B.1 as the active work step.
+Once that merge is completed and verified, the active work step is B.1 – Inventory existing project knowledge in the Space (see section 8). Verify the actual branch state before proceeding. No merge is authorized by this handoff.
 
 ## 8. Subsequent investigation – B.1
 

@@ -20,8 +20,8 @@ The current concrete work step is defined in HANDOFF.md.
 
 ## Initial repository baseline
 
-- [ ] Establish the initial documentation structure.
-- [ ] Review and verify the documentation baseline.
+- [x] Establish the initial documentation structure.
+- [x] Review and verify the documentation baseline.
 - [ ] Obtain separate approval for the initial merge into main.
 - [ ] Establish the first reference state on main.
 
