@@ -22,10 +22,10 @@ Repository: ChristianEngel19820128/life-tree
 - Reference branch: main
 - Agent instructions: Version 1.1
 
-Last verified revisions before the final handoff update:
+Last verified revisions after the initial merge and before this handoff commit:
 
-- develop: 108820557165d3bdd1ecc51659aa1085e2286695
-- main: 21dc170bc0d9d2c67c281e8d60b9fddc83ced0b1
+- develop: d005fd213f353b835608d408e92a31519143bd9f
+- main: d005fd213f353b835608d408e92a31519143bd9f
 
 These are historical verification references, not a declaration of the current branch heads.
 
@@ -43,6 +43,7 @@ The project has established:
 - Rules for context changes and limited source access.
 - Documentation responsibilities and language conventions.
 - The initial repository documentation structure, reviewed and verified.
+- The first approved reference state on main, established by an explicitly authorized fast-forward merge.
 
 ## 4. Verification results
 
@@ -57,6 +58,10 @@ Both tested environments were reported to have read the working instructions.
 Long-term compliance with these instructions has not been verified.
 
 The initial documentation baseline (commit 108820557165d3bdd1ecc51659aa1085e2286695) was verified through repository inspection. All six approved files (README.md, PROJECT.md, TECHNICAL.md, TODO.md, HANDOFF.md and .gitignore) matched their approved contents exactly. README.md link targets were present, and AGENTS.md, LICENSE, .gitattributes and the existing Python source were unchanged. Only the six approved files were changed; main remained unchanged.
+
+The project owner explicitly approved the fast-forward merge of develop into main at commit d005fd213f353b835608d408e92a31519143bd9f. Before the merge, develop was four commits ahead of main and zero commits behind. The comparison contained only the seven approved documentation and repository configuration files. The merge was performed without force or an additional merge commit. Subsequent repository inspection confirmed that both branches pointed to the approved revision and the full documentation structure was present. The existing Python source remained unchanged.
+
+This handoff update is committed to develop only; main remains the approved initial reference state.
 
 No application or security tests, or practical tests of .gitignore behavior, were performed as part of this documentation work.
 
@@ -81,11 +86,11 @@ The existing Python connectivity experiment is not a binding application archite
 
 ## 7. Next work step
 
-**Pending: obtain separate approval for the initial merge of the verified documentation baseline into main and verify the resulting reference state.**
+**B.1 – Inventory existing project knowledge in the Space.**
 
-Once that merge is completed and verified, the active work step is B.1 – Inventory existing project knowledge in the Space (see section 8). Verify the actual branch state before proceeding. No merge is authorized by this handoff.
+Phase A and the initial repository baseline are complete. Begin Phase B with the read-only inventory described in section 8. Verify the actual branch state and source availability before proceeding. No further merge is authorized by this handoff.
 
-## 8. Subsequent investigation – B.1
+## 8. Current investigation – B.1
 
 Inventory the existing Life Tree Space pages.
 
