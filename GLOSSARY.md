@@ -12,9 +12,11 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Historical truth](#historical-truth)
 - [Information object](#information-object)
 - [Information value](#information-value)
+- [Participation](#participation)
 - [Person](#person)
 - [Person identity](#person-identity)
 - [Person relationship network](#person-relationship-network)
+- [Person–user association](#personuser-association)
 - [Preferred statement](#preferred-statement)
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
@@ -22,6 +24,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Source](#source)
 - [Source dependency](#source-dependency)
 - [Statement](#statement)
+- [User](#user)
 
 ## Persons and identity
 
@@ -177,3 +180,29 @@ The actual historical state of affairs, irrespective of how it is documented gen
 - **Principles:** Neither the existence of evidence nor a majority of agreeing statements automatically establishes historical truth.
 - **Distinction:** A [preferred statement](#preferred-statement) is not equivalent to historical truth.
 - **References:** F28, F30.
+
+## Users and participation
+
+### User
+
+An independent object representing an acting participant in the application.
+
+- **Principles:** A user is distinct from a genealogical person. Participation in a project requires an associated genealogical person within that project.
+- **Distinction:** Not every genealogical person is associated with a user.
+- **References:** F33–F36; B.4.5 clarification.
+
+### Participation
+
+Authorized involvement of a user in a genealogical project.
+
+- **Principles:** Every participating user has an associated genealogical person in the respective project. No family relationship to other persons is required. Participation and available activities are subject to applicable permissions. An existing genealogical person may be invited to participate.
+- **Open questions:** Invitation and onboarding procedures, permission assignment and participation lifecycle.
+- **References:** F35–F36; B.4.5 clarification.
+
+### Person–user association
+
+The connection between a user and the genealogical representation of that human being within the respective project.
+
+- **Principles:** The association is required for project participation but is not required for the existence of a genealogical person. An association alone does not grant specific permissions.
+- **Open questions:** Cardinality, identity verification, creation and association during invitations, incorrect associations and the handling of deceased users.
+- **References:** F33–F36; B.4.5 clarification.

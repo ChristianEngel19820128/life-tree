@@ -23,6 +23,8 @@ B.4.3 has been confirmed and consolidated in GLOSSARY.md. Distinct genealogical 
 
 B.4.4 has been confirmed and consolidated in GLOSSARY.md. Sources can be associated with statements and supplemented by specific source locations. Evidence is not defined as an additional object type at this stage. Source dependencies and the distinction between evidence, preferred statements and historical truth are documented. Detailed source associations and source management remain open.
 
+B.4.5 has been confirmed and consolidated in GLOSSARY.md. Every participating user must have an associated genealogical person in the respective project, without requiring a family relationship to other persons. Genealogical persons may exist without users, and an association alone does not grant specific permissions. Cardinality, invitations and authorization details remain open.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -31,8 +33,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4.5 – Consolidate users, participation and the association with genealogical persons.**
+**B.4.6 – Consolidate projects, project roles, responsibilities and succession.**
 
-Use Chapter 10 of the knowledge transfer (especially F33–F36), the person and identity definitions established in B.4.1, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
+Use Chapter 10 of the knowledge transfer (especially F11 and F37–F48), the participation definitions established in B.4.5, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
