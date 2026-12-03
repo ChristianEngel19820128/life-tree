@@ -29,6 +29,8 @@ B.5.4 is complete at the requirement-consolidation level. TECHNICAL.md section 5
 
 [BACKLOG.md](BACKLOG.md) was introduced by explicit owner approval to capture ideas and recollections outside the current work package. Its first two entries concern genealogical timelines and family migration, and light/dark interface themes with default automatic time-based switching and optional sunrise/sunset switching. Review at suitable work-package boundaries; no parallel implementation is authorized.
 
+B.5.5 is in progress. TECHNICAL.md sections 2 and 6 record the owner's confirmed scope of Python backend and PostgreSQL as the sole supported database system, manageable Windows/Linux self-hosting and simpler startup. The owner reports successful prior Windows testing with XAMPP and manual PowerShell startup of the Python application; local verification remains pending. Inspection of app.py at 4abb378 confirms the Flask/psycopg and inline HTML/CSS experiment. Standards-based browser frontend and visualization performance experiments remain candidates; optional 3D rendering must be assessed for smooth interaction if pursued. Prior game-development performance experience motivates benchmarking but is not a Life Tree test result. Proposed general development and testing principles remain to be accepted; the concrete toolchain, packaging and local inventory remain open.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -39,6 +41,6 @@ The complete historical development conversation is unavailable. Detailed domain
 
 **B.5.5 – Consolidate development and testing environment.**
 
-Use Chapter 10 of the knowledge transfer (especially F58–F66), TECHNICAL.md sections 1, 3 and 6, and the existing connectivity experiment. Distinguish the reported local environment and historical experiments from verified inventory and approved technology baselines. Consolidate development and testing requirements without claiming local verification. Continue with B.6 and B.7 after B.5.5; practical inventory and testing remain Phase C work.
+Review the proposed general development and testing principles in TECHNICAL.md section 6 with the owner and conclude B.5.5. The reported local environment, source inspection and platform/startup objectives have been recorded. Continue with B.6 and B.7 after B.5.5; practical inventory, toolchain selection and testing remain Phase C work.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.

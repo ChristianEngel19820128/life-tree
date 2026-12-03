@@ -25,9 +25,9 @@ The concrete version baseline, dependency selection, update procedures and compa
 
 ## 2. Application architecture and infrastructure
 
-Life Tree is a web-based application following the primary self-hosted operating model and intended usage defined in [PROJECT.md](PROJECT.md), sections 1–3. Python and PostgreSQL are the confirmed technology foundations. No centrally operated database service is assumed.
+Life Tree is a web-based application following the primary self-hosted operating model and intended usage defined in [PROJECT.md](PROJECT.md), sections 1–3. Python is the confirmed backend programming language and PostgreSQL is the sole database management system within the current project scope. Additional database adapters or alternative database backends are not planned. No centrally operated database service is assumed. A standards-based browser frontend using HTML, CSS and JavaScript is a candidate approach; specific frontend frameworks and rendering technologies remain open. AppGameKit is not planned as a Life Tree implementation dependency.
 
-Installation, configuration, updates and routine maintenance must remain manageable for the intended small private installations. Infrastructure complexity must be justified by the functional and security requirements, rather than assumed in advance.
+Installation, configuration, updates and routine maintenance must remain manageable for the intended small private installations. Windows and Linux are intended supported self-hosting platforms, with minimal platform-specific setup effort. A straightforward application startup and shutdown process is required; the concrete packaging, service management and installation mechanism remain open. Infrastructure complexity must be justified by the functional and security requirements, rather than assumed in advance.
 
 The distribution of responsibilities between browser, application server and database, the choice of web framework, deployment topology and component architecture remain open. These decisions must be guided by the domain requirements and the security and searchability requirements in sections 4–5. No concrete client-server architecture or framework is approved.
 
@@ -117,13 +117,27 @@ Evaluate query performance together with the number and scope of required decryp
 
 ## 6. Development and testing environment
 
-A local test environment has been established by the project owner.
+### Existing experiment and reported local environment
 
-Its configuration, installed components, database state and test results have not yet been comprehensively documented in the repository.
+The project owner reports that the original local test environment worked on Windows, using XAMPP and manual startup of the Python application through PowerShell. The setup was considered unnecessarily complicated for the intended use.
 
-The environment must be investigated before it becomes a binding technical reference.
+Inspection of source/lifetree/app.py at revision 4abb378 confirms a Flask-based Python experiment with psycopg, an inline HTML/CSS interface, and parameterized PostgreSQL queries for inserting and listing person names. This is source inspection, not a local execution or security verification. Flask, psycopg, XAMPP and the existing startup procedure are not binding choices merely because they were used in the experiment.
+
+Installed versions, dependencies, service configuration, database state and reproducible test results remain to be inventoried in Phase C before establishing an approved technical reference.
+
+### Development and installation objectives
+
+The future development and operating environments must support the maintainable, low-effort Windows and Linux installation and startup objectives in section 2. Compare packaging and startup approaches without assuming a particular web server, service manager or container technology.
+
+Proposed development and testing principles for consolidation include understandable source code, justified dependencies, documented and reproducible configuration, automated tests where appropriate, synthetic test datasets and incremental feasibility experiments. The detailed toolchain, test strategy and acceptance criteria remain open.
 
 Real genealogical data used for private local investigations must not be committed to the public repository.
+
+### Visualization performance
+
+If optional 3D family tree visualization is approved following investigation, interactive navigation should remain smooth on representative target devices for the supported graph sizes. Evaluate rendering performance, frame timing, responsiveness and memory use with representative synthetic genealogical networks. Concrete performance thresholds, device classes and rendering technology remain open.
+
+Prior performance experimentation in game development motivates investigating data layouts and access patterns, including flat indexed arrays compared with nested structures. These are benchmark candidates, not general performance guarantees or prescribed Life Tree data structures; results must be verified for the actual runtime and workload. No external game code or tools are required by this specification.
 
 ## 7. Architecture status
 
