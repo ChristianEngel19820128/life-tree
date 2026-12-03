@@ -6,7 +6,7 @@ Life Tree is a genealogy software project designed to record, manage, investigat
 
 Life Tree is in an early stage of development.
 
-The project is currently establishing its domain requirements, technical foundations and development processes.
+The initial consolidation of project requirements, technical foundations and development processes is complete. Detailed domain modeling, technical inventory and feasibility investigations remain ahead.
 
 No production-ready application is available yet.
 
@@ -23,10 +23,12 @@ Privacy, security and responsible handling of genealogical information are funda
 | Document | Purpose |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Binding instructions for development agents |
+| [WORKFLOW.md](WORKFLOW.md) | Project-specific working conventions |
 | [PROJECT.md](PROJECT.md) | Project goals and domain principles |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terminology and detailed domain principles |
 | [TECHNICAL.md](TECHNICAL.md) | Technical foundations, decisions and findings |
 | [TODO.md](TODO.md) | Planned work and open investigations |
+| [BACKLOG.md](BACKLOG.md) | Temporarily captured ideas and questions |
 | [HANDOFF.md](HANDOFF.md) | Development status and next work step |
 
 ## Development

@@ -33,7 +33,7 @@ The current concrete work step is defined in HANDOFF.md.
 - [x] B.4 – Consolidate the domain glossary and requirements.
 - [x] B.5 – Consolidate TECHNICAL.md.
 - [x] B.6 – Update TODO.md and HANDOFF.md.
-- [ ] B.7 – Review the consolidated project foundations.
+- [x] B.7 – Review the consolidated project foundations.
 
 ## Phase C – Technical inventory
 
