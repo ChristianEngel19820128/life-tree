@@ -21,6 +21,8 @@ B.4.2 has been consolidated in the glossary, including relationships as independ
 
 B.4.3 has been confirmed and consolidated in GLOSSARY.md. Distinct genealogical matters retain independent information objects even when their values match; statements concerning the same matter may reference a common information object when their contents agree. Corrections must not unintentionally affect other matters. Independently originated statements remain distinguishable, and statement content is not defined as an additional object type at this stage. Property and source allocation, correction and versioning remain open.
 
+B.4.4 has been confirmed and consolidated in GLOSSARY.md. Sources can be associated with statements and supplemented by specific source locations. Evidence is not defined as an additional object type at this stage. Source dependencies and the distinction between evidence, preferred statements and historical truth are documented. Detailed source associations and source management remain open.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -29,8 +31,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4.4 – Consolidate sources, evidence and historical truth.**
+**B.4.5 – Consolidate users, participation and the association with genealogical persons.**
 
-Use Chapter 10 of the knowledge transfer (especially F23–F30), the relationship and statement definitions established in B.4.2–B.4.3, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
+Use Chapter 10 of the knowledge transfer (especially F33–F36), the person and identity definitions established in B.4.1, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.

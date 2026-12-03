@@ -6,8 +6,10 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 
 - [Derived relationship](#derived-relationship)
 - [Directly recorded relationship](#directly-recorded-relationship)
+- [Evidence](#evidence)
 - [Family tree](#family-tree)
 - [Genealogical information network](#genealogical-information-network)
+- [Historical truth](#historical-truth)
 - [Information object](#information-object)
 - [Information value](#information-value)
 - [Person](#person)
@@ -17,6 +19,8 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
 - [Relationship type](#relationship-type)
+- [Source](#source)
+- [Source dependency](#source-dependency)
 - [Statement](#statement)
 
 ## Persons and identity
@@ -139,3 +143,37 @@ A statement selected as authoritative for a genealogical matter by appropriately
 - **Principles:** Competing statements remain preserved and visible subject to applicable permissions. The selection may be accompanied by a reason.
 - **Distinction:** Selecting a preferred statement does not establish historical truth.
 - **References:** F22, F32.
+
+## Sources and evidence
+
+### Source
+
+The identifiable origin of genealogical information.
+
+- **Principles:** A source may be associated with multiple statements, and a statement may have multiple sources. Statements without sources are permitted but must be identifiable as such.
+- **Open questions:** Source types, storage, identification and access rights.
+- **References:** F23–F27.
+
+### Evidence
+
+Source-related information that supports or challenges a genealogical statement.
+
+- **Principles:** A source association may be specified more precisely by identifying the relevant location within the source.
+- **Distinction:** Evidence is not defined as an additional independent object type at this stage.
+- **References:** F23–F28; B.4.4 clarification.
+
+### Source dependency
+
+A substantive or historical dependency of one source on another source.
+
+- **Principles:** Sources that agree do not necessarily constitute independent evidence.
+- **Open questions:** Recording and representation of source dependencies.
+- **Reference:** F29.
+
+### Historical truth
+
+The actual historical state of affairs, irrespective of how it is documented genealogically.
+
+- **Principles:** Neither the existence of evidence nor a majority of agreeing statements automatically establishes historical truth.
+- **Distinction:** A [preferred statement](#preferred-statement) is not equivalent to historical truth.
+- **References:** F28, F30.
