@@ -97,9 +97,17 @@ Year-based candidate selection is sufficient for date and date-range searches. E
 
 Investigate keyed year tokens as a candidate mechanism for SQL-based selection, including the cost of long ranges, handling of incomplete or uncertain dates and date intervals, and the risk of leaking temporal patterns. Candidate selection must not silently exclude relevant records merely because their dates are incomplete or uncertain; the intended matching semantics remain to be clarified. No specific temporal index is approved.
 
+### Combined search
+
+Investigate combined search criteria through a single search field accepting multiple space-separated terms. The owner reports successful prior practical experience with complex searches over encrypted datasets using the bounded-prefix hash-index approach. This experience motivates investigation but does not establish Life Tree performance or security properties.
+
+The search interface should remain simple while the underlying query logic can combine several authorized information values and types associated with a person. Determine the achievable scope experimentally rather than restricting it in advance to simple conjunctions. Term interpretation, field assignment, Boolean operators, phrase handling and any advanced filter interface remain open.
+
+Evaluate correctness against a reference result set, selectivity and candidate counts, necessary decryptions, response times, database query plans, index overhead and information leakage across representative synthetic datasets and query combinations. Matching criteria must apply to the intended person or other target object; unrelated objects or restricted information must not create visible matches. Test the limitations of disjunction and negation, particularly where information is missing, restricted or uncertain. No search grammar, query plan, performance target or Boolean operator set is approved.
+
 ### Remaining search questions
 
-Combined criteria, relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
+Relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
 
 ## 6. Development and testing environment
 
