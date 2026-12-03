@@ -14,7 +14,8 @@ Entries distinguish recalled or proposed requirements from optional investigatio
 - **Origin:** Owner's recollection of the original project-start discussion.
 - **Status:** Recalled functional requirement; detailed scope to be investigated.
 - **Intent:** Present genealogical developments across a selectable period of time, including geographical movements of a family or family line between places. Support exploration of chronological developments rather than only static person records and family tree excerpts.
-- **Investigation:** Distinguish documented events, uncertain dates or locations, and inferred developments. Consider temporal filtering and possible integration with geographical and family tree views. No map, timeline layout, 3D integration or inference algorithm is approved.
+- **Owner clarification:** The information model must support different degrees of precision and uncertainty in dates and places, including exact, incomplete and approximate dates, intervals and temporal bounds, and absent information without inventing missing components. Preserve historical place names. Distinguish inferred developments (e.g. movement between documented locations) from explicitly recorded genealogical statements; do not infer a specific travel route merely from the known locations. Address the implications for temporal search and the information model in Phase D, while deferring detailed timeline and geographical visualization.
+- **Investigation:** Determine temporal and geographical representation, matching semantics for incomplete or uncertain dates, historical place identity, and the distinction between recorded and derived information. Consider temporal filtering and later integration with geographical and family tree views. Coordinate with GLOSSARY.md, TECHNICAL.md and BL-018. No map, timeline layout, 3D integration, index or inference algorithm is approved.
 
 ### BL-002 – Light and dark interface themes
 
