@@ -1,5 +1,6 @@
 """Lokale Life-Tree-Maske für einfache Personendaten."""
 
+import os
 import secrets
 
 import psycopg
@@ -53,10 +54,10 @@ PAGE = """
 
 def connect_db():
     return psycopg.connect(
-        host="127.0.0.1",
-        port=5432,
-        dbname="lifetree",
-        user="lifetree_app",
+        host=os.environ.get("PGHOST", "127.0.0.1"),
+        port=os.environ.get("PGPORT", "5432"),
+        dbname=os.environ.get("PGDATABASE", "lifetree"),
+        user=os.environ.get("PGUSER", "lifetree_app"),
         connect_timeout=5,
     )
 

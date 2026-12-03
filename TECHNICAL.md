@@ -142,6 +142,14 @@ The owner-uploaded app.py matches the normalized Git blob `97ef3bdcab7d5be0404aa
 
 Retain the existing environment as a comparison baseline. The next investigation is to plan a separate reproducible reference test environment using current stable releases under section 1, with version compatibility verified before approval and synthetic data for reproduction. No installation or upgrade was performed or authorized by the inventory.
 
+### Reference test environment (approved work scope, setup pending)
+
+The owner authorized a separate native PostgreSQL 19 installation, a new local development directory and virtual environment, installation of dependencies, configurable connectivity parameters, a separate synthetic test database, documentation and reproducible tests on 2026-12-03. Preserve PostgreSQL 16, the previous local application and XAMPP. The existing virtual environment passed the owner's pip check. The owner reported listening sockets for PostgreSQL 16 on all IPv4/IPv6 interfaces and for Waitress on localhost port 5000; ports 5433 and 5001 had no reported listeners at that check. No change to existing firewall or database configuration is authorized.
+
+The proposed local reference uses Python 3.15.2, PostgreSQL 19.0 (subject to installer and platform compatibility), localhost port 5433, a distinct lifetree_dev database and lifetree_dev_app application role, and Waitress bound to localhost port 5001. No external exposure or real personal data. Use a separate database data directory, independent administrator credentials and SCRAM password authentication. Do not reuse the existing database or roles.
+
+The connectivity experiment accepts PGHOST, PGPORT, PGDATABASE and PGUSER environment variables, retaining the previous values as defaults. Set all four explicitly for the reference run. No password is added to the source. The candidate requirements-test.txt snapshot reproduces the reported existing dependencies; it is not an approved release baseline. Run python -m pip check and python -m unittest discover -s tests -v in the fresh virtual environment. The configuration unit tests mock the driver and do not establish database connectivity. Fresh installation, test execution, actual database privileges and end-to-end synthetic-data reproduction remain pending.
+
 ### Development and installation objectives
 
 The future development and operating environments must support the maintainable, low-effort Windows and Linux installation and startup objectives in section 2. Compare packaging and startup approaches without assuming a particular web server, service manager or container technology.
