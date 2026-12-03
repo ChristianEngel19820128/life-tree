@@ -30,8 +30,12 @@ The owner accepted the documentation/static Windows/Linux setup investigation an
 
 ## Next concrete step
 
-**Review architecture-relevant backlog entries before Phase D.**
+**Backlog consolidation – Package 1: identity and participation (BL-005/006).**
 
-Read BACKLOG.md and reconcile its 17 active entries against PROJECT.md, GLOSSARY.md, TECHNICAL.md and the Phase D plan in TODO.md. Propose which requirements or open investigations must inform the initial domain model, identity/access model, threat model and security foundations; identify overlap, dependencies and later-stage items. Preserve unresolved entries and distinguish confirmed requirements from hypotheses. Obtain owner agreement before transferring or consolidating entries or changing specifications. No new implementation, installation, external exposure, framework selection or merge into main is authorized by Phase C acceptance.
+The owner approved the backlog prioritization and work sequence. Six entries are directly relevant to Phase D (BL-005/006/008/011/013/014), six partly relevant (BL-001/004/007/009/012/017), and five primarily later-stage (BL-002/003/010/015/016). Retain architectural implications of later features where needed, e.g. BL-010 as an attachment-model example. This is prioritization, not acceptance of individual proposed requirements or implementation designs.
+
+Agreed consolidation order: (1) identity and participation, BL-005/006; (2) project founding and roles, BL-008/014; (3) system administration and recovery, BL-013 and relevant parts of BL-012; (4) genealogical information and protected attachments, BL-011 and relevant parts of BL-001/007/010; (5) consolidate accepted results into the responsible specifications and Phase D planning. The owner identified a misunderstanding concerning package 3; clarify the intended scope with the owner when reaching that package, before adopting any recovery or system-role interpretation.
+
+Begin package 1 by clarifying invitations for existing and not-yet-recorded genealogical persons, person–user association, minimum information, role consent and the boundary between record matching and authentication. Use existing confirmed domain and trust principles; no invitation protocol or data schema is approved. Preserve all 17 backlog entries until their individual contents are clarified and transfer is agreed. No implementation, installation, external exposure, framework selection or merge into main is authorized.
 
 Further tasks are tracked in [TODO.md](TODO.md). The limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
