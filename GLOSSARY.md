@@ -142,7 +142,7 @@ The actual content of an information object, such as a date or a name.
 
 An independently originated piece of genealogical information concerning a particular matter.
 
-- **Principles:** Independently originated statements and their provenance remain distinguishable even when their contents agree. Conflicting statements may coexist.
+- **Principles:** Independently originated statements and their provenance remain distinguishable even when their contents agree. Conflicting statements may coexist. A change history does not replace the parallel preservation of independently originated statements.
 - **Distinction:** A statement does not necessarily establish a historical fact. Its content is distinguishable from the individual statement and can be expressed through the participating objects and the relationship type. Statement content is not defined as an additional independent object type at this stage.
 - **Open questions:** Allocation of properties and sources, correction of statements and versioning.
 - **References:** F19, F22, F31; B.4.3 clarification.
@@ -161,7 +161,7 @@ A statement selected as authoritative for a genealogical matter by appropriately
 
 The identifiable origin of genealogical information.
 
-- **Principles:** A source may be associated with multiple statements, and a statement may have multiple sources. Statements without sources are permitted but must be identifiable as such.
+- **Principles:** Sources and the statements obtained from them must remain distinct. A source may be associated with multiple statements, and a statement may have multiple sources. Statements without sources are permitted but must be identifiable as such.
 - **Open questions:** Source types, storage, identification and access rights.
 - **References:** F23–F27.
 
@@ -185,7 +185,7 @@ A substantive or historical dependency of one source on another source.
 
 The actual historical state of affairs, irrespective of how it is documented genealogically.
 
-- **Principles:** Neither the existence of evidence nor a majority of agreeing statements automatically establishes historical truth.
+- **Principles:** Neither the existence of evidence nor a majority of agreeing statements automatically establishes historical truth. The software must not automatically infer historical truth from a majority of agreeing statements.
 - **Distinction:** A [preferred statement](#preferred-statement) is not equivalent to historical truth.
 - **References:** F28, F30.
 
