@@ -101,13 +101,19 @@ Investigate keyed year tokens as a candidate mechanism for SQL-based selection, 
 
 Investigate combined search criteria through a single search field accepting multiple space-separated terms. The owner reports successful prior practical experience with complex searches over encrypted datasets using the bounded-prefix hash-index approach. This experience motivates investigation but does not establish Life Tree performance or security properties.
 
-The search interface should remain simple while the underlying query logic can combine several authorized information values and types associated with a person. Determine the achievable scope experimentally rather than restricting it in advance to simple conjunctions. Term interpretation, field assignment, Boolean operators, phrase handling and any advanced filter interface remain open.
+The search interface should remain simple while the underlying query logic can combine several authorized information values and types associated with a person. Determine the achievable scope experimentally rather than restricting it in advance to simple conjunctions. Advanced search must also support the selection of family tree views. Investigate explicit search operators `&`, `|` and `*`, with conjunction, disjunction and wildcard matching respectively as candidate interpretations, not a confirmed grammar. Term interpretation, field assignment, implicit operators, precedence, grouping, escaping, phrase handling, wildcard placement and any advanced filter interface remain open. Arbitrary infix matching is not a requirement; assess whether wildcard support can remain within the confirmed prefix-search scope. Search input must be interpreted as application-level expressions rather than executable SQL.
 
 Evaluate correctness against a reference result set, selectivity and candidate counts, necessary decryptions, response times, database query plans, index overhead and information leakage across representative synthetic datasets and query combinations. Matching criteria must apply to the intended person or other target object; unrelated objects or restricted information must not create visible matches. Test the limitations of disjunction and negation, particularly where information is missing, restricted or uncertain. No search grammar, query plan, performance target or Boolean operator set is approved.
 
-### Remaining search questions
+### Relationship and information-quality queries
 
-Relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
+Advanced search must support genealogical relationship queries and information-quality filters, including their use for selecting family tree excerpts. Candidate examples include ancestor and descendant traversal, common ancestors, missing information or relationships, conflicting statements and missing source associations. The detailed functional scope and query semantics remain to be established during domain modeling. All results, including absence and conflict indicators, must respect applicable visibility restrictions; inaccessible information must not be misrepresented as missing.
+
+### Processing feedback and performance
+
+Short waiting times for complex queries and family tree computations are acceptable; no numerical response-time target has been approved. The interface must provide appropriate activity feedback for longer-running operations. Use a determinate progress indicator where meaningful progress can be measured, and an indeterminate activity indicator otherwise. A Life Tree symbol is a candidate visual element; no concrete animation or layout is approved.
+
+Evaluate query performance together with the number and scope of required decryptions, rather than optimizing response time alone. The required SQL-side operations, permissible authorized post-filtering, acceptable waiting times and leakage must be established and tested. No particular searchable encryption technique, prefix length, temporal index, key derivation, query grammar or indexing mechanism has been finally approved.
 
 ## 6. Development and testing environment
 
