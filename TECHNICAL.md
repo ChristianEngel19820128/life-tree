@@ -4,10 +4,24 @@
 
 ## 1. Confirmed technology foundations
 
-- Programming language: Python
-- Database management system: PostgreSQL
+- Programming language: Python.
+- Database management system: PostgreSQL.
 
-No complete application architecture has been approved.
+### Version and maintenance strategy
+
+The development target is the latest stable major or feature release of Python and PostgreSQL. The latest available release and the version validated and approved for Life Tree must be distinguished.
+
+- New major or feature releases are to be evaluated for compatibility and migrated to following successful verification and approval.
+- Security updates must be adopted promptly; maintenance and bug-fix releases must be incorporated regularly.
+- Updateability is a technical requirement. Relevant libraries and dependencies, including security-relevant dependencies, must be included in the maintenance strategy.
+- Versions no longer supported upstream are excluded as an operating basis.
+- General backward compatibility with older major or feature releases is not required.
+- The concrete approved and tested versions must be documented for reproducibility.
+- Major version upgrades must account for database migrations, data integrity and verification of the security properties relevant to the change.
+
+PostgreSQL 16 was the version reported for the original test environment, not a permanent production or compatibility baseline. This approved strategy supersedes the former fixed minimum-version and compatibility-testing rules (knowledge transfer F60–F62). Python and PostgreSQL remain confirmed technology foundations (F58–F59).
+
+The concrete version baseline, dependency selection, update procedures and compatibility test results remain to be established. No complete application architecture has been approved.
 
 ## 2. Infrastructure
 
