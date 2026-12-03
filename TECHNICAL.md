@@ -119,11 +119,28 @@ Evaluate query performance together with the number and scope of required decryp
 
 ### Existing experiment and reported local environment
 
-The project owner reports that the original local test environment worked on Windows, using XAMPP and manual startup of the Python application through PowerShell. The setup was considered unnecessarily complicated for the intended use.
+The Phase C read-only inventory on 2026-12-03 established the following existing Windows test environment from owner-supplied PowerShell and SQL outputs, a browser screenshot, startup logs, and the relevant proxy configuration. These are observed/reported local results, not an approved version baseline or an independently executed local test by the agent.
 
-Inspection of source/lifetree/app.py at revision 4abb378 confirms a Flask-based Python experiment with psycopg, an inline HTML/CSS interface, and parameterized PostgreSQL queries for inserting and listing person names. This is source inspection, not a local execution or security verification. Flask, psycopg, XAMPP and the existing startup procedure are not binding choices merely because they were used in the experiment.
+| Component | Observed version or state |
+| --- | --- |
+| Windows | Windows 10 Home, build 19045, 64-bit |
+| Python | 3.15.2, 64-bit global interpreter; 3.15.2 reported in the dedicated virtual environment |
+| PostgreSQL | 16.4, 64-bit; running Windows service, accepting connections on 127.0.0.1:5432 |
+| Flask | 3.1.3 |
+| psycopg / psycopg-binary | 3.3.9 / 3.3.9 |
+| Waitress | 3.0.2 |
+| XAMPP | XAMPP for Windows 8.2.12, owner-reported; used as a local Apache reverse proxy and also independently for HTML5 testing |
+| Other installed virtual-environment packages | blinker 1.9.0, click 8.5.1, itsdangerous 2.2.0, Jinja2 3.1.6, MarkupSafe 3.0.4, pip 26.3, tzdata 2026.6, Werkzeug 3.1.9 |
 
-Installed versions, dependencies, service configuration, database state and reproducible test results remain to be inventoried in Phase C before establishing an approved technical reference.
+The virtual environment is separate from the global interpreter; Flask and psycopg were not found in the global environment. The virtual environment is located under `%LOCALAPPDATA%/life-tree/venv`. The application was started manually in PowerShell from the local source directory using the virtual environment's `waitress-serve` executable, with `--listen=127.0.0.1:5000 --url-prefix=/life-tree source.lifetree.app:app`. The database password was entered interactively, passed through the `PGPASSWORD` environment variable, and removed in a finally block. The password itself is not recorded here; process-environment exposure and credential handling remain security investigation topics.
+
+The owner supplied Apache configuration containing a localhost listener and virtual host on port 8081, with ProxyPass and ProxyPassReverse forwarding to localhost port 5000, including a separate /life-tree/ mapping. The reported browser URL was `http://127.0.0.1:8081/life-tree/`. This confirms the configured proxy role; effective routing precedence and direct browser access without the proxy were not independently tested. XAMPP is not a required component of the future standard installation.
+
+The owner successfully connected to database `lifetree` as `lifetree_app` using psql. A read-only transaction confirmed `public.person` with non-null `id` (uuid) and `name` (text) columns and SELECT/INSERT privileges; no row content was queried and no writes were performed by this check. The owner reported a successful manual browser test, supported by a screenshot showing the person form and a test entry. Startup without the supplied password previously produced a database warning; the subsequent startup log showed the server listening, without a repeated warning in the supplied excerpt. The exact cause of the earlier error was not established.
+
+The owner-uploaded app.py matches the normalized Git blob `97ef3bdcab7d5be0404aa4bd285eb9df9762bf19` at develop revision [481ec67](https://github.com/ChristianEngel19820128/life-tree/commit/481ec673c464ec3d1e8029416f3121c89b88fd6e), allowing for CRLF normalization. Source inspection confirms the Flask/psycopg experiment with inline HTML/CSS and parameterized insert/list queries. Git was not available via the local PowerShell command search; the entire local checkout and pip dependency consistency were not verified. No automated end-to-end, security or reproducibility test was performed during this inventory. The current experiment is not suitable for Internet exposure: it lacks user authentication and project authorization. Its components and versions are not binding architectural decisions.
+
+Retain the existing environment as a comparison baseline. The next investigation is to plan a separate reproducible reference test environment using current stable releases under section 1, with version compatibility verified before approval and synthetic data for reproduction. No installation or upgrade was performed or authorized by the inventory.
 
 ### Development and installation objectives
 

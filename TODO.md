@@ -37,8 +37,9 @@ The current concrete work step is defined in HANDOFF.md.
 
 ## Phase C – Technical inventory
 
-- [ ] Investigate and document the existing local test environment.
-- [ ] Document installed Python and PostgreSQL versions, dependencies, configuration and startup procedures; distinguish the existing environment from the future approved version baseline.
+- [x] Investigate and document the existing local test environment.
+- [x] Document installed Python and PostgreSQL versions, dependencies, configuration and startup procedures; distinguish the existing environment from the future approved version baseline.
+- [ ] Plan a separate reproducible reference test environment with current stable releases; preserve the existing experiment as a comparison baseline. Verify release status and compatibility before approval.
 - [ ] Review and reproduce the existing connectivity experiment with synthetic data.
 - [ ] Establish suitable test data and testing procedures.
 - [ ] Identify missing technical prerequisites and investigate a reproducible, low-effort Windows/Linux setup.

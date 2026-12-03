@@ -119,3 +119,27 @@ Entries distinguish recalled or proposed requirements from optional investigatio
 - **Status:** Proposed technical representation of project roles; security feasibility unresolved.
 - **Intent:** Organize project roles into groups, allow the founder to invite people to groups/roles in the technical sense, and investigate hierarchical permissions. The proposed successor role is technically equivalent to the founder role while the backend restricts its effective powers until the successor assumes project responsibility.
 - **Investigation:** Distinguish the founder title, current responsible person, successor, project administrators and observers. Define group membership, role acceptance, inheritance, delegation and succession transitions. Ensure effective restrictions are enforced across all authorized access paths and are not bypassed by technical role equivalence, direct database access or alternate APIs. Clarify whether preassigned permissions, cryptographic recovery capabilities and operational powers must be represented separately. Coordinate with BL-008 and BL-013; no group hierarchy, permission matrix or role implementation is approved.
+
+### BL-015 – Browser interface and visualization technology comparison
+
+- **Captured:** 2026-12-03.
+- **Origin:** Owner's Phase C discussion and agreement to investigate alternatives.
+- **Status:** Investigation proposal; existing technology decisions remain binding.
+- **Intent:** Compare accessible browser interface approaches and separate or integrated graphics components for 2D and optional 3D family tree visualization. Candidates include HTML/CSS/JavaScript, SVG, Canvas, WebGL, Three.js, Babylon.js and AppGameKit HTML5/WebGL (including a hybrid HTML interface and graphics component).
+- **Investigation:** Evaluate integration, accessibility, responsive and touch interaction, browser compatibility, representative synthetic graph performance, maintenance, licensing and self-hosting complexity. The owner raised PHP as a possible backend alternative; Python remains the confirmed backend unless explicitly reconsidered and approved. PostgreSQL remains the sole supported database. AppGameKit is not a planned dependency under TECHNICAL.md; any change to this decision requires approval. Coordinate with BL-001–004 and GLOSSARY.md. No framework or 3D feature is approved.
+
+### BL-016 – Standard installation and closed family pilot
+
+- **Captured:** 2026-12-03.
+- **Origin:** Owner's Phase C discussion and agreement.
+- **Status:** Proposed practical validation stages.
+- **Intent:** After local development and synthetic-data tests, validate the ordinary standard installation on the owner's PC, create a test project through the intended setup workflow, and later invite family members to a closed pilot. Evaluate setup, project founding, roles, usability, different devices, backup, updates and external access using the same installation process intended for other operators.
+- **Investigation:** Establish readiness and acceptance criteria, including security and privacy prerequisites; start with synthetic data. Real personal data and external exposure require separate readiness assessment and approval. The existing connectivity experiment must not be exposed to the Internet. Coordinate with BL-003, BL-004, BL-005/006, BL-008 and BL-017.
+
+### BL-017 – Standard HTTPS access and guided network setup
+
+- **Captured:** 2026-12-03.
+- **Origin:** Owner's Phase C proposal and agreement.
+- **Status:** Owner-endorsed requirement proposal and deployment investigation; no implementation design approved.
+- **Intent:** Provide normal browser access using standard HTTPS port 443, without a port suffix; HTTP port 80 may optionally redirect to HTTPS or support certificate validation. Protected content must not be served over unencrypted external connections. Investigate configurable access limited to the local machine, private network or Internet, with simple guided setup and automated TLS certificate/private-key provisioning and renewal where feasible.
+- **Investigation:** Compare Apache, Caddy, Nginx and integrated server options for Windows/Linux; evaluate port conflicts, local certificates and trust, public certificate validation, DNS/DynDNS, CGNAT, VPN or tunnel alternatives, firewall boundaries and updateability. Keep database and internal backend endpoints off the public Internet; distinguish TLS keys from genealogical encryption keys. Respect existing TLS and privacy requirements in TECHNICAL.md. Coordinate with BL-012 and BL-016. No web server, certificate authority, network exposure or installer is approved.
