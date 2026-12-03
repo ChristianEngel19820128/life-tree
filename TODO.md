@@ -41,7 +41,7 @@ The current concrete work step is defined in HANDOFF.md.
 - [x] Document installed Python and PostgreSQL versions, dependencies, configuration and startup procedures; distinguish the existing environment from the future approved version baseline.
 - [x] Plan and establish a separate reproducible Windows reference test environment; preserve the existing experiment as a comparison baseline. Tested versions and owner approval recorded in TECHNICAL.md. Cross-platform verification remains open.
 - [x] Review and reproduce the existing connectivity experiment with synthetic data (Windows reference environment; owner-reported manual, configuration and direct database checks passed).
-- [ ] Establish suitable test data and testing procedures.
+- [x] Establish suitable test data and testing procedures (shared synthetic fixtures, 11 isolated and 3 guarded PostgreSQL integration tests passed on the Windows reference environment; manual acceptance procedure documented).
 - [ ] Identify missing technical prerequisites and investigate a reproducible, low-effort Windows/Linux setup.
 
 ## Phase D – Domain model and security foundations

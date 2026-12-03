@@ -184,7 +184,7 @@ The detailed toolchain, test strategy and acceptance criteria remain open.
 
 Real genealogical data used for private local investigations must not be committed to the public repository.
 
-### Phase C test foundation (implementation authorized 2026-12-03)
+### Phase C test foundation (implemented and tested 2026-12-03)
 
 The owner authorized reusable synthetic fixtures, isolated application tests with unittest and the Flask test client, a separate PostgreSQL test database and role, guarded integration tests, and reproducible test and manual acceptance procedures. No new Python dependencies or domain model changes are required.
 
@@ -247,7 +247,7 @@ Integration tests exercise actual PostgreSQL queries through the Flask test clie
 
 For manual acceptance, start the reference application against lifetree_dev as described above, use only synthetic data, and verify startup, direct browser access, insertion/listing, exact character display, rejection of empty input, persistence after reload and application restart, and direct read-only database verification. Record the revision, environment, test scope, actual outcomes, observations and untested items. Existing manual development data must not be reset by the integration suite. Repeat tests relevant to the changed functionality and risks; full domain, security, performance and Linux test strategies remain open.
 
-Implementation of this package is pending execution in the owner's approved environment. Static source review is not an executed test result.
+The owner reported successful local execution of both suites on 2026-12-03 following the test package at develop revision 8a12a20: 11 isolated tests in 0.180 s (OK) and 3 PostgreSQL integration tests in 0.124 s (OK), totaling 14 successful tests. The reported aggregate results imply that the included identity, privilege, round-trip and rollback cleanup assertions passed. The agent did not execute the tests on the owner's PC or independently verify the extracted local files. The reported timings describe this run only, not a performance benchmark. This completes the scoped Phase C test foundation; future domain, security, performance and platform-specific tests remain to be established.
 
 ### Visualization performance
 
