@@ -23,11 +23,15 @@ PostgreSQL 16 was the version reported for the original test environment, not a 
 
 The concrete version baseline, dependency selection, update procedures and compatibility test results remain to be established. No complete application architecture has been approved.
 
-## 2. Infrastructure
+## 2. Application architecture and infrastructure
 
-The infrastructure follows the self-hosted operating model defined in PROJECT.md.
+Life Tree is a web-based application following the primary self-hosted operating model and intended usage defined in [PROJECT.md](PROJECT.md), sections 1–3. Python and PostgreSQL are the confirmed technology foundations. No centrally operated database service is assumed.
 
-Installation and configuration requirements will be documented as the technical foundations mature.
+Installation, configuration, updates and routine maintenance must remain manageable for the intended small private installations. Infrastructure complexity must be justified by the functional and security requirements, rather than assumed in advance.
+
+The distribution of responsibilities between browser, application server and database, the choice of web framework, deployment topology and component architecture remain open. These decisions must be guided by the domain requirements and the security and searchability requirements in sections 4–5. No concrete client-server architecture or framework is approved.
+
+A publicly operated service is not part of the current deployment commitment. Installation and configuration requirements will be documented as the technical foundations mature.
 
 ## 3. Existing prototype
 
@@ -39,7 +43,7 @@ The technologies and implementation patterns used by this experiment must not au
 
 ## 4. Security requirements
 
-The technical security concept must implement the privacy and trust requirements defined in PROJECT.md.
+The technical security concept must implement the privacy and trust requirements defined in [PROJECT.md](PROJECT.md), section 6, including data protection by design and by default and technical support for the applicable data subject rights. Detailed mechanisms for controlling visibility, sharing, access, correction, erasure and restriction remain to be established. The security architecture must account for residual risks during processing; no absolute security is claimed.
 
 Confirmed requirements:
 

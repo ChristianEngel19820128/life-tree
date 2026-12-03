@@ -12,9 +12,13 @@ Life Tree is intended to support the preservation and further development of gen
 
 The application must respect the distinction between documented genealogical information and established historical truth.
 
+Life Tree is a purpose-specific genealogy application, not a social media platform or a general communication service. Object-related comment threads support genealogical discussion and collaborative information management. A general chat or private messaging function is outside the intended scope. Feature decisions must be guided by the genealogical purpose of the application.
+
 ## 2. Operating model
 
-Life Tree is intended to be self-hosted.
+Life Tree is primarily intended for private self-hosting, particularly by individual family researchers and small groups working together in a family context. A typical working assumption is one to three active participants per project, based on the project owner's prior market exploration and observations of use. This is a design orientation, not a verified market statistic or a limit on project size.
+
+Installation, configuration and ongoing maintenance must remain manageable for the intended users. Larger projects are not excluded. Offering a publicly operated service is an open future option, not a current commitment; its additional technical, organizational and legal requirements would need separate investigation.
 
 The project developer provides the application source code, documentation and installation guidance as the project develops.
 
@@ -93,9 +97,13 @@ Privacy and the responsible handling of genealogical information are fundamental
 
 Private genealogical information must be protected against unauthorized access.
 
+Applicable European and German data protection requirements, including the GDPR and applicable German data protection legislation, must be considered throughout development. Data protection by design and by default are fundamental development principles. Technical and organizational protection measures must be appropriate to the risks and take the state of the art into account. Residual risks must be assessed, mitigated where feasible and documented. No absolute security or verified legal compliance is claimed by this specification.
+
+Users must be able to exercise control over their own personal information represented within a project, including restricting its visibility and sharing. The application must support applicable rights of access, rectification, erasure and restriction of processing. The detailed mechanisms and their interaction with independently originated statements, genealogical relationships, other persons' rights and applicable legal requirements remain subject to investigation.
+
 The protection of private genealogical content must not depend solely on trust in the installation operator.
 
-The fundamental trust commitment of Life Tree is that the technical operation of an installation must not, by itself, enable access to protected private genealogical content.
+The fundamental trust commitment of Life Tree is that technical operation of an installation must not, by itself, provide a regular authorized or administrative means of reading protected private genealogical content. This commitment is not a guarantee of absolute security. Risks arising from privileged interference with running systems and data processing must be investigated, reduced where feasible and transparently documented; the precise threat model and acceptable residual risks remain to be established.
 
 Legitimate participation in a genealogical project and the associated authorized access must be distinguished from the technical operation of the installation.
 

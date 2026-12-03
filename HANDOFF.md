@@ -21,6 +21,8 @@ The glossary is the authoritative location for the confirmed detailed domain pri
 
 B.5 is in progress. B.5.1 has been approved and documented in [TECHNICAL.md](TECHNICAL.md), section 1. The dynamic version and maintenance strategy supersedes F60–F62 of the historical knowledge transfer; Python and PostgreSQL remain binding foundations. PostgreSQL 16 was reported as the original test environment version, not a permanent compatibility baseline. Concrete approved versions and compatibility test results remain open.
 
+B.5.2 has been consolidated in TECHNICAL.md, section 2. The web application and primarily private self-hosted operating model are confirmed; concrete component architecture, frameworks and deployment topology remain open. On 2026-12-03, the owner confirmed targeted refinements of PROJECT.md and GLOSSARY.md arising from recollection of the original concept and further discussion: purpose and scope (object-related comments, no general chat or social media), small private projects as the design orientation, manageable setup and maintenance, personal data control and data protection by design and by default under applicable European and German requirements. These are current confirmed refinements, not a claim that the historical conversation has been fully reconstructed. B.4 remains accepted; GLOSSARY.md now contains 30 entries. The trust commitment is not an absolute security guarantee; the precise threat model and acceptable residual risks remain open. No particular encryption or key-management approach has been approved.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -29,8 +31,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.5.2 – Consolidate application architecture, operating model and architecture boundaries.**
+**B.5.3 – Consolidate security and trust requirements.**
 
-Use Chapter 10 of the knowledge transfer, PROJECT.md (especially sections 1–3), GLOSSARY.md and the existing TECHNICAL.md as the primary basis. Distinguish the confirmed web application and self-hosted operating model from unapproved architectural solutions (especially F64–F66). Continue with B.5.3 security and trust, B.5.4 SQL-based searchability and B.5.5 development and testing environment after the respective discussions. Preserve unresolved technical questions for later investigation.
+Use Chapter 10 of the knowledge transfer (especially F49–F57), PROJECT.md section 6 and TECHNICAL.md section 4. Consolidate protection in transit, at rest and during authorized processing; distinguish the approved trust objectives from candidate encryption and key-management approaches. Clarify the operator threat model, protected metadata, residual risks and recovery requirements before treating a solution as approved. Continue with B.5.4 SQL-based searchability and B.5.5 development and testing environment after their respective discussions.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.

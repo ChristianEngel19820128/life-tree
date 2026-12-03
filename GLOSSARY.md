@@ -4,6 +4,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 
 ## Index
 
+- [Comment thread](#comment-thread)
 - [Derived relationship](#derived-relationship)
 - [Directly recorded relationship](#directly-recorded-relationship)
 - [Evidence](#evidence)
@@ -154,6 +155,14 @@ A statement selected as authoritative for a genealogical matter by appropriately
 - **Principles:** Competing statements remain preserved and visible subject to applicable permissions. The selection may be accompanied by a reason.
 - **Distinction:** Selecting a preferred statement does not establish historical truth.
 - **References:** F22, F32.
+
+### Comment thread
+
+A sequence of comments associated with a genealogical information object for purpose-specific discussion and collaborative information management.
+
+- **Distinction:** Object-related comments support genealogical work; they are not a general chat or private messaging function. See [PROJECT.md](PROJECT.md), section 1.
+- **Open questions:** Comment permissions, moderation, retention and association with information objects and statements.
+- **Reference:** Confirmed clarification during B.5, 2026-12-03.
 
 ## Sources and evidence
 
