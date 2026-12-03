@@ -251,7 +251,7 @@ For manual acceptance, start the reference application against lifetree_dev as d
 
 The owner reported successful local execution of both suites on 2026-12-03 following the test package at develop revision 8a12a20: 11 isolated tests in 0.180 s (OK) and 3 PostgreSQL integration tests in 0.124 s (OK), totaling 14 successful tests. The reported aggregate results imply that the included identity, privilege, round-trip and rollback cleanup assertions passed. The agent did not execute the tests on the owner's PC or independently verify the extracted local files. The reported timings describe this run only, not a performance benchmark. This completes the scoped Phase C test foundation; future domain, security, performance and platform-specific tests remain to be established.
 
-### Phase C cross-platform setup investigation (2026-12-03; practical Linux verification deferred)
+### Phase C cross-platform setup investigation (approved 2026-12-03; practical Linux verification deferred)
 
 Documentation and static inspection of the current experiment and test suite support a common native, manual development setup. No Linux installation or test execution was performed. No distribution or architecture is approved as a supported operating target yet.
 
@@ -261,7 +261,7 @@ Documentation and static inspection of the current experiment and test suite sup
 - [Waitress 3.0.2](https://docs.pylonsproject.org/projects/waitress/en/stable/) documents Unix and Windows operation. The application and tests use portable Python, Flask and SQL rather than OS-specific APIs; this is static evidence only.
 - [Python venv](https://docs.python.org/3/library/venv.html) uses Scripts on Windows and bin on Linux. Create a fresh local virtual environment rather than copying one across operating systems. Install the same requirements-test.txt from the verified repository revision. No separate frontend runtime, Node.js, XAMPP, container or public web server is required by the current experiment.
 
-Proposed reproducible sequence for both platforms:
+Approved common manual development setup concept (2026-12-03; Linux-specific commands remain unverified):
 
 1. Record OS release, CPU architecture, source revision, interpreter, server and dependency versions. Select an upstream-supported OS for future operating validation. Check port availability and preserve existing services/data.
 2. Install the verified Python and PostgreSQL versions from appropriate trusted sources. Create a separate PostgreSQL cluster/data directory with UTF8, restricted service-account permissions, IPv4 loopback on port 5433 and SCRAM password authentication for the test TCP connections. Inspect effective settings and pg_hba_file_rules; do not weaken existing Unix socket authentication or other cluster settings. Linux package-managed configuration and service paths vary. Existing reference Windows directory ACLs remain an open production issue.
@@ -283,7 +283,7 @@ Continue only after confirming the intended interpreter and dependency versions.
 
 Later Linux acceptance: record the selected distribution, exact revision and versions; verify the separate cluster, listener bindings, TCP authentication and directory permissions; reproduce a fresh dependency install and pip check; require the full isolated and integration test suites to pass (currently 11 and 3) including rollback cleanup; repeat the eight C.1 browser checks and direct UTF8 database verification; record actual results, differences and failures. Revalidate the procedure for the repository revision available at that time. A colleague may assist but is not committed; CI remains an optional later investigation. No Linux pass or production readiness is claimed.
 
-Remaining prerequisites for actual deployment (not blockers for the current experiment): supported operating system and update process, final credential handling, threat model, authorization, encrypted data and backups, recovery, TLS/reverse proxy, network exposure and production file permissions. Service management, installers, packaging and automation remain open. No new installation or implementation is needed to conclude this documentation/static investigation, subject to owner review.
+Remaining prerequisites for actual deployment (not blockers for the current experiment): supported operating system and update process, final credential handling, threat model, authorization, encrypted data and backups, recovery, TLS/reverse proxy, network exposure and production file permissions. Service management, installers, packaging and automation remain open. On 2026-12-03 the owner accepted the investigation findings and the common cross-platform installation concept, explicitly deferred practical Linux verification, and approved completion of Phase C at the agreed scope. No Linux distribution or production deployment has been approved. The later Linux acceptance criteria above remain applicable, adjusted to the development revision at the time of testing.
 
 ### Visualization performance
 
