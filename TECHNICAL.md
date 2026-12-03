@@ -129,7 +129,16 @@ Installed versions, dependencies, service configuration, database state and repr
 
 The future development and operating environments must support the maintainable, low-effort Windows and Linux installation and startup objectives in section 2. Compare packaging and startup approaches without assuming a particular web server, service manager or container technology.
 
-Proposed development and testing principles for consolidation include understandable source code, justified dependencies, documented and reproducible configuration, automated tests where appropriate, synthetic test datasets and incremental feasibility experiments. The detailed toolchain, test strategy and acceptance criteria remain open.
+Confirmed development and testing principles:
+
+- Keep source code understandable and maintainable, including for contributors with limited recent Python experience.
+- Minimize unnecessary dependencies and justify required components.
+- Document and reproduce development and test configurations, including versions, prerequisites and startup procedures.
+- Use automated tests where appropriate to the functionality and risk.
+- Use synthetic test datasets for reproducible and privacy-preserving experiments.
+- Investigate technical feasibility incrementally before committing to architecture or implementation choices.
+
+The detailed toolchain, test strategy and acceptance criteria remain open.
 
 Real genealogical data used for private local investigations must not be committed to the public repository.
 
