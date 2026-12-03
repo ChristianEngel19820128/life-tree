@@ -39,7 +39,7 @@ The current concrete work step is defined in HANDOFF.md.
 
 - [x] Investigate and document the existing local test environment.
 - [x] Document installed Python and PostgreSQL versions, dependencies, configuration and startup procedures; distinguish the existing environment from the future approved version baseline.
-- [ ] Plan a separate reproducible reference test environment with current stable releases; preserve the existing experiment as a comparison baseline. Verify release status and compatibility before approval.
+- [x] Plan and establish a separate reproducible Windows reference test environment; preserve the existing experiment as a comparison baseline. Tested versions and owner approval recorded in TECHNICAL.md. Cross-platform verification remains open.
 - [x] Review and reproduce the existing connectivity experiment with synthetic data (Windows reference environment; owner-reported manual, configuration and direct database checks passed).
 - [ ] Establish suitable test data and testing procedures.
 - [ ] Identify missing technical prerequisites and investigate a reproducible, low-effort Windows/Linux setup.
