@@ -9,11 +9,14 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Directly recorded relationship](#directly-recorded-relationship)
 - [Evidence](#evidence)
 - [Family tree](#family-tree)
+- [Founder](#founder)
+- [Genealogical display label](#genealogical-display-label)
 - [Genealogical information network](#genealogical-information-network)
 - [Historical truth](#historical-truth)
 - [Information object](#information-object)
 - [Information value](#information-value)
 - [Installation operator](#installation-operator)
+- [Invitation](#invitation)
 - [Observer](#observer)
 - [Participation](#participation)
 - [Permission](#permission)
@@ -26,6 +29,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Project administrator](#project-administrator)
 - [Project responsible person](#project-responsible-person)
 - [Project role](#project-role)
+- [Protected file](#protected-file)
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
 - [Relationship type](#relationship-type)
@@ -33,7 +37,10 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Source](#source)
 - [Source dependency](#source-dependency)
 - [Statement](#statement)
+- [Statement revision history](#statement-revision-history)
+- [Succession chain](#succession-chain)
 - [Successor](#successor)
+- [Temporal and geographical information](#temporal-and-geographical-information)
 - [User](#user)
 
 ## Persons and identity
@@ -60,7 +67,8 @@ The actual human being represented by one or more genealogical person objects.
 The correspondence between genealogical representations and the real-world person to whom they refer.
 
 - **Principles:** Independent projects have no system-mediated knowledge of corresponding person objects in other projects without authorized collaboration. Cross-project matching is permitted only in the context of such collaboration. Following a match, genealogical information may be consolidated while the respective project-specific person objects, independent projects and provenance of statements remain distinct.
-- **Open questions:** Identity determination, uncertain matches, matching and consolidation mechanisms, and whether a lasting link for subsequent updates is established.
+- **Principles of cross-project authorization:** Intentional matching and merging require express cooperation by an authorized project administrator from each participating project, and these must be two distinct natural persons even if one account holds administrative roles in both projects. This four-eyes principle applies before matching, not only before merging. See [TECHNICAL.md](TECHNICAL.md#cross-project-access-and-delegation) for the corresponding cryptographic prerequisite and unresolved enforcement questions.
+- **Open questions:** Identity determination, uncertain matches, matching and consolidation scope, approval lifecycle and mechanisms, and whether a lasting link for subsequent updates is established.
 - **Reference:** [PROJECT.md](PROJECT.md), sections 3–4; F15.
 
 ## Relationships and networks
@@ -82,6 +90,15 @@ The domain meaning of the connection described by a relationship.
 - **Examples:** Has birth date; is the biological mother of; is the adoptive mother of.
 - **Open questions:** Permitted object types, direction, symmetry, temporal validity and multiple relationships.
 - **References:** F12, F16.
+
+### Genealogical display label
+
+The displayed wording for a stable genealogical information or relationship type.
+
+- **Principles:** Provide recommended standard labels. The project responsible person can optionally customize labels for the project, including graph labels, in scripts and languages other than German and English, independently of the selected menu language. Standard labels can be restored. Custom wording must not change semantic identity, relationship direction, search semantics or permissions; biological and adoptive parenthood must remain distinguishable.
+- **Distinction:** A display label is not a user-defined semantic type. Creation of new semantic types is a separate open question, not an approved feature.
+- **Open questions:** Label overrides and fallback, clarity of presentation, Unicode and bidirectional rendering, label visibility, auditability and protection of semantic metadata. See [TECHNICAL.md](TECHNICAL.md#internationalization).
+- **Reference:** Backlog consolidation, BL-007.
 
 ### Genealogical information network
 
@@ -118,7 +135,7 @@ A relationship recorded on the basis of an explicit genealogical statement rathe
 
 A relationship inferred from other relationships.
 
-- **Distinction:** Direct recording and derivation describe the origin of relationship information, not an absolute classification of relationship types.
+- **Distinction:** Direct recording and derivation describe the origin of relationship information, not an absolute classification of relationship types. Inferred developments must remain distinguishable from explicitly recorded statements; known locations do not establish a specific travel route.
 - **Open questions:** Treatment of uncertain or conflicting underlying relationships and whether derived relationships are stored.
 - **Status:** Working definition, subject to refinement during domain modeling.
 - **Reference:** F17.
@@ -138,8 +155,16 @@ An independent genealogical object representing an information value that can be
 The actual content of an information object, such as a date or a name.
 
 - **Principles:** Independently originated statements concerning the same genealogical matter may reference the same information object when their values agree. Different values are represented separately.
-- **Distinction:** Correcting information about one genealogical matter must not unintentionally affect other genealogical matters.
+- **Distinction:** Correcting information about one genealogical matter must not unintentionally affect other genealogical matters. Preserve original genealogical spellings independently of display language and search normalization.
 - **References:** F20–F21; B.4.3 clarification.
+
+### Temporal and geographical information
+
+Genealogical information concerning dates, periods and places with potentially incomplete or uncertain precision.
+
+- **Principles:** Support exact, incomplete and approximate dates, intervals and temporal bounds, as well as absent information without inventing missing components. Support differing degrees of precision and uncertainty in locations; preserve historical place names. Distinguish recorded information from inferred developments.
+- **Open questions:** Representation of temporal uncertainty and historical place identity, matching semantics for incomplete and uncertain dates, geographical and temporal search, and later visualization. See [TECHNICAL.md](TECHNICAL.md#date-and-range-search).
+- **Reference:** Backlog consolidation, BL-001 (architectural requirements).
 
 ### Statement
 
@@ -149,6 +174,15 @@ An independently originated piece of genealogical information concerning a parti
 - **Distinction:** A statement does not necessarily establish a historical fact. Its content is distinguishable from the individual statement and can be expressed through the participating objects and the relationship type. Statement content is not defined as an additional independent object type at this stage.
 - **Open questions:** Allocation of properties and sources, correction of statements and versioning.
 - **References:** F19, F22, F31; B.4.3 clarification.
+
+### Statement revision history
+
+Traceable changes to an existing genealogical statement.
+
+- **Principles:** Preserve the distinction between independently originated statements and revisions of the same statement. An earlier corrected value does not automatically become a separate competing statement. Changes to statements must be traceable.
+- **Distinction:** Statement revision history, provenance of independent statements and administrative audit records serve distinct purposes.
+- **Open questions:** Revision representation, actor/time attribution, previous and new values or references, correction reasons, authorized access, retention, erasure and restoration consistency. See [TECHNICAL.md](TECHNICAL.md#audit-and-diagnostic-records).
+- **Reference:** Backlog consolidation, BL-018.
 
 ### Preferred statement
 
@@ -173,9 +207,19 @@ A sequence of comments associated with a genealogical information object for pur
 
 The identifiable origin of genealogical information.
 
-- **Principles:** Sources and the statements obtained from them must remain distinct. A source may be associated with multiple statements, and a statement may have multiple sources. Statements without sources are permitted but must be identifiable as such.
+- **Principles:** Sources and the statements obtained from them must remain distinct. A source may be associated with multiple statements, and a statement may have multiple sources. Statements without sources are permitted but must be identifiable as such. Extensive documentary proof and full source-document attachments are optional. A source may be described without uploading its digital representation.
 - **Open questions:** Source types, storage, identification and access rights.
 - **References:** F23–F27.
+
+### Protected file
+
+A protected digital file that can be associated with sources or genealogical information.
+
+- **Principles:** A general file-object mechanism must not be restricted in principle to images. Storage is distinct from individual associations. A single stored file may be reused through independent associations within a project, e.g. a source scan or a coat of arms associated with several persons. Such an assignment does not establish entitlement to the coat of arms for all family members.
+- **Principles of lifecycle:** Removing one association must not automatically delete the file while other valid associations remain; applicable personal-data erasure requirements must be considered separately. Do not automatically consolidate files across projects. Authorization of each association and file access must respect project independence and privacy.
+- **Distinction:** A file representing a source is distinct from the source and its statements. A file can also represent genealogical information independently of source documentation. Reuse of stored bytes does not equate distinct genealogical matters or establish identical provenance.
+- **Open questions:** Association and access model, lifecycle, file formats, metadata, deduplication (no algorithm approved) and technical storage. See [PROJECT.md](PROJECT.md) sections 1 and 5 and [TECHNICAL.md](TECHNICAL.md#protected-file-storage).
+- **Reference:** Backlog consolidation, BL-010/011.
 
 ### Evidence
 
@@ -207,7 +251,7 @@ The actual historical state of affairs, irrespective of how it is documented gen
 
 An independent object representing an acting participant in the application.
 
-- **Principles:** A user is distinct from a genealogical person. Participation in a project requires an associated genealogical person within that project.
+- **Principles:** A user is distinct from a genealogical person. Participation in a project requires an associated genealogical person within that project. Reuse an existing account within the same Life Tree installation when accepting another project invitation. Each project retains its own person object, person–user association, roles and permissions. Normal genealogical work takes place in distinct project views; multi-project participation alone must not expose, match, link or consolidate their information.
 - **Distinction:** Not every genealogical person is associated with a user.
 - **References:** F33–F36; B.4.5 clarification.
 
@@ -215,9 +259,19 @@ An independent object representing an acting participant in the application.
 
 Authorized involvement of a user in a genealogical project.
 
-- **Principles:** Every participating user has an associated genealogical person in the respective project. No family relationship to other persons is required. Participation and available activities are subject to applicable permissions. An existing genealogical person may be invited to participate.
+- **Principles:** Every participating user has an associated genealogical person in the respective project. No family relationship to other persons is required. Participation and available activities are subject to applicable permissions. A person may be invited to participate whether or not a genealogical representation already exists. See [invitation](#invitation).
 - **Open questions:** Invitation and onboarding procedures, permission assignment and participation lifecycle.
 - **References:** F35–F36; B.4.5 clarification.
+
+### Invitation
+
+A persistent administrative object outside the genealogical information network, used for a unified project onboarding process.
+
+- **Principles:** An authorized invitation uses a link securely bound to the existing project-specific person ID when inviting an already recorded person. When inviting an unrecorded person, the inviter supplies at least given name and surname as provisional invitation data. Issuance alone creates no genealogical person. After successful acceptance, establish the person object if necessary, then the user/participant association. The invitation does not become a genealogical object; its provisional data need not be decomposed into genealogical information objects.
+- **Recipient checks:** In both variants compare entered given name and surname and, whenever already known, date of birth against the recorded or provisional data. Authorized project administrators manually clarify discrepancies rather than guessing or automatically rejecting the association. The purpose is to check that the invitation reached the intended person, typically within trusted personal communication outside Life Tree; matching attributes are not proof of identity or authentication. An additional randomly generated six-digit PIN must expire.
+- **Consent:** Explicit acceptance of the offered role and its associated rights and responsibilities is required before participation. See [project role](#project-role).
+- **Open questions:** Secure link binding without unnecessary disclosure, token and PIN delivery, lifetime (24 hours was only a proposal), attempt limits, replay prevention, verification, discrepancy handling, authenticated account reuse, duplicate or incorrect associations, safe creation, expiry, revocation and retention. Invitation data and credentials remain protected. See [TECHNICAL.md](TECHNICAL.md#invitation-security).
+- **Reference:** Backlog consolidation, BL-005/006.
 
 ### Observer
 
@@ -242,23 +296,33 @@ The connection between a user and the genealogical representation of that human 
 
 An independently managed working and data context for genealogical research.
 
-- **Principles:** Projects retain their independence during authorized cross-project collaboration. See [person identity](#person-identity).
+- **Principles:** Projects retain their independence during authorized cross-project collaboration. See [person identity](#person-identity). Project lifecycle distinguishes initial setup, standby pending role acceptance and other founding prerequisites, and active operation. Regular genealogical work is not available during setup or standby. Following initial activation, missing succession coverage does not automatically return the project to standby; see [succession chain](#succession-chain).
+- **Open questions:** Allowed setup actions, activation prerequisites, rejection/expiry, state transitions and their enforcement.
 - **Distinction:** A project is not equivalent to a family tree.
 - **References:** [PROJECT.md](PROJECT.md), section 3; F11.
+
+### Founder
+
+The permanent historical title of the person initiating a project and designated as its initial responsible person.
+
+- **Principles:** One person may initiate setup. Founding must present concise, readable information about responsibilities, available options and prerequisites. Initial activation requires explicit acceptance by the initial responsible person and a distinct successor.
+- **Distinction:** The founder title grants no inherent permissions or continuing project responsibility. It is not a technical authorization role.
+- **Open questions:** Detailed founding workflow, allowed actions before activation and precise content/legal assessment of founding guidance.
+- **Reference:** Backlog consolidation, BL-008.
 
 ### Project responsible person
 
 The person holding overall organizational responsibility for a genealogical project, as distinguished from its operational administration.
 
-- **Principles:** Each project has exactly one responsible person. This person appoints project administrators and may also act as an administrator.
-- **Open questions:** Delegation, decision-making authority, conflict resolution and transfer of responsibility.
+- **Principles:** Each project has exactly one responsible person. This person appoints project administrators and may also act as an administrator. The role is primarily organizational, including applicable legal responsibilities (without itself determining statutory status), decisions on project key management including whether to change the randomly generated project key, and decisions on restoration of project data to an earlier or backup state. Distinguish organizational decision authority from technical execution, possession of usable keys and protected data access. The responsible person manages succession coverage and permissible emergency preparations, project file usage within system limits, and project-specific display labels; see the corresponding domain principles and PROJECT.md section 5.
+- **Open questions:** Delegation, conflict resolution, transfer of responsibility and mechanisms for key management and restoration decisions.
 - **References:** [PROJECT.md](PROJECT.md), section 5; F37–F41.
 
 ### Project administrator
 
 A person responsible for operational administration of a genealogical project within the applicable authority.
 
-- **Principles:** Multiple administrators may be appointed by the project responsible person. Each appointment requires the explicit consent of the appointee.
+- **Principles:** Multiple administrators may be appointed by the project responsible person. Each appointment requires the explicit consent of the appointee. Operational project administration is independent of the successor role.
 - **Open questions:** Specific permissions, delegation and the relationship to moderation functions.
 - **References:** [PROJECT.md](PROJECT.md), section 5; F38–F41.
 
@@ -266,10 +330,20 @@ A person responsible for operational administration of a genealogical project wi
 
 The designated person intended to assume the role of project responsible person.
 
-- **Principles:** At project creation, the responsible person and the designated successor must be different persons. Project creation is completed only after both explicitly accept their respective roles.
+- **Principles:** At project creation, the responsible person and the designated successor must be different persons. Project creation is completed only after both explicitly accept their respective roles. Successors have an organizational function independent of operational project administration and need not perform genealogical work. Technical preparation for succession must not be equated with currently effective authority.
 - **Distinction:** Organizational, legal and technical succession must be investigated separately. The role does not automatically confer legal heirship.
 - **Open questions:** Replacement, unavailability, transfer procedures and recovery arrangements.
 - **References:** F42–F44.
+
+### Succession chain
+
+An ordered set of designated successors for continuity of project responsibility.
+
+- **Principles:** An established project must maintain at least one successor, without a fixed maximum. Successors explicitly accept their roles and know they join an ordered chain. When the first successor assumes responsibility, the others advance in order. The new responsible person may supplement or reorder the chain. Notify successors of changes in position.
+- **Vacancy:** If the requirement is no longer met, notify the current responsible person directly and retain a visible warning until coverage is restored; acknowledgement alone is insufficient. Remediation remains the responsible person's obligation, not the installation operator's. No automatic suspension or return to standby is authorized.
+- **Emergency preparation:** Provide tools for advance configuration by the responsible person during normal operation of permissible additional procedures when all designated candidates are unavailable. The toolset may be extended. A time-limited vote among all participants or all administrators and an administrator-recorded date of death as a trigger are investigation candidates only. A recorded death date does not itself verify death or authorize transfer. No procedure may be introduced during an emergency to circumvent security, grant the operator project authority by virtue of system operation, or equate organizational succession with cryptographic recovery.
+- **Open questions:** Transition triggers, initiative to assume responsibility, replacement, notifications and escalation, consent on position changes, eligibility, quorum, erroneous or abusive triggers, conflicting/corrected death statements, and availability of cryptographic recovery capabilities. No automatic transfer or specific emergency tool is approved.
+- **Reference:** Backlog consolidation, BL-008/014.
 
 ### Installation operator
 
@@ -289,7 +363,7 @@ The person or entity developing and providing the Life Tree application.
 
 A defined function and area of responsibility within a genealogical project.
 
-- **Principles:** Each role assignment requires the explicit consent of the intended person.
+- **Principles:** Each role assignment, including subsequent new roles, requires explicit consent of the intended person. Permission withdrawal is a separate matter. Distinguish organizational functions, effective permissions and technical or cryptographic capabilities.
 - **Distinction:** A role describes a function and responsibility; a [permission](#permission) determines which actions are authorized.
 - **Open questions:** Additional roles, moderation and delegation.
 - **References:** F36–F41; B.4.6 clarification.

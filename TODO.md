@@ -48,21 +48,25 @@ Deferred validation (not a prerequisite for Phase D):
 
 - [ ] Execute practical Linux installation and acceptance tests at a suitable later project stage, against the then-current revision and the criteria in TECHNICAL.md section 6. No distribution, tester or date is committed.
 
+## Pre-Phase D backlog consolidation (completed at requirements-transfer level)
+
+- [x] Clarify and transfer accepted requirements from the four backlog work packages; retain unresolved technical investigations and later feature proposals in their responsible locations. Owner-approved transfer scope recorded on 2026-12-04. See the [pre-transfer backlog](https://github.com/ChristianEngel19820128/life-tree/blob/61290f989a3b070bcceb3886aeb2437a6796f5bf/BACKLOG.md) for original entry IDs and detailed decision history.
+
 ## Phase D – Domain model and security foundations
 
-- [ ] Consolidate the requirements relevant to the initial implementation scope.
-- [ ] Investigate the domain model and its technical representation.
-- [ ] Establish the security threat model.
-- [ ] Investigate encryption, key management, protected metadata, operator trust boundaries and recovery.
-- [ ] Investigate SQL-based searchability of encrypted information, including prefix and temporal indexes, combined queries, relationship traversal and information-quality filters; evaluate correctness, decryption scope, performance and leakage.
-- [ ] Investigate authentication and authorization, including personal data controls and observer/comment permissions.
-- [ ] Define a small, verifiable initial implementation scope.
+- [ ] D.1 – Consolidate requirements relevant to the initial implementation scope using PROJECT.md, GLOSSARY.md and TECHNICAL.md; distinguish binding requirements, investigation candidates, dependencies and later features. Review the remaining backlog as relevant without prematurely accepting proposals.
+- [ ] D.2 – Investigate the domain model and technical representation, including person/user/project identity, statements and revisions, independent provenance, sources and protected files, file associations and lifecycle, temporal/geographical precision, stable types and customizable labels, invitation objects, founding states and succession. Evaluate database/table allocation and consistent relationships; no schema is predetermined.
+- [ ] D.3 – Establish the threat model, including installation-operator trust boundaries, active privileged interference, identity and project-context leakage, semantic and structural metadata, file/preview exposure, logging and audit exposure, and acceptable residual risks.
+- [ ] D.4 – Investigate encryption, key management, protected metadata, operator-independent confidentiality, backup/restore and recovery (including separate system emergency access and project-key recovery), protected files and performance/limits, and audit/diagnostic protections. Evaluate processing location, key handling, project-specific restoration consistency and safe configuration/warnings.
+- [ ] D.5 – Investigate SQL-based searchability of encrypted information, including prefix and temporal indexes, incomplete/uncertain dates, Unicode normalization, combined queries, relationship traversal and information-quality filters; evaluate correctness, decryption scope, performance and leakage. Preserve original values and semantic identity.
+- [ ] D.6 – Investigate authentication and authorization, including invitations/recipient checks and role consent, project-context enforcement, two-person cross-project approval and key prerequisites, succession transitions and emergency procedures, notifications, personal data controls, observer/comment permissions, file access and limits, audit access, PostgreSQL delegation, bootstrap/routine privileges, system accounts and independent maintenance access.
+- [ ] D.7 – Define a small, verifiable initial implementation scope, including security prerequisites, dependency and feasibility findings, and acceptance criteria. Establish the appropriate sequencing of later provisioning, administration, localization, visualization and attachment capabilities without presuming their full implementation in the first increment.
 
 ## Planning principles
 
 The detailed sequence of later investigations remains subject to joint review.
 
-Review [BACKLOG.md](BACKLOG.md) at suitable work-package boundaries. Its active entries remain pending clarification and do not authorize implementation. The optional 3D family tree investigation remains an open question in GLOSSARY.md; visualization performance criteria are addressed in TECHNICAL.md.
+Review [BACKLOG.md](BACKLOG.md) at suitable work-package boundaries. Its remaining active entries retain later feature proposals and partly relevant investigations; they do not authorize implementation. D.1 remains open after pre-Phase D consolidation; the transferred requirements do not themselves determine initial implementation scope. Guided provisioning, system administration, localization and protected files are confirmed requirements, with detailed architecture/automation and delivery sequence still open. Consider the remaining usability, preferences and HTTPS/deployment proposals where they affect the architectural prerequisites. The optional 3D family tree investigation remains an open question in GLOSSARY.md; visualization performance criteria are addressed in TECHNICAL.md.
 
 Additional tasks identified during investigations must not automatically become active parallel work assignments.
 

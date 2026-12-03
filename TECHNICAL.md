@@ -50,6 +50,22 @@ Required data structures must be managed automatically by the application; users
 
 A publicly operated service is not part of the current deployment commitment. Installation and configuration requirements will be documented as the technical foundations mature.
 
+### Guided provisioning and system administration
+
+The confirmed initial setup workflow is to install PostgreSQL and Life Tree, initialize using a sufficiently privileged PostgreSQL administrative account, automatically provision necessary database structures and technical roles, establish the Life Tree system administrator and mandatory fallback account, then complete initialization and transition to routine administration through the Life Tree frontend. Use elevated PostgreSQL setup credentials only for necessary privileged steps, without permanent retention in Life Tree. Protect existing PostgreSQL installations and data, use least privilege in routine operation, and give the operator concise, understandable security guidance.
+
+Provide a dedicated frontend system-administration context separate from genealogical project views, as comprehensively as feasible for routine administration. Investigate suitable administrative operations, access restrictions, required privileges, upgrades, safe management of elevated credentials and independent maintenance access when the application or database is unavailable. Separate PostgreSQL roles, application system accounts and project roles. No database/schema/table allocation, installer, privileged runtime account, separate service architecture or execution mechanism is approved.
+
+### Internationalization
+
+Implement end-to-end Unicode/UTF-8 support from the beginning and prepare translation-ready resources for the German/English interface and system messages. Preserve original genealogical content without automatically translating or rewriting it. Display dates and numbers in accordance with the selected interface locale without changing stored values or their precision. Use stable language-independent semantic identifiers for information and relationship types, distinct from project-specific display labels as defined in GLOSSARY.md. Investigate a separate administration table for label definitions, Unicode fonts and bidirectional rendering (including Persian and Korean labels), safe fallback to recommended labels, visibility, configuration history and protection of semantic metadata. Exact locale handling, preferences, normalization (section 5), further interface languages and libraries remain open. No particular label-table schema is approved.
+
+### Protected file storage
+
+Implement the domain requirements for [protected files](GLOSSARY.md#protected-file) and the resource decision boundaries in PROJECT.md sections 1 and 5. Protect files, sensitive filenames and metadata, previews and their associations under section 4, including during upload, retrieval and backup/restore. Investigate encrypted binary storage (BLOBs) in PostgreSQL and an appropriate table/storage model separating binary content, associations and metadata. No specific storage representation is approved.
+
+Evaluate supported formats, particularly large files and video, file size and total storage limits, system/project limit enforcement, on-demand retrieval, previews, upload and retrieval resource consumption, database performance and backup/restore impact. Provide practical recommendations and investigate safe defaults. Specific supported formats, video capability, numeric limits, access enforcement, lifecycle and storage design remain open. Protected files must not create an alternate path to restricted project content.
+
 ## 3. Existing prototype
 
 The existing file source/lifetree/app.py serves as a technical connectivity experiment between Python and PostgreSQL.
@@ -87,6 +103,34 @@ The following approaches arose from the project owner's prior working knowledge 
 - Keyed search indexes (e.g. blind indexes based on HMAC with a separate search key) as a candidate for SQL-based search; see section 5.
 
 The threat model, protected data scope, key management, authorization model, processing location and recovery procedures remain subject to investigation. No particular encryption, key-management or database architecture has been approved. No security architecture has been implemented or verified against these requirements.
+
+### System access and recovery
+
+The confirmed application-level system role model distinguishes system administrator and mandatory fallback administrator, established at initial provisioning. The fallback administrator is a technical emergency account exclusively for recovery of access to the Life Tree system administrator account (e.g. forgotten password), not ordinary participant account recovery, project keys, protected content or project responsibility. It need not be assigned to a distinct natural person and may be used by authorized administrators. This does not authorize shared ordinary administrator credentials or additional fallback privileges. The number of PostgreSQL roles/accounts is not prescribed by this model.
+
+System administrators may create and technically restore backups while protected contents remain encrypted, without obtaining plaintext or usable project keys merely through system privileges. Organizational decisions on project-specific restoration remain with the project responsible person (GLOSSARY.md); distinguish full-installation recovery from project-specific restoration. Neither system role may gain project authority or a general decryption key solely through technical privileges.
+
+Investigate independent credential availability and secure custody, provisioning, permitted use, activation, recovery verification, individual attribution and audit, least privilege, loss of emergency access, backup consistency and restoration scope, key availability and independent maintenance access. Distinguish password reset from cryptographic recovery and organizational succession. No recovery protocol or backup format is approved.
+
+### Invitation security
+
+Implement the [invitation](GLOSSARY.md#invitation) and role consent requirements, with protection of administrative invitation data and credentials. Investigate secure binding of the project-specific person ID, unpredictable invitation tokens, expiring six-digit PIN handling, independent delivery, attempt limits, replay prevention, authenticated account reuse, discrepancy handling, consent recording, lifecycle/retention and safe creation/association. Recipient-attribute checks do not replace authentication or access authorization. Protect project context and cross-project association metadata; no invitation or account authentication protocol is approved.
+
+### Cross-project access and delegation
+
+For intentional cross-project matching, the owner specified the prerequisite that both distinct project-specific keys be made available to the technical system for comparison. Enforce the separate two-person approval requirement in [GLOSSARY.md](GLOSSARY.md#person-identity) before matching or merging; possession of both keys alone does not demonstrate independent human approval. Investigate operation-scoped access to cryptographic capabilities, processing location, approval lifecycle, scope, lifetime, leakage and privileged interference. No cross-project key-sharing protocol is approved.
+
+Technical PostgreSQL role delegation, not user-defined application groups, is the subject of the earlier role-group proposal (BL-014). Distinguish invitation, explicit role acceptance, role membership, effective authorization, organizational responsibility, succession preparation and cryptographic capabilities. Effective restrictions must cover all authorized access paths, including alternate APIs and direct database access where applicable; technical role equivalence does not imply currently effective privileges. Evaluate narrowly scoped application-controlled delegation versus direct database-role delegation and least-privilege role mapping. It remains open whether participants or projects map to individual PostgreSQL roles.
+
+Documentation review (2026-12-04): PostgreSQL 16 introduced membership-specific INHERIT and SET options alongside ADMIN, and tightened CREATEROLE administration of existing roles to require appropriate ADMIN OPTION. A CREATEROLE holder with ADMIN OPTION can grant itself membership with expanded options; disabling INHERIT and SET is protection against accidental privilege use, not a robust boundary against deliberate escalation by that holder. See [PostgreSQL 16 release notes](https://www.postgresql.org/docs/16/release-16.html), [GRANT](https://www.postgresql.org/docs/16/sql-grant.html) and [role attributes](https://www.postgresql.org/docs/16/role-attributes.html). Recheck the approved target version during design. No SQL test, group hierarchy, permission matrix or role mapping is approved.
+
+### Audit and diagnostic records
+
+Provide traceability of relevant organizational and security-related actions, separately from independent statement provenance and [statement revision history](GLOSSARY.md#statement-revision-history). Investigate event coverage, actor/time attribution, previous/new values or references, correction reasons, authorized access, tamper resistance, confidentiality of audit data and metadata, retention, erasure and restoration consistency. Examples include role assignments/withdrawal, succession and emergency configuration, key changes, restoration, match/merge approvals, fallback-account use, file associations and label configuration. No audit schema, mandatory reason field, retention period or implementation is approved. Audit must not create alternate operator access to protected content or usable keys.
+
+The owner identified SQL logging as a risk even when stored data and backups are encrypted. Provide clear operator guidance and investigate safe defaults, effective configuration checks and warnings, parameterized SQL, error/diagnostic logging, activity monitoring and privileged runtime observation. Private self-hosting may reduce the trust conflict but does not eliminate the technical risk. Technical diagnostic logs are distinct from protected project audit records; persistent plaintext logging is prohibited under the confirmed protection requirements.
+
+Documentation review (2026-12-04): PostgreSQL [error reporting and logging](https://www.postgresql.org/docs/current/runtime-config-logging.html) describes sensitive data and password exposure through logged statements, including bound parameter values; statement-duration and error logging have separate settings. [Activity statistics](https://www.postgresql.org/docs/current/monitoring-stats.html) expose query activity to privileged roles. The [pgcrypto security limitations](https://www.postgresql.org/docs/current/pgcrypto.html) require trust in system and database administrators because cryptographic operations execute within the database; local/TLS connections alone do not address privileged observation. Disabling parameter logging alone cannot guarantee confidentiality against a privileged operator. Assess these findings against the actual target version, threat model and processing architecture. No practical logging, role-delegation or cryptographic security test has been performed here; no configuration change or database-side encryption design is approved.
 
 ## 5. Searchability of encrypted information
 
@@ -303,6 +347,9 @@ The following areas remain open:
 - Searchability of encrypted information
 - Collaboration and information sharing
 - Recovery and succession mechanisms
+- Protected file storage and resource enforcement
+- Internationalization and project-specific display labels
+- Change history, audit and diagnostic logging
 - Installation and deployment procedures
 - Automated testing
 

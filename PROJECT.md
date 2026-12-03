@@ -12,13 +12,13 @@ Life Tree is intended to support the preservation and further development of gen
 
 The application must respect the distinction between documented genealogical information and established historical truth.
 
-Life Tree is a purpose-specific genealogy application, not a social media platform or a general communication service. Object-related comment threads support genealogical discussion and collaborative information management. A general chat or private messaging function is outside the intended scope. Feature decisions must be guided by the genealogical purpose of the application.
+Life Tree is a purpose-specific genealogy application, not a social media platform or a general communication service. Object-related comment threads support genealogical discussion and collaborative information management. A general chat or private messaging function is outside the intended scope. Feature decisions must be guided by the genealogical purpose of the application. Life Tree supports optional protected files for genealogical information and source documentation, but is not intended as a general family photo or video archive. Relevant files are not categorically excluded merely because of their media format; practical storage and performance limits apply. See [GLOSSARY.md](GLOSSARY.md#protected-file) and [TECHNICAL.md](TECHNICAL.md#protected-file-storage).
 
 ## 2. Operating model
 
 Life Tree is primarily intended for private self-hosting, particularly by individual family researchers and small groups working together in a family context. A typical working assumption is one to three active participants per project, based on the project owner's prior market exploration and observations of use. This is a design orientation, not a verified market statistic or a limit on project size.
 
-Installation, configuration and ongoing maintenance must remain manageable for the intended users. Larger projects are not excluded. Offering a publicly operated service is an open future option, not a current commitment; its additional technical, organizational and legal requirements would need separate investigation.
+Installation, configuration and ongoing maintenance must remain manageable for the intended users. Routine system administration should be possible as comprehensively as feasible through a dedicated Life Tree frontend administration context; see [TECHNICAL.md](TECHNICAL.md#guided-provisioning-and-system-administration). Larger projects are not excluded. Offering a publicly operated service is an open future option, not a current commitment; its additional technical, organizational and legal requirements would need separate investigation.
 
 The project developer provides the application source code, documentation and installation guidance as the project develops.
 
@@ -66,7 +66,7 @@ Independently originated statements and their provenance must remain distinguish
 
 The detailed definitions, domain requirements and unresolved modeling questions are addressed by the domain specification.
 
-The detailed domain model remains subject to ongoing investigation. No particular database representation follows automatically from these project principles.
+The detailed domain model remains subject to ongoing investigation. No particular database representation follows automatically from these project principles. User-selectable German and English interface languages are required, with technical extensibility from the beginning. Project-specific genealogical display labels are independent of menu language and stable domain meaning; see [GLOSSARY.md](GLOSSARY.md#genealogical-display-label) and [TECHNICAL.md](TECHNICAL.md#internationalization).
 
 ## 5. Responsibility and organizational boundaries
 
@@ -81,9 +81,9 @@ These functions are distinct, although the same person may perform more than one
 
 Organizational responsibility for a genealogical project is distinct from its operational administration and the technical operation of the underlying installation.
 
-The installation operator does not automatically obtain genealogical decision-making authority or access rights merely through the operation of the infrastructure.
+The installation operator does not automatically obtain genealogical decision-making authority or access rights merely through the operation of the infrastructure. The operator sets system-wide acceptable file-size and resource limits. Within those limits the project responsible person decides what and how much file material is appropriate for the project. Provide practical recommendations and configurable options rather than unnecessarily prescribing appropriate genealogical practice; security and applicable legal requirements remain binding.
 
-Project responsibility, operational administration, participation and succession are governed by the applicable domain requirements.
+Project responsibility, operational administration, participation and succession are governed by the applicable domain requirements. System administration and its mandatory technical emergency access account are separate from genealogical project roles and organizational succession; see [TECHNICAL.md](TECHNICAL.md#system-access-and-recovery).
 
 The detailed role definitions, assignment rules, authorization requirements and succession procedures are addressed by the domain and technical specifications.
 
