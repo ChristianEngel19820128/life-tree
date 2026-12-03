@@ -12,18 +12,26 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Historical truth](#historical-truth)
 - [Information object](#information-object)
 - [Information value](#information-value)
+- [Installation operator](#installation-operator)
 - [Participation](#participation)
+- [Permission](#permission)
 - [Person](#person)
 - [Person identity](#person-identity)
 - [Person relationship network](#person-relationship-network)
 - [Person–user association](#personuser-association)
 - [Preferred statement](#preferred-statement)
+- [Project](#project)
+- [Project administrator](#project-administrator)
+- [Project responsible person](#project-responsible-person)
+- [Project role](#project-role)
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
 - [Relationship type](#relationship-type)
+- [Software developer](#software-developer)
 - [Source](#source)
 - [Source dependency](#source-dependency)
 - [Statement](#statement)
+- [Successor](#successor)
 - [User](#user)
 
 ## Persons and identity
@@ -206,3 +214,69 @@ The connection between a user and the genealogical representation of that human 
 - **Principles:** The association is required for project participation but is not required for the existence of a genealogical person. An association alone does not grant specific permissions.
 - **Open questions:** Cardinality, identity verification, creation and association during invitations, incorrect associations and the handling of deceased users.
 - **References:** F33–F36; B.4.5 clarification.
+
+## Projects, roles and responsibilities
+
+### Project
+
+An independently managed working and data context for genealogical research.
+
+- **Principles:** Projects retain their independence during authorized cross-project collaboration. See [person identity](#person-identity).
+- **Distinction:** A project is not equivalent to a family tree.
+- **References:** [PROJECT.md](PROJECT.md), section 3; F11.
+
+### Project responsible person
+
+The person holding overall organizational responsibility for a genealogical project, as distinguished from its operational administration.
+
+- **Principles:** Each project has exactly one responsible person. This person appoints project administrators and may also act as an administrator.
+- **Open questions:** Delegation, decision-making authority, conflict resolution and transfer of responsibility.
+- **References:** [PROJECT.md](PROJECT.md), section 5; F37–F41.
+
+### Project administrator
+
+A person responsible for operational administration of a genealogical project within the applicable authority.
+
+- **Principles:** Multiple administrators may be appointed by the project responsible person. Each appointment requires the explicit consent of the appointee.
+- **Open questions:** Specific permissions, delegation and the relationship to moderation functions.
+- **References:** [PROJECT.md](PROJECT.md), section 5; F38–F41.
+
+### Successor
+
+The designated person intended to assume the role of project responsible person.
+
+- **Principles:** At project creation, the responsible person and the designated successor must be different persons. Project creation is completed only after both explicitly accept their respective roles.
+- **Distinction:** Organizational, legal and technical succession must be investigated separately. The role does not automatically confer legal heirship.
+- **Open questions:** Replacement, unavailability, transfer procedures and recovery arrangements.
+- **References:** F42–F44.
+
+### Installation operator
+
+The person or entity providing and technically operating a particular Life Tree installation.
+
+- **Distinction:** Technical operation does not in itself confer genealogical decision-making authority or access to protected private genealogical content. See the trust requirements in [PROJECT.md](PROJECT.md), sections 5–6, and [TECHNICAL.md](TECHNICAL.md).
+- **References:** F45–F48.
+
+### Software developer
+
+The person or entity developing and providing the Life Tree application.
+
+- **Distinction:** Development and provision of the software are distinct from operating a particular installation and managing genealogical projects. These functions may be performed by the same person. Software-defined functions do not automatically determine statutory or legal responsibilities.
+- **References:** [PROJECT.md](PROJECT.md), sections 2 and 5; F45–F48.
+
+### Project role
+
+A defined function and area of responsibility within a genealogical project.
+
+- **Principles:** Each role assignment requires the explicit consent of the intended person.
+- **Distinction:** A role describes a function and responsibility; a [permission](#permission) determines which actions are authorized.
+- **Open questions:** Additional roles, moderation and delegation.
+- **References:** F36–F41; B.4.6 clarification.
+
+### Permission
+
+An authorization to perform a particular action within the applicable scope.
+
+- **Distinction:** Permissions are distinct from organizational roles and from a person–user association.
+- **Open questions:** Assignment of permissions, individual rights, role mappings, delegation and enforcement mechanisms.
+- **References:** F36, F50; B.4.6 clarification.

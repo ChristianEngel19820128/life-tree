@@ -25,6 +25,8 @@ B.4.4 has been confirmed and consolidated in GLOSSARY.md. Sources can be associa
 
 B.4.5 has been confirmed and consolidated in GLOSSARY.md. Every participating user must have an associated genealogical person in the respective project, without requiring a family relationship to other persons. Genealogical persons may exist without users, and an association alone does not grant specific permissions. Cardinality, invitations and authorization details remain open.
 
+B.4.6 has been confirmed and consolidated in GLOSSARY.md. The project, responsible person, administrators, successor, installation operator, software developer, project roles and permissions are defined. Organizational responsibility, operational administration and concrete permissions remain distinct; detailed authorization, succession and legal questions remain open. All six glossary work packages are now documented; the final integrated review of B.4 remains pending.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -33,8 +35,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4.6 – Consolidate projects, project roles, responsibilities and succession.**
+**B.4 – Final integrated review of the domain glossary.**
 
-Use Chapter 10 of the knowledge transfer (especially F11 and F37–F48), the participation definitions established in B.4.5, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
+Review GLOSSARY.md against the confirmed results of B.4.1–B.4.6, Chapter 10 of the knowledge transfer (especially F09–F44 and F47), and PROJECT.md. Check coverage, terminology, consistency, documentation boundaries, index links and explicit treatment of open questions. Obtain joint acceptance before marking B.4 complete and proceeding to B.5. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
