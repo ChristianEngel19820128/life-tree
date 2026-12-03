@@ -182,6 +182,8 @@ Confirmed development and testing principles:
 
 The detailed toolchain, test strategy and acceptance criteria remain open.
 
+On 2026-12-03 the owner clarified that GitHub Desktop is used for local repository management; the earlier PowerShell command lookup only established that Git was not available via that shell. The reference directory was populated from source archives; whether it is already a Git working copy remains unverified. The owner currently has no Linux system available. Phase C Linux investigation therefore proceeds by documentation and static compatibility assessment, with practical Linux verification deferred. A colleague may be able to assist at a later project stage, but no tester, distribution or date is committed.
+
 Real genealogical data used for private local investigations must not be committed to the public repository.
 
 ### Phase C test foundation (implemented and tested 2026-12-03)
