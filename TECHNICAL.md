@@ -251,6 +251,40 @@ For manual acceptance, start the reference application against lifetree_dev as d
 
 The owner reported successful local execution of both suites on 2026-12-03 following the test package at develop revision 8a12a20: 11 isolated tests in 0.180 s (OK) and 3 PostgreSQL integration tests in 0.124 s (OK), totaling 14 successful tests. The reported aggregate results imply that the included identity, privilege, round-trip and rollback cleanup assertions passed. The agent did not execute the tests on the owner's PC or independently verify the extracted local files. The reported timings describe this run only, not a performance benchmark. This completes the scoped Phase C test foundation; future domain, security, performance and platform-specific tests remain to be established.
 
+### Phase C cross-platform setup investigation (2026-12-03; practical Linux verification deferred)
+
+Documentation and static inspection of the current experiment and test suite support a common native, manual development setup. No Linux installation or test execution was performed. No distribution or architecture is approved as a supported operating target yet.
+
+- [Python 3.15.2](https://www.python.org/downloads/release/python-3152/) is available as source. Linux distribution defaults may lag the approved reference (for example, [Ubuntu 26.04 LTS](https://packages.ubuntu.com/resolute/python3) defaults to Python 3.14). Prefer a suitable maintained distribution package where available; otherwise investigate a separately installed, verified CPython build. Never replace the OS-managed Python interpreter; see [Python's Unix installation guidance](https://docs.python.org/3/using/unix.html). Exact build prerequisites and update procedures depend on the target distribution.
+- [PostgreSQL 19.0](https://www.postgresql.org/about/news/postgresql-19-released-3449/) was released on 2026-11-19. The [PGDG APT repository](https://wiki.postgresql.org/wiki/Apt) lists PostgreSQL 19 for supported Debian/Ubuntu targets. Check actual package and architecture availability on the selected system; do not assume the distribution default or an unversioned package matches the reference. Prefer native package management and a dedicated cluster rather than changing an existing cluster.
+- [psycopg-binary 3.3.9](https://pypi.org/project/psycopg-binary/3.3.9/#files) lists CPython 3.15 wheels for Linux x86-64 and ARM64, among other targets; no separate client library or compiler is expected for a compatible wheel. Verify the complete pinned dependency installation and imports on the target; package availability is not a runtime test. Upstream general support and development documentation are not identical, so no additional support claim is made.
+- [Waitress 3.0.2](https://docs.pylonsproject.org/projects/waitress/en/stable/) documents Unix and Windows operation. The application and tests use portable Python, Flask and SQL rather than OS-specific APIs; this is static evidence only.
+- [Python venv](https://docs.python.org/3/library/venv.html) uses Scripts on Windows and bin on Linux. Create a fresh local virtual environment rather than copying one across operating systems. Install the same requirements-test.txt from the verified repository revision. No separate frontend runtime, Node.js, XAMPP, container or public web server is required by the current experiment.
+
+Proposed reproducible sequence for both platforms:
+
+1. Record OS release, CPU architecture, source revision, interpreter, server and dependency versions. Select an upstream-supported OS for future operating validation. Check port availability and preserve existing services/data.
+2. Install the verified Python and PostgreSQL versions from appropriate trusted sources. Create a separate PostgreSQL cluster/data directory with UTF8, restricted service-account permissions, IPv4 loopback on port 5433 and SCRAM password authentication for the test TCP connections. Inspect effective settings and pg_hba_file_rules; do not weaken existing Unix socket authentication or other cluster settings. Linux package-managed configuration and service paths vary. Existing reference Windows directory ACLs remain an open production issue.
+3. Create lifetree_dev and lifetree_test with separate limited logins and the experimental person table as documented above. Provision with an administrator only; the application runs unprivileged. Keep the two databases synthetic and the automated test table empty. No external listeners or firewall forwarding.
+4. Obtain the same repository revision and create .venv using the verified interpreter; for Linux the illustrative commands from the repository root are:
+
+```bash
+python3.15 --version
+python3.15 -m venv .venv
+.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Continue only after confirming the intended interpreter and dependency versions. Use the existing Windows Scripts paths on Windows. The Linux commands are proposed and unexecuted.
+
+5. Run the separate guarded integration suite with a temporarily provided LIFETREE_TEST_PASSWORD, using the existing command with .venv/bin/python on Linux. Keep passwords out of command history and source control. The current guard requires the exact test database, role, loopback address and port 5433; do not relax it to accommodate a different setup.
+6. Start the experimental application from the repository root as the normal user with explicit PGHOST=127.0.0.1, PGPORT=5433, PGDATABASE=lifetree_dev and PGUSER=lifetree_dev_app, plus a temporarily provided PGPASSWORD. Use .venv/bin/waitress-serve --listen=127.0.0.1:5001 source.lifetree.app:app on Linux (Windows uses Scripts/waitress-serve.exe). Stop with Ctrl+C and remove the temporary credential environment variables. This is a local synthetic-data procedure, not an operating security or service-management design.
+
+Later Linux acceptance: record the selected distribution, exact revision and versions; verify the separate cluster, listener bindings, TCP authentication and directory permissions; reproduce a fresh dependency install and pip check; require the full isolated and integration test suites to pass (currently 11 and 3) including rollback cleanup; repeat the eight C.1 browser checks and direct UTF8 database verification; record actual results, differences and failures. Revalidate the procedure for the repository revision available at that time. A colleague may assist but is not committed; CI remains an optional later investigation. No Linux pass or production readiness is claimed.
+
+Remaining prerequisites for actual deployment (not blockers for the current experiment): supported operating system and update process, final credential handling, threat model, authorization, encrypted data and backups, recovery, TLS/reverse proxy, network exposure and production file permissions. Service management, installers, packaging and automation remain open. No new installation or implementation is needed to conclude this documentation/static investigation, subject to owner review.
+
 ### Visualization performance
 
 If optional 3D family tree visualization is approved following investigation, interactive navigation should remain smooth on representative target devices for the supported graph sizes. Evaluate rendering performance, frame timing, responsiveness and memory use with representative synthetic genealogical networks. Concrete performance thresholds, device classes and rendering technology remain open.
