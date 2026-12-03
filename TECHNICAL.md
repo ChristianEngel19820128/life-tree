@@ -91,9 +91,15 @@ Investigate the same bounded-prefix principle using HMAC-SHA-256 as the preferre
 
 For queries longer than the indexed prefix, use the index to select candidates and verify the full requested prefix or exact value within authorized processing. Evaluate candidate counts, performance, index maintenance, normalization (including case, Unicode and multi-word values), key rotation, authorization enforcement and leakage from token equality, frequency and access patterns. Indexing the final character as an additional filter is an optional investigation, not a requirement; assess its incremental utility and privacy cost.
 
+### Date and range search
+
+Year-based candidate selection is sufficient for date and date-range searches. Exact dates and more precise range boundaries may be checked after selective decryption within authorized processing. This does not require storing or exposing calendar years in plaintext.
+
+Investigate keyed year tokens as a candidate mechanism for SQL-based selection, including the cost of long ranges, handling of incomplete or uncertain dates and date intervals, and the risk of leaking temporal patterns. Candidate selection must not silently exclude relevant records merely because their dates are incomplete or uncertain; the intended matching semantics remain to be clarified. No specific temporal index is approved.
+
 ### Remaining search questions
 
-Date and range searches, combined criteria, relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
+Combined criteria, relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
 
 ## 6. Development and testing environment
 
