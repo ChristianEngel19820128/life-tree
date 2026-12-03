@@ -55,7 +55,8 @@ Entries distinguish recalled or proposed requirements from optional investigatio
 - **Origin:** Owner's collected notes and recollections.
 - **Status:** Proposed onboarding refinement.
 - **Intent:** Allow an authorized invitation of someone not yet recorded as a genealogical person, including someone without a family relationship to existing persons. Require at least given name and surname, create the corresponding person record and establish the person-user association for participation.
-- **Investigation:** Determine who supplies the minimum data, when the record is created, how consent and identity checks work, how duplicates and unaccepted invitations are handled, and whether other minimum attributes are needed. Coordinate with BL-005 and the confirmed participation principles in GLOSSARY.md.
+- **Owner clarification:** Use a unified invitation process for both BL-005 and BL-006. An invitation is a separate persistent database object outside the genealogical information network; for a not-yet-recorded person, the inviter supplies at least given name and surname as provisional invitation data. No genealogical person object is created merely by issuing an invitation. After successful acceptance, establish the person object and then the user/participant association; the invitation itself does not become a genealogical object. Invitation data does not require decomposition into genealogical information objects. The concrete database representation is open.
+- **Investigation:** Clarify acceptance and consent, reuse of existing user accounts, duplicate detection, safe creation of the person and association, and expiry, revocation and retention of invitation data. The separate invitation object does not exempt personal data or credentials from the applicable protection requirements. Coordinate with BL-005 and the confirmed participation principles in GLOSSARY.md.
 
 ### BL-007 – Interface languages and internationalization
 
