@@ -17,6 +17,8 @@ The revised process is to be evaluated through practical use in B.4 rather than 
 
 B.4 is in progress. The glossary location and compact entry structure have been agreed. B.4.1 (persons and genealogical identity) has been confirmed and documented in [GLOSSARY.md](GLOSSARY.md), including intentional project-specific person representations, collaboration-only cross-project matching and consolidation of information without unifying person objects. Separate physical database tables remain a proposed implementation, not an approved architecture.
 
+B.4.2 has been consolidated in the glossary, including relationships as independent information with their own properties, typed connections, the distinction between the genealogical information network and the person relationship network, and family trees as views. Directly recorded and derived relationships are documented as working definitions. Property and source allocation, derivation rules and physical storage remain open. A relational junction table was discussed as an illustrative implementation, not an approved database schema.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -25,8 +27,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4.2 – Consolidate relationships, relationship types, relationship networks and family trees.**
+**B.4.3 – Consolidate information objects, information values, statements and their distinctions.**
 
-Use Chapter 10 of the knowledge transfer (especially F12–F14 and F16–F17) and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
+Use Chapter 10 of the knowledge transfer (especially F18–F22 and F31–F32) and the relationship definitions established in B.4.2, together with the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
