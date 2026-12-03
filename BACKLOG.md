@@ -23,3 +23,11 @@ Entries distinguish recalled or proposed requirements from optional investigatio
 - **Status:** Recalled user-interface requirement; detailed behavior to be clarified.
 - **Intent:** Provide light and dark themes with manual selection. The default is automatic switching according to the current local time.
 - **Optional enhancement:** Investigate approximate sunrise and sunset times as switching boundaries. Exact timing, time-zone handling, location input, privacy-preserving calculation, preferences and accessibility remain open. No location tracking or specific calculation mechanism is approved.
+
+### BL-003 – Responsive browser interface for desktop and mobile devices
+
+- **Captured:** 2026-12-03.
+- **Origin:** New owner proposal extending the original platform-independent application goal.
+- **Status:** Proposed user-interface requirement; detailed scope to be investigated.
+- **Intent:** Make Life Tree accessible through a web browser on desktop computers, smartphones and tablets, including iPads, without requiring a separately distributed native application. Adapt the presentation to the available display area and interaction capabilities so that users can log in and comfortably explore genealogical information on their devices.
+- **Investigation:** Evaluate responsive layouts, viewport-based detection, portrait and landscape orientation, touch and pointer interaction, and device-appropriate presentation profiles. Consider automatic layout selection with a manual override or an explicit profile choice at login if needed. Determine which editing, search, commenting and family tree functions require mobile-specific adaptations. Coordinate with BL-002 while distinguishing layout profiles from light/dark color themes. No native app, detection mechanism, frontend framework, profile selection flow or mobile feature matrix is approved.
