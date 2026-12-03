@@ -14,6 +14,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Information object](#information-object)
 - [Information value](#information-value)
 - [Installation operator](#installation-operator)
+- [Observer](#observer)
 - [Participation](#participation)
 - [Permission](#permission)
 - [Person](#person)
@@ -100,8 +101,9 @@ The part of the genealogical information network consisting of persons and relat
 
 A genealogical view of a person relationship network or parts of it, potentially supplemented by further genealogical information.
 
+- **Principles:** Users must be able to explore freely selectable portions of the person relationship network within their permissions, not only browse individual person records. The view must make relevant missing information, uncertainties and conflicting statements recognizable without exposing restricted information. These indicators describe the state of genealogical knowledge, not a determination of historical truth.
 - **Distinction:** A family tree does not necessarily define an independent storage structure.
-- **Open questions:** Filters, visualization and saved views.
+- **Open questions:** Filters, visualization, saved views and the potential added value of an optional interactive three-dimensional view compared with a conventional two-dimensional view. Evaluate legibility, navigation, accessibility and performance; 3D visualization is an investigation candidate, not an approved feature.
 - **Reference:** F14; [PROJECT.md](PROJECT.md), section 4.
 
 ### Directly recorded relationship
@@ -127,7 +129,7 @@ A relationship inferred from other relationships.
 
 An independent genealogical object representing an information value that can be connected to other objects through typed relationships.
 
-- **Principles:** Distinct genealogical matters have independent information objects even when their values are identical. Intentional redundancy is acceptable.
+- **Principles:** Distinct genealogical matters have independent information objects even when their values are identical. Intentional redundancy is acceptable. Information objects are created as needed for recorded information; unused input fields do not require empty information objects.
 - **Distinction:** Equality of content alone does not establish a shared object identity.
 - **References:** F18–F21; B.4.3 clarification.
 
@@ -152,7 +154,7 @@ An independently originated piece of genealogical information concerning a parti
 
 A statement selected as authoritative for a genealogical matter by appropriately authorized persons.
 
-- **Principles:** Competing statements remain preserved and visible subject to applicable permissions. The selection may be accompanied by a reason.
+- **Principles:** Project administrators select the preferred statement within their applicable authority. The selection provides a clear primary presentation, not a restriction on access to other statements. Competing statements remain preserved and accessible when authorized, and their existence is indicated where permitted. The selection may be accompanied by a reason. Applicable personal data controls remain in effect.
 - **Distinction:** Selecting a preferred statement does not establish historical truth.
 - **References:** F22, F32.
 
@@ -160,8 +162,9 @@ A statement selected as authoritative for a genealogical matter by appropriately
 
 A sequence of comments associated with a genealogical information object for purpose-specific discussion and collaborative information management.
 
+- **Principles:** Observers must be able to comment on accessible information objects within their applicable permissions.
 - **Distinction:** Object-related comments support genealogical work; they are not a general chat or private messaging function. See [PROJECT.md](PROJECT.md), section 1.
-- **Open questions:** Comment permissions, moderation, retention and association with information objects and statements.
+- **Open questions:** Detailed comment permissions, moderation, retention and association with information objects and statements.
 - **Reference:** Confirmed clarification during B.5, 2026-12-03.
 
 ## Sources and evidence
@@ -215,6 +218,15 @@ Authorized involvement of a user in a genealogical project.
 - **Principles:** Every participating user has an associated genealogical person in the respective project. No family relationship to other persons is required. Participation and available activities are subject to applicable permissions. An existing genealogical person may be invited to participate.
 - **Open questions:** Invitation and onboarding procedures, permission assignment and participation lifecycle.
 - **References:** F35–F36; B.4.5 clarification.
+
+### Observer
+
+A project participant whose primary activity is viewing released genealogical information and contributing object-related comments rather than directly maintaining genealogical statements.
+
+- **Principles:** Observers must be able to view authorized person records, family tree excerpts and competing statements, and comment on accessible information objects. Direct editing of genealogical statements and selection of preferred statements require separate authorization.
+- **Distinction:** Observation is not exclusively passive participation. Applicable personal data controls and rights over one's own information remain unaffected.
+- **Open questions:** Detailed permission matrix and role assignment.
+- **Reference:** Confirmed clarification during B.5, 2026-12-03.
 
 ### Person–user association
 

@@ -31,6 +31,8 @@ Installation, configuration, updates and routine maintenance must remain managea
 
 The distribution of responsibilities between browser, application server and database, the choice of web framework, deployment topology and component architecture remain open. These decisions must be guided by the domain requirements and the security and searchability requirements in sections 4–5. No concrete client-server architecture or framework is approved.
 
+Required data structures must be managed automatically by the application; users work with genealogical information rather than database structures. Physical tables created on demand are an investigation candidate, not an approved database schema. See the information object principles in [GLOSSARY.md](GLOSSARY.md).
+
 A publicly operated service is not part of the current deployment commitment. Installation and configuration requirements will be documented as the technical foundations mature.
 
 ## 3. Existing prototype
@@ -43,19 +45,33 @@ The technologies and implementation patterns used by this experiment must not au
 
 ## 4. Security requirements
 
-The technical security concept must implement the privacy and trust requirements defined in [PROJECT.md](PROJECT.md), section 6, including data protection by design and by default and technical support for the applicable data subject rights. Detailed mechanisms for controlling visibility, sharing, access, correction, erasure and restriction remain to be established. The security architecture must account for residual risks during processing; no absolute security is claimed.
+The technical security concept must implement the privacy and trust requirements defined in [PROJECT.md](PROJECT.md), section 6, including data protection by design and by default and technical support for the applicable data subject rights. Detailed mechanisms for controlling visibility, sharing, access, correction, erasure and restriction remain to be established.
 
-Confirmed requirements:
+### Confirmed protection requirements
 
 - Access restrictions must be enforced technically.
-- Private genealogical content must be protected through encryption.
-- The security architecture must prevent the installation operator from independently decrypting protected private genealogical content.
-- A general operator-controlled master decryption key is excluded.
+- Data in transit must be protected using TLS on relevant communication paths.
+- Protected private genealogical content at rest, including backups, must be encrypted.
+- During authorized processing, only the data necessary for the operation may be decrypted. The duration of plaintext and usable key exposure must be minimized. Plaintext must not be persistently stored in logs, temporary files or caches.
+- The installation operator must not obtain regular access to protected plaintext or usable decryption keys solely through administrative privileges. A general operator-controlled master decryption key is excluded.
+- Risks arising from deliberate privileged interference with running systems and data processing must be investigated, mitigated where feasible and documented. Absolute protection against a privileged active operator is not claimed.
+- The protection scope must account for personal information inferable from relationships, relationship types, metadata and data structures, not only individual data values. Even identifiers and structural links may reveal information; permissible leakage remains to be assessed.
+- Prevention of access loss and recovery must be supported without bypassing the security concept. If all permissible access and recovery mechanisms are lost, irreversible data loss may be unavoidable.
 - Security requirements must not be weakened without explicit approval.
 
-The threat model, protected data scope, key management, authorization model and recovery procedures remain subject to investigation.
+References: knowledge transfer F49–F57, and confirmed B.5.3 refinements. The operator-access requirement clarifies F52 in accordance with PROJECT.md section 6.
 
-No security architecture has been implemented or verified against these requirements.
+### Candidate approaches for investigation
+
+The following approaches arose from the project owner's prior working knowledge and the subsequent discussion. They are hypotheses, not approved design decisions or verified security properties:
+
+- Project-specific master keys, with individually encrypted key copies for authorized users; password-based unlocking, suitable key derivation, revocation, rotation and recovery mechanisms remain to be investigated.
+- Field-level encryption of protected values; selective server-side or PostgreSQL-side encryption and decryption (e.g. pgcrypto), with TLS-protected communication. In the proposed database-side approach, the user's password would be supplied to database processing to unlock the user's encrypted project-key copy. The risks of password, key and plaintext exposure, including privileged runtime observation and query logging, require specific investigation.
+- Retaining technical identifiers and structural links in readable form where justified by the threat model; protecting the semantic meaning of relationship types and other personally identifying metadata.
+- Automatically created project-specific schemas or tables on demand, potentially using opaque physical identifiers and an encrypted project index mapping physical structures to domain meanings. Compare with shared or uniform schema approaches. Opaque identifiers alone are not cryptographic protection; catalog structures, access patterns and relationship topology can still reveal information.
+- Keyed search indexes (e.g. blind indexes based on HMAC with a separate search key) as a candidate for SQL-based search; see section 5.
+
+The threat model, protected data scope, key management, authorization model, processing location and recovery procedures remain subject to investigation. No particular encryption, key-management or database architecture has been approved. No security architecture has been implemented or verified against these requirements.
 
 ## 5. Searchability of encrypted information
 
