@@ -26,10 +26,10 @@ Phase C read-only inventory of the existing Windows test environment is complete
 
 ## Next concrete step
 
-**Phase C – Set up the approved separate reference test environment.**
+**Phase C – Reproduce the connectivity experiment in the separate reference test environment.**
 
-On 2026-12-03 the owner explicitly authorized separate PostgreSQL 19 installation, a new local directory and virtual environment, dependency installation, configurable connectivity parameters, a synthetic test database, documentation and reproducible tests. The repository now includes the scoped connection configuration change, isolated configuration tests and a candidate pinned dependency list; execution is pending. See TECHNICAL.md section 6 for the target configuration and verification limits.
+On 2026-12-03 the owner explicitly authorized separate PostgreSQL 19 installation, a new local directory and virtual environment, dependency installation, configurable connectivity parameters, a synthetic test database, documentation and reproducible tests. The repository includes the scoped connection configuration change, isolated configuration tests and a candidate pinned dependency list. The owner reported successful installation of PostgreSQL 19.0, localhost-only binding on port 5433, SCRAM authentication rules, separate database/login and expected table/schema privileges, plus a fresh Python 3.15.2 virtual environment with all pinned packages installed and a successful pip check. See TECHNICAL.md section 6 for the observed configuration, ACL caveat and verification limits.
 
-Next concrete step: the owner installs PostgreSQL 19 separately on port 5433, then verifies localhost-only binding, password authentication and server version before provisioning the synthetic test database and application role. No changes to the existing PostgreSQL 16 instance, XAMPP, prior local environment, or main; no external exposure. The agent cannot perform installation on the owner's PC. Phase D architecture and security decisions remain open.
+Next concrete step: the owner runs the two isolated configuration unit tests, then starts Waitress on 127.0.0.1:5001 with explicit reference database settings and performs browser-based insert/list tests using synthetic names only. Verify the reference database directly and record outcomes before approving any version baseline. No changes to the existing PostgreSQL 16 instance, XAMPP, prior local environment, or main; no external exposure. The agent cannot execute tests on the owner's PC. Phase D architecture and security decisions remain open.
 
 Further tasks are tracked in [TODO.md](TODO.md). The limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
