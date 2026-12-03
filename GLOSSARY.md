@@ -8,12 +8,16 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Directly recorded relationship](#directly-recorded-relationship)
 - [Family tree](#family-tree)
 - [Genealogical information network](#genealogical-information-network)
+- [Information object](#information-object)
+- [Information value](#information-value)
 - [Person](#person)
 - [Person identity](#person-identity)
 - [Person relationship network](#person-relationship-network)
+- [Preferred statement](#preferred-statement)
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
 - [Relationship type](#relationship-type)
+- [Statement](#statement)
 
 ## Persons and identity
 
@@ -100,3 +104,38 @@ A relationship inferred from other relationships.
 - **Open questions:** Treatment of uncertain or conflicting underlying relationships and whether derived relationships are stored.
 - **Status:** Working definition, subject to refinement during domain modeling.
 - **Reference:** F17.
+
+## Information and statements
+
+### Information object
+
+An independent genealogical object representing an information value that can be connected to other objects through typed relationships.
+
+- **Principles:** Distinct genealogical matters have independent information objects even when their values are identical. Intentional redundancy is acceptable.
+- **Distinction:** Equality of content alone does not establish a shared object identity.
+- **References:** F18–F21; B.4.3 clarification.
+
+### Information value
+
+The actual content of an information object, such as a date or a name.
+
+- **Principles:** Independently originated statements concerning the same genealogical matter may reference the same information object when their values agree. Different values are represented separately.
+- **Distinction:** Correcting information about one genealogical matter must not unintentionally affect other genealogical matters.
+- **References:** F20–F21; B.4.3 clarification.
+
+### Statement
+
+An independently originated piece of genealogical information concerning a particular matter.
+
+- **Principles:** Independently originated statements and their provenance remain distinguishable even when their contents agree. Conflicting statements may coexist.
+- **Distinction:** A statement does not necessarily establish a historical fact. Its content is distinguishable from the individual statement and can be expressed through the participating objects and the relationship type. Statement content is not defined as an additional independent object type at this stage.
+- **Open questions:** Allocation of properties and sources, correction of statements and versioning.
+- **References:** F19, F22, F31; B.4.3 clarification.
+
+### Preferred statement
+
+A statement selected as authoritative for a genealogical matter by appropriately authorized persons.
+
+- **Principles:** Competing statements remain preserved and visible subject to applicable permissions. The selection may be accompanied by a reason.
+- **Distinction:** Selecting a preferred statement does not establish historical truth.
+- **References:** F22, F32.

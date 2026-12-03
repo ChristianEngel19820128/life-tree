@@ -19,6 +19,8 @@ B.4 is in progress. The glossary location and compact entry structure have been 
 
 B.4.2 has been consolidated in the glossary, including relationships as independent information with their own properties, typed connections, the distinction between the genealogical information network and the person relationship network, and family trees as views. Directly recorded and derived relationships are documented as working definitions. Property and source allocation, derivation rules and physical storage remain open. A relational junction table was discussed as an illustrative implementation, not an approved database schema.
 
+B.4.3 has been confirmed and consolidated in GLOSSARY.md. Distinct genealogical matters retain independent information objects even when their values match; statements concerning the same matter may reference a common information object when their contents agree. Corrections must not unintentionally affect other matters. Independently originated statements remain distinguishable, and statement content is not defined as an additional object type at this stage. Property and source allocation, correction and versioning remain open.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -27,8 +29,8 @@ The complete historical development conversation is unavailable. Detailed domain
 
 ## Next concrete step
 
-**B.4.3 – Consolidate information objects, information values, statements and their distinctions.**
+**B.4.4 – Consolidate sources, evidence and historical truth.**
 
-Use Chapter 10 of the knowledge transfer (especially F18–F22 and F31–F32) and the relationship definitions established in B.4.2, together with the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
+Use Chapter 10 of the knowledge transfer (especially F23–F30), the relationship and statement definitions established in B.4.2–B.4.3, and the approved project specification as the primary basis. Continue B.4 in the agreed compact glossary format. Apply the revised working rules in practice and address process issues only when justified.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.
