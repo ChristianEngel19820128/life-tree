@@ -25,6 +25,10 @@ B.5.2 has been consolidated in TECHNICAL.md, section 2. The web application and 
 
 B.5.3 is complete at the requirement-consolidation level. TECHNICAL.md section 4 records protection in transit, at rest and during authorized processing, operator-access restrictions, metadata protection and recovery. The project-specific master key, individually wrapped key copies, field-level and database-side encryption, opaque on-demand tables, encrypted project index and keyed search indexes are documented as investigation candidates only. GLOSSARY.md now contains 31 entries, including Observer, and records the confirmed refinements to family tree views, preferred statements, comment access and on-demand information objects. The owner's recollection of the possible 3D family tree view is retained as an open visualization investigation under Family tree, not an implementation commitment. The threat model, access controls and acceptable leakage remain to be established; no technical tests have been performed.
 
+B.5.4 is in progress. Exact and left-aligned prefix text search are confirmed; arbitrary infix and fuzzy matching are not required. The owner's one-to-three-character dictionary-index approach and HMAC-SHA-256 with a separate project search key are recorded in TECHNICAL.md section 5 as investigation candidates, including optional final-character indexing. Date/range search, combined criteria, relationship traversal and information-quality filters still need scope clarification.
+
+[BACKLOG.md](BACKLOG.md) was introduced by explicit owner approval to capture ideas and recollections outside the current work package. Its first two entries concern genealogical timelines and family migration, and light/dark interface themes with default automatic time-based switching and optional sunrise/sunset switching. Review at suitable work-package boundaries; no parallel implementation is authorized.
+
 ## Evidence and open limitations
 
 No application or security tests were performed as part of the knowledge consolidation or the working-rule revision. The Space working-rule update was read back before the repository change.
@@ -35,6 +39,6 @@ The complete historical development conversation is unavailable. Detailed domain
 
 **B.5.4 – Consolidate SQL-based searchability of encrypted information.**
 
-Use Chapter 10 of the knowledge transfer (especially F63), TECHNICAL.md sections 4–5 and GLOSSARY.md. Clarify which genealogical search operations are required, separate requirements from candidate keyed search indexes and other mechanisms, and retain security, leakage and feasibility questions for later investigation. Continue with B.5.5 development and testing environment after the respective discussion.
+Use Chapter 10 of the knowledge transfer (especially F63), TECHNICAL.md sections 4–5 and GLOSSARY.md. Text search scope and the candidate prefix index have been recorded. Clarify date and range searches, combined criteria, relationship traversal and information-quality filters, retaining security, leakage and feasibility questions for later investigation. Continue with B.5.5 development and testing environment after the respective discussion.
 
 Further tasks are tracked in [TODO.md](TODO.md). This handoff is not an implementation authorization; the limited documentation authorization and explicit READ-ONLY restrictions are governed by WORKFLOW.md.

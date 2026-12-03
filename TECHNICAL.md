@@ -77,9 +77,23 @@ The threat model, protected data scope, key management, authorization model, pro
 
 Encrypted genealogical information must remain meaningfully searchable using SQL-based queries in PostgreSQL.
 
-The required search operations, suitable cryptographic mechanisms and acceptable information leakage must be investigated.
+### Confirmed text search scope
 
-No specific searchable encryption technique or indexing mechanism has been approved.
+- Support exact matching and left-aligned prefix matching of textual information. Full infix or arbitrary substring search and fuzzy or phonetic matching are not required for the planned text-search scope.
+- Distinct recorded spellings remain distinct information values. The application is not required to correct spelling automatically.
+- Search results must respect applicable permissions, including restrictions on competing statements and personal information. Candidate filtering and final matching must be consistent with section 4.
+
+### Candidate prefix index
+
+The owner reported a previously used dictionary-index approach based on SHA-256 digests of the first one, two and three characters of a word. For example, the name Müller produces the prefixes M, Mü and Mül. These deterministic tokens can be searched and indexed in PostgreSQL.
+
+Investigate the same bounded-prefix principle using HMAC-SHA-256 as the preferred cryptographic candidate, with a separate project-specific search key and appropriate index context separation. A known salt alone does not prevent enumeration of short prefixes; unique per-record salts impede shared equality lookup. The key must be protected in accordance with section 4. Search tokens must not be treated as encrypted values or as proof of equality of full plaintexts.
+
+For queries longer than the indexed prefix, use the index to select candidates and verify the full requested prefix or exact value within authorized processing. Evaluate candidate counts, performance, index maintenance, normalization (including case, Unicode and multi-word values), key rotation, authorization enforcement and leakage from token equality, frequency and access patterns. Indexing the final character as an additional filter is an optional investigation, not a requirement; assess its incremental utility and privacy cost.
+
+### Remaining search questions
+
+Date and range searches, combined criteria, relationship traversal and information-quality filters require further scope clarification. The required SQL-side operations, permissible authorized post-filtering and acceptable leakage must be established and tested. No particular searchable encryption technique, prefix length, key derivation or indexing mechanism has been finally approved.
 
 ## 6. Development and testing environment
 

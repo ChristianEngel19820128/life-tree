@@ -62,6 +62,7 @@ Use an equivalent text format when interactive controls are unavailable. A separ
 | TECHNICAL.md | Technical specifications, decisions and findings |
 | HANDOFF.md | Current work context and next concrete step |
 | TODO.md | Planned work and open investigations |
+| BACKLOG.md | Temporarily captured ideas, recalled requirements and questions outside the current work package |
 | README.md | Public project introduction |
 
 Introduce additional documents only when justified and jointly agreed.
