@@ -1,5 +1,5 @@
-# Candidate reproduction snapshot from the existing Windows virtual environment.
-# Not an approved release baseline; fresh installation and Linux verification pending.
+# Approved Windows development reference dependencies (2026-12-03).
+# Not a production release baseline; Linux verification pending.
 blinker==1.9.0
 click==8.5.1
 Flask==3.1.3

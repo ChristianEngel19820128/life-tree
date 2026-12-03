@@ -184,6 +184,71 @@ The detailed toolchain, test strategy and acceptance criteria remain open.
 
 Real genealogical data used for private local investigations must not be committed to the public repository.
 
+### Phase C test foundation (implementation authorized 2026-12-03)
+
+The owner authorized reusable synthetic fixtures, isolated application tests with unittest and the Flask test client, a separate PostgreSQL test database and role, guarded integration tests, and reproducible test and manual acceptance procedures. No new Python dependencies or domain model changes are required.
+
+The shared fixtures in tests/support.py cover seven synthetic names (including the four C.1 names, an apostrophe, sharp s and CJK characters) and literal HTML markup. These are technical inputs, not a normative name-validation policy. The isolated suite exercises connection configuration, route behavior, whitespace and invalid input, CSRF, escaping and error handling without a running database. It also checks the integration target identity guard. The integration suite is deliberately in tests/integration without an __init__.py; ordinary discovery under tests does not run it. Explicit discovery under tests/integration is required.
+
+#### Dedicated test database setup (one-time, Windows reference)
+
+Use the PostgreSQL 19 administrator console on 127.0.0.1:5433, not the old instance. Confirm the connection before running any DDL. Create the new role and database only once; if either already exists, stop and inspect it instead of dropping or overwriting anything. Never use real genealogical data in either test database.
+
+```powershell
+& "C:\Program Files\PostgreSQL\19\bin\psql.exe" -X -h 127.0.0.1 -p 5433 -U postgres -d postgres -W
+```
+
+```sql
+SELECT version(), current_database(), current_user, inet_server_port();
+-- Continue only for the intended PostgreSQL 19 administrator on port 5433.
+CREATE ROLE lifetree_test_app WITH LOGIN NOSUPERUSER NOCREATEDB
+    NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+\password lifetree_test_app
+CREATE DATABASE lifetree_test OWNER postgres;
+REVOKE ALL ON DATABASE lifetree_test FROM PUBLIC;
+GRANT CONNECT ON DATABASE lifetree_test TO lifetree_test_app;
+\connect lifetree_test
+CREATE TABLE public.person (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL
+);
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO lifetree_test_app;
+GRANT SELECT, INSERT ON public.person TO lifetree_test_app;
+\q
+```
+
+Use a separate password entered interactively with the psql password command. Do not copy data or credentials from the development database. The test application role has no UPDATE, DELETE, schema creation or administrator rights.
+
+#### Repeatable test execution
+
+From the repository root in the approved Windows virtual environment:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m unittest discover -s tests -v
+```
+
+For the dedicated integration tests, use a separate PowerShell session and explicitly enter the test-role password:
+
+```powershell
+$password = Read-Host "Test database password" -AsSecureString
+$env:LIFETREE_TEST_PASSWORD = [System.Net.NetworkCredential]::new('', $password).Password
+try {
+    & ".\.venv\Scripts\python.exe" -m unittest discover -s tests/integration -v
+} finally {
+    Remove-Item Env:LIFETREE_TEST_PASSWORD -ErrorAction SilentlyContinue
+    $password.Dispose()
+}
+```
+
+The integration suite supplies fixed localhost, port, database and role settings to the driver, checks the actual database, current/session user, server address and port before any write, and requires an empty person table. It fails on missing credentials, a mismatched identity or nonempty data. It does not use the development connection defaults or automatically delete rows. Each test opens its own transaction and rolls it back; cleanup checks that the table remains empty. Tests must run sequentially and exclusively against this dedicated database. If cleanup cannot be verified, inspect the test database before rerunning. The password is passed in the test process environment temporarily; this is a local testing mechanism, not the final credential-management design.
+
+Integration tests exercise actual PostgreSQL queries through the Flask test client, UTF8, generated UUIDs and the expected role privileges (including attempted denied operations). The test-owned transaction intentionally replaces the application's connection context during the route test, so it verifies query behavior and round-trip data within the transaction, not the application's commit boundaries or persistence across process restarts. Those are covered by the separate manual C.1 procedure.
+
+For manual acceptance, start the reference application against lifetree_dev as described above, use only synthetic data, and verify startup, direct browser access, insertion/listing, exact character display, rejection of empty input, persistence after reload and application restart, and direct read-only database verification. Record the revision, environment, test scope, actual outcomes, observations and untested items. Existing manual development data must not be reset by the integration suite. Repeat tests relevant to the changed functionality and risks; full domain, security, performance and Linux test strategies remain open.
+
+Implementation of this package is pending execution in the owner's approved environment. Static source review is not an executed test result.
+
 ### Visualization performance
 
 If optional 3D family tree visualization is approved following investigation, interactive navigation should remain smooth on representative target devices for the supported graph sizes. Evaluate rendering performance, frame timing, responsiveness and memory use with representative synthetic genealogical networks. Concrete performance thresholds, device classes and rendering technology remain open.
