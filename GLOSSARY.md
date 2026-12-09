@@ -5,6 +5,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 ## Index
 
 - [Comment thread](#comment-thread)
+- [Cross-project cooperation](#cross-project-cooperation)
 - [Derived relationship](#derived-relationship)
 - [Directly recorded relationship](#directly-recorded-relationship)
 - [Evidence](#evidence)
@@ -33,6 +34,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Real-world person](#real-world-person)
 - [Relationship](#relationship)
 - [Relationship type](#relationship-type)
+- [Shadow mode](#shadow-mode)
 - [Software developer](#software-developer)
 - [Source](#source)
 - [Source dependency](#source-dependency)
@@ -68,7 +70,7 @@ The actual human being represented by one or more genealogical person objects.
 
 The correspondence between genealogical representations and the real-world person to whom they refer.
 
-- **Principles:** Independent projects have no system-mediated knowledge of corresponding person objects in other projects without authorized collaboration. Cross-project matching is permitted only in the context of such collaboration. Following a match, genealogical information may be consolidated while the respective project-specific person objects, independent projects and provenance of statements remain distinct.
+- **Principles:** Independent projects have no system-mediated knowledge of corresponding person objects in other projects without authorized collaboration. Cross-project matching is permitted only in the context of such collaboration. Following a match, genealogical information may be shared or selectively transferred while the respective project-specific person objects, independent projects and provenance of statements remain distinct. Full project consolidation is a separate authorized procedure; preserve source identity and provenance through protected mappings and appropriate retained origin information rather than assuming permanent existence of both projects. See [cross-project cooperation](#cross-project-cooperation).
 - **Principles of cross-project authorization:** Intentional matching and merging require express cooperation by an authorized project administrator from each participating project, and these must be two distinct natural persons even if one account holds administrative roles in both projects. This four-eyes principle applies before matching, not only before merging. See [TECHNICAL.md](TECHNICAL.md#cross-project-access-and-delegation) for the corresponding cryptographic prerequisite and unresolved enforcement questions.
 - **Open questions:** Identity determination, uncertain matches, matching and consolidation scope, approval lifecycle and mechanisms, and whether a lasting link for subsequent updates is established.
 - **Reference:** [PROJECT.md](PROJECT.md), sections 3–4; F15.
@@ -300,7 +302,7 @@ A project participant whose primary activity is viewing released genealogical in
 
 - **Principles:** Observers must be able to view authorized person records, family tree excerpts and competing statements, and comment on accessible information objects. Direct editing of genealogical statements and selection of preferred statements require separate authorization.
 - **Distinction:** Observation is not exclusively passive participation. Applicable personal data controls and rights over one's own information remain unaffected.
-- **Open questions:** Detailed permission matrix and role assignment.
+- **Open questions:** Detailed permission matrix and role assignment, including individually authorized submission of source material concerning oneself without general statement-editing or administrative privileges. Source submission, approval/association, statement correction and selection of preferred statements are distinct actions; consider information about other affected persons. No default upload entitlement, submission workflow or new role is approved.
 - **Reference:** Confirmed clarification during B.5, 2026-12-03.
 
 ### Person–user association
@@ -317,7 +319,7 @@ The connection between a user and the genealogical representation of that human 
 
 An independently managed working and data context for genealogical research.
 
-- **Principles:** Projects retain their independence during authorized cross-project collaboration. See [person identity](#person-identity). Project lifecycle distinguishes initial setup, standby pending role acceptance and other founding prerequisites, and active operation. Regular genealogical work is not available during setup or standby. Following initial activation, missing succession coverage does not automatically return the project to standby; see [succession chain](#succession-chain).
+- **Principles:** Projects retain their independence during ordinary authorized cross-project collaboration; full consolidation is an explicitly authorized exception, see [cross-project cooperation](#cross-project-cooperation). Project lifecycle distinguishes initial setup, standby pending role acceptance and other founding prerequisites, active operation, and a protected [shadow mode](#shadow-mode) for a successfully consolidated source project pending controlled final deletion. Regular genealogical work is not available during setup, standby or shadow mode. Following initial activation, missing succession coverage does not automatically return the project to standby; see [succession chain](#succession-chain).
 - **Open questions:** Allowed setup actions, activation prerequisites, rejection/expiry, state transitions and their enforcement.
 - **Distinction:** A project is not equivalent to a family tree.
 - **References:** [PROJECT.md](PROJECT.md), section 3; F11.
@@ -330,6 +332,24 @@ The permanent historical title of the person initiating a project and designated
 - **Distinction:** The founder title grants no inherent permissions or continuing project responsibility. It is not a technical authorization role.
 - **Open questions:** Detailed founding workflow, allowed actions before activation and precise content/legal assessment of founding guidance.
 - **Reference:** Backlog consolidation, BL-008.
+
+### Cross-project cooperation
+
+Authorized cooperation between independent genealogical projects, without an assumed global person identity.
+
+- **Principles:** Distinguish (1) comparison without modification of the genealogical collections, (2) comparison followed by approved information updates in one or both projects with both projects continuing independently, and (3) full project consolidation into one of the participating projects, followed by retention of the source project in shadow mode until separate final deletion. Retain the confirmed two-distinct-person administrator approval requirement before intentional matching and merging, the project-specific cryptographic prerequisites and applicable personal-data controls. Preserve independently originated statements, competing claims and provenance; a match does not establish historical truth.
+- **Distinction:** The procedures do not establish ongoing automatic synchronization. Genealogical consolidation does not automatically transfer users' participation, roles, succession, permissions, keys or other administrative information. Destination objects remain within the destination project's identity and protection context.
+- **Open questions:** Scope and direction of updates, conflict resolution, identity/reference mapping, migration approval and validation, whether additional consent of both project responsible persons is required for full consolidation, handling of existing memberships and responsibilities, consent and withdrawal, audit, and coordination of concurrent changes.
+- **Reference:** Owner-confirmed D.2.6 refinement (2026-12-09); [PROJECT.md](PROJECT.md#3-individual-and-collaborative-genealogical-work); [TECHNICAL.md](TECHNICAL.md#cross-project-access-and-delegation).
+
+### Shadow mode
+
+A protected reference state of a source project after successful full consolidation into another project, pending a separately authorized final deletion.
+
+- **Principles:** Retain the source collection as a reference for explicitly authorized administrative review in the destination context; regular genealogical work in the source project ceases. Preserve source identities, provenance and relevant revision history within applicable privacy and retention requirements. Destination administrative status alone does not grant source-project access. Applicable personal-data controls remain effective. Final deletion is a separate controlled operation, not an automatic consequence of consolidation. Necessary and lawfully retained provenance in the destination must not depend solely on continued availability of the source project.
+- **Distinction:** Shadow mode is not ordinary standby, an unrestricted archive, a backup or a second actively synchronized project. Retention does not establish indefinite access or override erasure obligations.
+- **Open questions:** Exact access policy, decision authority and continued responsibility/succession coverage, retention duration and review triggers, verification of completeness and unresolved matters, exceptional corrections or reactivation/rollback, final deletion approval, recovery and key lifecycle. No fixed retention period or automatic deletion/activation rule is approved.
+- **Reference:** Owner-confirmed D.2.6 refinement (2026-12-09); [TECHNICAL.md](TECHNICAL.md#cross-project-access-and-delegation).
 
 ### Project responsible person
 
@@ -394,5 +414,5 @@ A defined function and area of responsibility within a genealogical project.
 An authorization to perform a particular action within the applicable scope.
 
 - **Distinction:** Permissions are distinct from organizational roles and from a person–user association.
-- **Open questions:** Assignment of permissions, individual rights, role mappings, delegation and enforcement mechanisms.
+- **Open questions:** Assignment of permissions, individual rights, role mappings, delegation and enforcement mechanisms. Investigate separate authority to set/change administrative rules, permission to know their applicable values, and their effective scope, including ordinary participants' access to their own effective limits and permissions without access to confidential administrative information. See [TECHNICAL.md](TECHNICAL.md#administrative-information-and-scoped-participation).
 - **References:** F36, F50; B.4.6 clarification.

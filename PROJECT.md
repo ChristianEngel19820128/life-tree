@@ -44,7 +44,9 @@ Cross-project collaboration is a confirmed project objective.
 
 Life Tree is intended to support the linking or sharing of genealogical information between independent projects under appropriate conditions without generally requiring the complete merger of their respective data collections.
 
-The mechanisms for identifying, linking, sharing, updating and withdrawing shared information remain subject to investigation.
+Support three distinct authorized cooperation procedures: comparison without changes to either genealogical data collection; comparison followed by approved updates while both projects remain independent; and consolidation into one of the participating projects. Following successful consolidation, retain the source project temporarily in a protected shadow mode as a reference for authorized administration of the destination project until a separate, controlled final deletion. Ordinary collaboration must not require consolidation, and consolidation must not imply automatic transfer of organizational authority or access rights. See [GLOSSARY.md](GLOSSARY.md#cross-project-cooperation) and [GLOSSARY.md](GLOSSARY.md#shadow-mode).
+
+The mechanisms for identifying, linking, sharing, updating, consolidating and withdrawing shared information, and for controlled shadow-mode retention and deletion, remain subject to investigation.
 
 Cross-project collaboration must respect the applicable privacy, authorization and security requirements.
 
