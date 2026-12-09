@@ -113,6 +113,8 @@ Legitimate participation in a genealogical project and the associated authorized
 
 This trust commitment must be supported by the actual security architecture rather than solely by organizational restrictions or voluntary operator conduct.
 
+Life Tree must support detection of security-relevant installation and configuration deficiencies within its technically observable scope and provide understandable information to affected users, not only the installation operator. Distinguish verified conditions, detected deficiencies and conditions that cannot be reliably checked. Warnings must not substitute for mandatory protection requirements or imply that an installation is independently trustworthy. Investigate appropriate responses, including preventing affected protected processing when mandatory prerequisites fail. The limitations of self-checks under deliberate privileged interference must be communicated. See [TECHNICAL.md](TECHNICAL.md#security-configuration-verification-and-user-information).
+
 Technical security requirements, including encryption, access control, operator-independent confidentiality and recovery restrictions, are defined in [TECHNICAL.md](TECHNICAL.md) and future approved security specifications.
 
 The security architecture must also account for the confirmed requirements concerning the searchability of protected genealogical information.
