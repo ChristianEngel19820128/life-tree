@@ -328,7 +328,7 @@ An independently managed working and data context for genealogical research.
 
 The permanent historical title of the person initiating a project and designated as its initial responsible person.
 
-- **Principles:** One person may initiate setup. Founding must present concise, readable information about responsibilities, available options and prerequisites. Initial activation requires explicit acceptance by the initial responsible person and a distinct successor.
+- **Principles:** One person may initiate setup. Founding must present concise, readable information about responsibilities, available options and prerequisites. Initial activation requires explicit acceptance by the initial responsible person and a distinct successor. The same founding requirements apply to the first and all subsequent projects. The system administrator has no organizational founding authority merely by virtue of system administration. Do not require the prospective founder to be an existing project participant. Founding must have a finite completion period; incomplete expired founding attempts must be eligible for controlled cleanup rather than persist indefinitely.
 - **Distinction:** The founder title grants no inherent permissions or continuing project responsibility. It is not a technical authorization role.
 - **Open questions:** Detailed founding workflow, allowed actions before activation and precise content/legal assessment of founding guidance.
 - **Reference:** Backlog consolidation, BL-008.
