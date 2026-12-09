@@ -433,6 +433,23 @@ Explicitly deepen authorization bootstrapping (trusted minimal authority without
 
 For architecture and later validation decisions, record the affected asset and threat, adversary capability and deployment assumptions, candidate protection, evidence or planned verification, remaining risk and explicit decision on acceptability. Distinguish binding requirements, investigation candidates, actual verified results and unassessed residual risks. Do not equate missing evidence with safety, or a proposed control with effective mitigation. Assess risks against the concrete design and deployment conditions before approving applicable use; no general security, legal compliance or production-readiness guarantee is made.
 
+### Integrated cryptographic architecture review (D.4.9)
+
+The owner accepted D.4.1–D.4.9 on 2026-12-09 at the conceptual investigation scope. The preferred basis combines PostgreSQL protected storage, project-local key repositories and SQL candidate selection, Python authorized cryptographic processing and filtering, and browser presentation over authenticated TLS without usable genealogical keys. Investigate one database with a system schema and independent project schemas, a uniform encrypted object foundation and justified specialized binary, policy, key and derived-index structures. This is a logical allocation, not an approved physical schema or verified trust boundary. The D.4.1–D.4.8 subsections, together with sections 2 and 5, are the authoritative record of individual candidates and limitations.
+
+The integrated review identified no fundamental conceptual contradiction requiring rejection of the preferred investigation basis. It did not establish implementation feasibility, acceptable leakage or measured security/performance. Retain the following unresolved dependencies:
+
+- Trusted minimal authority bootstrap and independently authenticated/current access matrices, without circular key dependencies; invitation-scoped automatic enrollment when an administrator is absent, without broad unattended key access or targeting an unverified recipient.
+- Alignment of cryptographic key reachability, actual access/processing prohibitions, ordinary disclosure restrictions and authorized administrative maintenance. Shared observation projections cannot grant access beyond their common audience; application filtering is not equivalent to independent key separation.
+- Protected object/key graph, semantic mappings and purpose-segmented reference-only views versus SQL search, navigation, index completeness, observable metadata and shortest suitable authorized decryption paths. No performance exception to the confirmed protection requirements.
+- Recovery and non-reproducible key preservation versus revocation, erasure, security-state rollback and destruction of all local copies. Independent evidence and recovery custody require concrete feasibility assessment; audit chains do not ensure complete recording.
+- Simple private/offline installation versus effective privilege separation and independent verification; server-side decryption remains vulnerable to active privileged runtime/software interference. No general operator-controlled master key or accepted operator-compromise risk.
+- Project independence versus scoped cooperation, two distinct authorized persons' approval, cryptographic access to both projects, preservation of personal restrictions, shadow lifecycle and controlled transfer/recovery.
+
+D.5 investigates text/temporal tokens, SQL candidate selection and physical indexes, protected navigation, function-specific/visibility-aware retrieval, query semantics, consistency, resource costs and leakage. D.6 investigates identity, authority bootstrap, enrollment, key grants, context activation/revocation, personal and organizational permissions, and technical privilege boundaries. These investigations are interdependent; revisit earlier candidates if findings invalidate assumptions. D.7 selects a small verifiable initial scope and establishes explicit security prerequisites and acceptance criteria, including necessary recovery and verification measures. Do not equate later optional features with permission to defer applicable protection.
+
+Candidate validation gates for subsequent planning: authenticated encryption and context-negative cases; authorized key-graph reachability and compromise/rotation paths; valid/current authority and revocation under concurrent operations; original/derived consistency and authorized search correctness/completeness against a reference result set; selective processing, resource bounds and synthetic workloads (including the million-object case); protected backup/restore with current-state reconciliation; detection and handling of intentionally defective configurations and audit/verification limitations. Use small isolated synthetic investigations where useful. Record evidence, trust assumptions, remaining risk and explicit acceptance decisions following the D.3 assessment method. No new executable tests, benchmark, implementation approval, library/schema selection, residual-risk acceptance, production readiness or legal compliance claim results from this review. D.4 is complete only at the conceptual investigation level.
+
 ## 5. Searchability of encrypted information
 
 Encrypted genealogical information must remain meaningfully searchable using SQL-based queries in PostgreSQL.
@@ -644,7 +661,7 @@ Prior performance experimentation in game development motivates investigating da
 
 ## 7. Architecture status
 
-D.2 and D.3 are complete at their accepted conceptual investigation scopes; the integrated model review is recorded in section 2 and the threat-model review in section 4. Concrete architecture, technical enforcement and residual-risk assessment remain open and must be revisited against D.4–D.6 findings. The following areas remain open:
+D.2–D.4 are complete at their accepted conceptual investigation scopes; the integrated domain-model review is recorded in section 2 and the threat-model and cryptographic architecture reviews in section 4. Concrete architecture, technical enforcement and residual-risk assessment remain open and must be revisited against D.5–D.7 findings. The following areas remain open:
 
 - Application architecture
 - Database schema and domain model
