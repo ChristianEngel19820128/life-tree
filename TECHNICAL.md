@@ -130,6 +130,14 @@ Documentation review (2026-12-09): PostgreSQL 19 [routine vacuuming](https://www
 
 Investigate selective cryptographic erasure using independently generated file keys protected by an appropriate project key hierarchy, with reference to [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final) as background, not a compliance claim. Effective erasure depends on eliminating all recoverable key material and addressing any prior plaintext copies; deleting a current wrapped-key record is insufficient if older recoverable copies remain under a retained wrapping key. Evaluate key lifecycle, revocation, historical row versions, revisions, WAL, recovery paths, backups/snapshots and restoration that could reintroduce deleted data or usable keys. Balance recovery requirements and applicable erasure obligations without equating routine maintenance with sanitization. No per-file key design, secure-deletion guarantee, retention policy or practical test result is approved.
 
+### Integrated domain-model review (D.2)
+
+The owner accepted completion of D.2 on 2026-12-09 after review of D.2.1–D.2.8, the current domain and technical requirements and all eleven active backlog entries. The preferred conceptual model combines project-local independently identifiable genealogical objects and relationships, sources and revisions, structured encrypted values, specialized project-local binary storage and candidate search structures, separately scoped administrative information and permissions, installation-level accounts and technical project directory, and separate project schemas within one Life Tree database. The review identified no fundamental domain-level contradiction requiring rejection of this candidate. This is a conceptual finding, not proof of completeness, feasibility, performance or security, nor approval of a physical schema, processing location or cryptographic architecture.
+
+Carry the following interdependent issues into D.3–D.6: protected graph topology versus SQL-based navigation and search; shared project keys versus individual visibility restrictions; historical provenance/revisions, backups and shadow retention versus applicable erasure and revocation; authorization bootstrapping without circular key dependencies (including minimal trusted rule/identity information); and technical administration without regular access to protected content, including deliberate privileged interference with runtime processing. Review the model again when those findings require changes; no residual-risk acceptance follows from D.2. Detailed discussion-board and GEDCOM interchange modeling remains later investigation (BL-019/020), including their protection and mapping dependencies; the other backlog entries do not establish implementation scope.
+
+Extend the conceptual sample cases with T63–T70: protected invitation bound to an existing person; invitation of an unrecorded person without premature person creation; one account participating in distinct project contexts; no activation before initial responsible person and distinct successor consent and other prerequisites; missing succession coverage with persistent warning and only permissible preconfigured emergency procedures, no automatic transfer or return to standby; transfer of organizational responsibility distinct from cryptographic access; competing claims to visibility stewardship without uncontrolled authority transfer; and system administrator access recovery through fallback without genealogical access. Together with T01–T62 these are 70 conceptual case descriptions, not an executable test suite or evidence of passed tests. Later derive proportionate acceptance, security and integration tests and record actual evidence separately.
+
 ## 3. Existing prototype
 
 The existing file source/lifetree/app.py serves as a technical connectivity experiment between Python and PostgreSQL.
@@ -420,7 +428,7 @@ Prior performance experimentation in game development motivates investigating da
 
 ## 7. Architecture status
 
-The following areas remain open:
+D.2 is complete at the accepted conceptual investigation scope; the integrated review and preferred model are recorded in section 2. Concrete architecture and technical enforcement remain open and must be revisited against D.3–D.6 findings. The following areas remain open:
 
 - Application architecture
 - Database schema and domain model
