@@ -288,7 +288,7 @@ Authorized involvement of a user in a genealogical project.
 
 ### Invitation
 
-A persistent administrative object outside the genealogical information network, used for a unified project onboarding process.
+A persistent administrative object outside the genealogical information network, used for a unified project onboarding process. Use the same invitation mechanism during project founding and established project operation, subject to the applicable lifecycle state, offered role and authorization prerequisites.
 
 - **Principles:** An authorized invitation uses a link securely bound to the existing project-specific person ID when inviting an already recorded person. When inviting an unrecorded person, the inviter supplies at least given name and surname as provisional invitation data. Issuance alone creates no genealogical person. After successful acceptance, establish the person object if necessary, then the user/participant association. The invitation does not become a genealogical object; its provisional data need not be decomposed into genealogical information objects.
 - **Recipient checks:** In both variants compare entered given name and surname and, whenever already known, date of birth against the recorded or provisional data. Authorized project administrators manually clarify discrepancies rather than guessing or automatically rejecting the association. The purpose is to check that the invitation reached the intended person, typically within trusted personal communication outside Life Tree; matching attributes are not proof of identity or authentication. An additional randomly generated six-digit PIN must expire.
