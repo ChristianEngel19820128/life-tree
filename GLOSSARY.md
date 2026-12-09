@@ -80,8 +80,8 @@ The correspondence between genealogical representations and the real-world perso
 A project-context restriction governing whether genealogical information may be disclosed, to whom, and at which level of detail.
 
 - **Principles:** Implement the personal control and continued protection requirements of PROJECT.md section 6. Account for individual information objects and relationships, including information affecting multiple persons, rather than assuming an unrestricted person-wide entitlement. Effective restrictions must apply to authorized access paths and derived presentations, not merely hide fields in the interface.
-- **Distinction:** The rule, the authority to change it, permission to read underlying information, and the technical ability to decrypt it are distinct. A reduced representation must not change the original genealogical value or its precision.
-- **Open questions:** Rule granularity, visibility levels (e.g. full date, year only, restricted audience or hidden), defaults, rule precedence, overlapping interests and relationships, authorization of changes, access by non-participants, and whether rules share the common object structure or need specialized representation.
+- **Distinction:** A personal display preference merely changes presentation; a visibility rule restricts actual disclosure to an audience in a work context; an access or processing prohibition excludes the specified actor/action even in administrative work. The rule, authority to change it, permission to read or maintain underlying information, and the technical ability to decrypt it are distinct. A reduced representation must not change the original genealogical value or its precision. Ordinary observation (including an administrator's ordinary view) must respect disclosure restrictions; otherwise authorized administrative maintenance must remain possible for visibility-restricted records where permitted. A person's own access remains subject to identity, shared-information rights and applicable restrictions; no implied blanket administrative access, existence disclosure or override of a processing prohibition.
+- **Open questions:** Rule granularity, visibility levels (e.g. full date, year only, restricted audience or hidden), defaults, rule precedence, overlapping interests and relationships, which maintenance access is necessary and permissible, authorization of changes, access by non-participants, and whether rules share the common object structure or need specialized representation.
 - **Reference:** Owner-confirmed privacy refinement during D.2.2; [PROJECT.md](PROJECT.md#6-privacy-and-trust); [TECHNICAL.md](TECHNICAL.md#visibility-and-stewardship-enforcement).
 
 ### Visibility stewardship
@@ -301,7 +301,7 @@ A persistent administrative object outside the genealogical information network,
 A project participant whose primary activity is viewing released genealogical information and contributing object-related comments rather than directly maintaining genealogical statements.
 
 - **Principles:** Observers must be able to view authorized person records, family tree excerpts and competing statements, and comment on accessible information objects. Direct editing of genealogical statements and selection of preferred statements require separate authorization.
-- **Distinction:** Observation is not exclusively passive participation. Applicable personal data controls and rights over one's own information remain unaffected.
+- **Distinction:** Observation is not exclusively passive participation. Applicable personal data controls and rights over one's own information remain unaffected. The ordinary observation context of an administrator follows observer disclosure rules and does not activate elevated administrative privileges. Role assignment and active work context are distinct.
 - **Open questions:** Detailed permission matrix and role assignment, including individually authorized submission of source material concerning oneself without general statement-editing or administrative privileges. Source submission, approval/association, statement correction and selection of preferred statements are distinct actions; consider information about other affected persons. No default upload entitlement, submission workflow or new role is approved.
 - **Reference:** Confirmed clarification during B.5, 2026-12-03.
 
@@ -363,8 +363,8 @@ The person holding overall organizational responsibility for a genealogical proj
 
 A person responsible for operational administration of a genealogical project within the applicable authority.
 
-- **Principles:** Multiple administrators may be appointed by the project responsible person. Each appointment requires the explicit consent of the appointee. Operational project administration is independent of the successor role.
-- **Open questions:** Specific permissions, delegation and the relationship to moderation functions.
+- **Principles:** Multiple administrators may be appointed by the project responsible person. Each appointment requires the explicit consent of the appointee. Operational project administration is independent of the successor role. Distinguish ordinary observation from an explicitly activated administrative work context of the same account. In ordinary observation, apply observer disclosure rules rather than elevated administrative access; in administrative work, enable necessary and specifically authorized inspection and maintenance without overriding actual access restrictions or applicable personal-data controls. See [visibility rule](#visibility-rule).
+- **Open questions:** Specific permissions, delegation, moderation, context activation and termination, reauthentication, session duration, concurrent tabs and the indication of the active context. No automatic unrestricted reading privilege is approved.
 - **References:** [PROJECT.md](PROJECT.md), section 5; F38–F41.
 
 ### Successor
@@ -413,6 +413,6 @@ A defined function and area of responsibility within a genealogical project.
 
 An authorization to perform a particular action within the applicable scope.
 
-- **Distinction:** Permissions are distinct from organizational roles and from a person–user association.
+- **Distinction:** Permissions are distinct from organizational roles and from a person–user association. Effective authorization also depends on the active project and work context, action, affected information and applicable restrictions and prerequisites.
 - **Open questions:** Assignment of permissions, individual rights, role mappings, delegation and enforcement mechanisms. Investigate separate authority to set/change administrative rules, permission to know their applicable values, and their effective scope, including ordinary participants' access to their own effective limits and permissions without access to confidential administrative information. See [TECHNICAL.md](TECHNICAL.md#administrative-information-and-scoped-participation).
 - **References:** F36, F50; B.4.6 clarification.
