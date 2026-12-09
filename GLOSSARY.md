@@ -42,6 +42,8 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Successor](#successor)
 - [Temporal and geographical information](#temporal-and-geographical-information)
 - [User](#user)
+- [Visibility rule](#visibility-rule)
+- [Visibility stewardship](#visibility-stewardship)
 
 ## Persons and identity
 
@@ -70,6 +72,24 @@ The correspondence between genealogical representations and the real-world perso
 - **Principles of cross-project authorization:** Intentional matching and merging require express cooperation by an authorized project administrator from each participating project, and these must be two distinct natural persons even if one account holds administrative roles in both projects. This four-eyes principle applies before matching, not only before merging. See [TECHNICAL.md](TECHNICAL.md#cross-project-access-and-delegation) for the corresponding cryptographic prerequisite and unresolved enforcement questions.
 - **Open questions:** Identity determination, uncertain matches, matching and consolidation scope, approval lifecycle and mechanisms, and whether a lasting link for subsequent updates is established.
 - **Reference:** [PROJECT.md](PROJECT.md), sections 3–4; F15.
+
+### Visibility rule
+
+A project-context restriction governing whether genealogical information may be disclosed, to whom, and at which level of detail.
+
+- **Principles:** Implement the personal control and continued protection requirements of PROJECT.md section 6. Account for individual information objects and relationships, including information affecting multiple persons, rather than assuming an unrestricted person-wide entitlement. Effective restrictions must apply to authorized access paths and derived presentations, not merely hide fields in the interface.
+- **Distinction:** The rule, the authority to change it, permission to read underlying information, and the technical ability to decrypt it are distinct. A reduced representation must not change the original genealogical value or its precision.
+- **Open questions:** Rule granularity, visibility levels (e.g. full date, year only, restricted audience or hidden), defaults, rule precedence, overlapping interests and relationships, authorization of changes, access by non-participants, and whether rules share the common object structure or need specialized representation.
+- **Reference:** Owner-confirmed privacy refinement during D.2.2; [PROJECT.md](PROJECT.md#6-privacy-and-trust); [TECHNICAL.md](TECHNICAL.md#visibility-and-stewardship-enforcement).
+
+### Visibility stewardship
+
+Project-specific responsibility for maintaining or changing visibility rules for a deceased person's genealogical information within an explicitly authorized scope.
+
+- **Principles:** Investigate transfer to living relatives, particularly descendants, while retaining existing personal preferences in principle. Death does not automatically remove protection. Stewardship grants neither general project-administration authority nor automatic access to all information. It must not bypass the rights of other affected persons or applicable legal requirements.
+- **Distinction:** Stewardship is not an automatic inheritance of statutory data subject rights, legal succession, project succession, or a cryptographic capability.
+- **Open questions:** Designation during life; nearest living generation versus nearest eligible living descendant in each branch; multiple or conflicting claimants (including a more restrictive interim rule as a candidate); biological and adoptive kinship, surviving partners, no descendants, non-participating or minor relatives, identity and eligibility verification, consent, revocation, dispute resolution, and limits preventing blanket suppression of unrelated information. Investigate uncertain or disputed life status, missing persons, corrections and evidence of death. A missing-person report or elapsed time alone must not trigger transfer; assess how a recorded death assertion is verified before authority changes. Maintain appropriate protection pending a valid transition. No priority order, automatic transfer mechanism, conflict rule or legal representation regime is approved.
+- **Reference:** Owner-confirmed privacy refinement during D.2.2; [PROJECT.md](PROJECT.md#6-privacy-and-trust).
 
 ## Relationships and networks
 
