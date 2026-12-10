@@ -373,7 +373,7 @@ A person responsible for operational administration of a genealogical project wi
 
 The designated person intended to assume the role of project responsible person.
 
-- **Principles:** At project creation, the responsible person and the designated successor must be different persons. Project creation is completed only after both explicitly accept their respective roles. Successors have an organizational function independent of operational project administration and need not perform genealogical work. Technical preparation for succession must not be equated with currently effective authority.
+- **Principles:** At project creation, the responsible person and the designated successor must be different persons. Project creation is completed only after both explicitly accept their respective roles. Successors have an organizational function independent of operational project administration and need not perform genealogical work. Technical preparation for succession must not be equated with currently effective authority. When assuming project responsibility, display a warning if a system-required email address is missing. See TECHNICAL.md, Guided provisioning and system administration.
 - **Distinction:** Organizational, legal and technical succession must be investigated separately. The role does not automatically confer legal heirship.
 - **Open questions:** Replacement, unavailability, transfer procedures and recovery arrangements.
 - **References:** F42–F44.
