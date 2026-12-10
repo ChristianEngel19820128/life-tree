@@ -30,7 +30,7 @@ The owner accepted the documentation/static Windows/Linux setup investigation an
 
 ## Next concrete step
 
-**D.6 – Investigate authentication and authorization.**
+**D.6.2 – Identity, authentication and participation.**
 
 The authoritative requirements and candidates are in PROJECT.md, GLOSSARY.md and TECHNICAL.md, especially sections 2, 4 and 5. D.1–D.5 are complete at conceptual scopes; see integrated D.2/D.3/D.4/D.5 reviews. T01–T70 and R01–R80 are conceptual cases, not executed tests. No physical schema, cryptographic protocol, implementation, measured feasibility or residual risk is approved.
 
