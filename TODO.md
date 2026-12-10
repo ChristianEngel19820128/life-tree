@@ -64,8 +64,8 @@ Deferred validation (not a prerequisite for Phase D):
   - [x] D.6.2 – Identity, authentication and participation: conceptual investigation completed 2026-12-10; technical recipient/authority binding, recovery verification, key custody, session/device and package tests remain open.
   - [x] D.6.3 – Roles and effective permission matrix: conceptual investigation completed 2026-12-10; see GLOSSARY.md and TECHNICAL.md section 4. Exact personal/administrative boundaries, key binding/provisioning, matrix representation and practical tests remain open.
   - [x] D.6.4 – Work contexts and sessions: conceptual investigation completed 2026-12-10; see TECHNICAL.md section 4. Device binding is a candidate, not an unconditional requirement; prefer Python domain enforcement with PostgreSQL technical privileges and justified cryptographic protection scopes. Session/elevation, recovery, key gating, protocol and practical validation remain open.
-  - [ ] D.6.5 – Personal rights and information access (next).
-  - [ ] D.6.6 – Succession and recovery.
+  - [x] D.6.5 – Personal rights and information access: conceptual investigation completed 2026-12-10; see GLOSSARY.md and TECHNICAL.md section 4. Prefer simple visibility controls, scoped processing restrictions, reciprocal cooperation, path-specific inherited protection and reversed stewardship with priority of valid lifetime wishes. Exact rule authority, legal/capacity requirements, eligibility, confirmation and practical validation remain open.
+  - [ ] D.6.6 – Succession and recovery (next).
   - [ ] D.6.7 – Cross-project cooperation.
   - [ ] D.6.8 – Technical roles, provisioning and resource isolation.
   - [ ] D.6.9 – Integrated conceptual review.
