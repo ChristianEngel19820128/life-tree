@@ -51,6 +51,8 @@ Partial test reports are valid. Unconfirmed test points are not automatically fa
 
 Use an equivalent text format when interactive controls are unavailable. A separate formal test report is not required for every minor change.
 
+Repository layout: reserve root source/ for actual applications. Keep application quality-assurance tests under tests/ in meaningful subdirectories when needed, and independent technical feasibility experiments under tests/experiments/ grouped by subject and individual experiment. Preserve completed standalone experiments with their own internal paths, configuration/dependency references and explicit execution scope. Do not mix archived experiment code with actual application source or automatically run database integration experiments. Do not add empty-directory placeholders merely to establish a planned structure.
+
 ## 4. Documentation
 
 | Document | Responsibility |

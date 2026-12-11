@@ -34,7 +34,7 @@ On 2026-12-03 the owner explicitly approved the successfully tested Windows refe
 | Waitress | 3.0.2 |
 | Database encoding | UTF8 |
 | Installation approach | Manual, documented |
-| Application dependencies | Reproducible versions in requirements-test.txt |
+| Application dependencies | Reference experiment snapshot in `tests/experiments/connectivity/postgresql19/requirements-test.txt` |
 
 The approved baseline is a tested development starting point, not a permanent version freeze. The maintenance and security update strategy above continues to apply. Evidence and limits are recorded in section 6. The approval of experimental dependency versions does not establish a binding application framework or production architecture. Linux compatibility, production readiness, final deployment mechanisms, and detailed update procedures remain open.
 
@@ -160,11 +160,14 @@ Extend the conceptual sample cases with T63–T70: protected invitation bound to
 
 ## 3. Existing prototype
 
-The existing file source/lifetree/app.py serves as a technical connectivity experiment between Python and PostgreSQL.
+The two completed technical connectivity experiments are preserved separately under `tests/experiments/connectivity/`:
 
-It does not establish a binding application architecture.
+- `postgresql16/`: original connectivity experiment, exact source snapshot from revision [481ec67](https://github.com/ChristianEngel19820128/life-tree/commit/481ec673c464ec3d1e8029416f3121c89b88fd6e), originally tested with PostgreSQL 16.4 and its reported local Python environment.
+- `postgresql19/`: later reference experiment with its own source, isolated and explicitly invoked integration tests, fixtures and dependency snapshot, preserved from revision [6bf0400](https://github.com/ChristianEngel19820128/life-tree/commit/6bf0400753af9f31684e23db893de2339c4d49c1).
 
-The technologies and implementation patterns used by this experiment must not automatically be treated as approved architectural decisions.
+Both experiments retain their original internal directory structure and file contents. Run any historical procedure from the corresponding experiment root, with its own verified environment and synthetic data; relative imports and module names are intentionally unchanged. The original PostgreSQL 16 experiment has no separately committed dependency snapshot; its observed environment is recorded in section 6. The PostgreSQL 19 dependency file belongs to that experiment, not the repository-wide application.
+
+The owner confirmed on 2026-12-11 that these completed experiments are historical feasibility evidence, not the implementation foundation of Life Tree or targets for further routine development. Their technologies and patterns do not establish a binding application architecture. The approved development version strategy and earlier verified results remain distinct from the archived experiment source. The root `source/` area is reserved for actual applications. No empty directory placeholders are required.
 
 ## 4. Security requirements
 
@@ -936,7 +939,7 @@ Real genealogical data used for private local investigations must not be committ
 
 The owner authorized reusable synthetic fixtures, isolated application tests with unittest and the Flask test client, a separate PostgreSQL test database and role, guarded integration tests, and reproducible test and manual acceptance procedures. No new Python dependencies or domain model changes are required.
 
-The shared fixtures in tests/support.py cover seven synthetic names (including the four C.1 names, an apostrophe, sharp s and CJK characters) and literal HTML markup. These are technical inputs, not a normative name-validation policy. The isolated suite exercises connection configuration, route behavior, whitespace and invalid input, CSRF, escaping and error handling without a running database. It also checks the integration target identity guard. The integration suite is deliberately in tests/integration without an __init__.py; ordinary discovery under tests does not run it. Explicit discovery under tests/integration is required.
+Within the PostgreSQL 19 experiment root, the shared fixtures in tests/support.py cover seven synthetic names (including the four C.1 names, an apostrophe, sharp s and CJK characters) and literal HTML markup. These are technical inputs, not a normative name-validation policy. The isolated suite exercises connection configuration, route behavior, whitespace and invalid input, CSRF, escaping and error handling without a running database. It also checks the integration target identity guard. The integration suite is deliberately in tests/integration without an __init__.py; ordinary discovery under tests does not run it. Explicit discovery under tests/integration is required.
 
 #### Dedicated test database setup (one-time, Windows reference)
 
@@ -970,7 +973,7 @@ Use a separate password entered interactively with the psql password command. Do
 
 #### Repeatable test execution
 
-From the repository root in the approved Windows virtual environment:
+From the PostgreSQL 19 experiment root (`tests/experiments/connectivity/postgresql19/`) in its approved Windows virtual environment. From the repository root, first enter that directory; create or select the correct local virtual environment there if needed. The commands below retain the original experiment-relative paths:
 
 ```powershell
 & ".\.venv\Scripts\python.exe" -m unittest discover -s tests -v
@@ -1012,7 +1015,7 @@ Approved common manual development setup concept (2026-12-03; Linux-specific com
 1. Record OS release, CPU architecture, source revision, interpreter, server and dependency versions. Select an upstream-supported OS for future operating validation. Check port availability and preserve existing services/data.
 2. Install the verified Python and PostgreSQL versions from appropriate trusted sources. Create a separate PostgreSQL cluster/data directory with UTF8, restricted service-account permissions, IPv4 loopback on port 5433 and SCRAM password authentication for the test TCP connections. Inspect effective settings and pg_hba_file_rules; do not weaken existing Unix socket authentication or other cluster settings. Linux package-managed configuration and service paths vary. Existing reference Windows directory ACLs remain an open production issue.
 3. Create lifetree_dev and lifetree_test with separate limited logins and the experimental person table as documented above. Provision with an administrator only; the application runs unprivileged. Keep the two databases synthetic and the automated test table empty. No external listeners or firewall forwarding.
-4. Obtain the same repository revision and create .venv using the verified interpreter; for Linux the illustrative commands from the repository root are:
+4. Obtain the same repository revision, enter `tests/experiments/connectivity/postgresql19/` and create .venv using the verified interpreter; for Linux the illustrative commands from this experiment root are:
 
 ```bash
 python3.15 --version
@@ -1025,11 +1028,15 @@ python3.15 -m venv .venv
 Continue only after confirming the intended interpreter and dependency versions. Use the existing Windows Scripts paths on Windows. The Linux commands are proposed and unexecuted.
 
 5. Run the separate guarded integration suite with a temporarily provided LIFETREE_TEST_PASSWORD, using the existing command with .venv/bin/python on Linux. Keep passwords out of command history and source control. The current guard requires the exact test database, role, loopback address and port 5433; do not relax it to accommodate a different setup.
-6. Start the experimental application from the repository root as the normal user with explicit PGHOST=127.0.0.1, PGPORT=5433, PGDATABASE=lifetree_dev and PGUSER=lifetree_dev_app, plus a temporarily provided PGPASSWORD. Use .venv/bin/waitress-serve --listen=127.0.0.1:5001 source.lifetree.app:app on Linux (Windows uses Scripts/waitress-serve.exe). Stop with Ctrl+C and remove the temporary credential environment variables. This is a local synthetic-data procedure, not an operating security or service-management design.
+6. Start the experimental application from the PostgreSQL 19 experiment root as the normal user with explicit PGHOST=127.0.0.1, PGPORT=5433, PGDATABASE=lifetree_dev and PGUSER=lifetree_dev_app, plus a temporarily provided PGPASSWORD. Use .venv/bin/waitress-serve --listen=127.0.0.1:5001 source.lifetree.app:app on Linux (Windows uses Scripts/waitress-serve.exe). Stop with Ctrl+C and remove the temporary credential environment variables. This is a local synthetic-data procedure, not an operating security or service-management design.
 
 Later Linux acceptance: record the selected distribution, exact revision and versions; verify the separate cluster, listener bindings, TCP authentication and directory permissions; reproduce a fresh dependency install and pip check; require the full isolated and integration test suites to pass (currently 11 and 3) including rollback cleanup; repeat the eight C.1 browser checks and direct UTF8 database verification; record actual results, differences and failures. Revalidate the procedure for the repository revision available at that time. A colleague may assist but is not committed; CI remains an optional later investigation. No Linux pass or production readiness is claimed.
 
 Remaining prerequisites for actual deployment (not blockers for the current experiment): supported operating system and update process, final credential handling, threat model, authorization, encrypted data and backups, recovery, TLS/reverse proxy, network exposure and production file permissions. Service management, installers, packaging and automation remain open. On 2026-12-03 the owner accepted the investigation findings and the common cross-platform installation concept, explicitly deferred practical Linux verification, and approved completion of Phase C at the agreed scope. No Linux distribution or production deployment has been approved. The later Linux acceptance criteria above remain applicable, adjusted to the development revision at the time of testing.
+
+### Repository organization and archived connectivity experiments (D.7.1)
+
+Owner-confirmed repository preparation (2026-12-11): reserve root source/ for actual applications; keep independent technical experiments in topic- and experiment-specific subdirectories under tests/experiments/, separate from future application quality-assurance tests under tests/. Preserve each completed connectivity experiment's original relative source/test structure and exact committed contents, including the PostgreSQL 19 experiment-specific requirements-test.txt. Keep separate environments and explicit working directories; do not aggregate archived database integration suites into ordinary application test discovery. No empty directory placeholders or premature test categories required. The repository move is a structural preservation step, not adoption of either experiment as application code. Historical Phase C results refer to the original tested revisions. Recheck the relocated PostgreSQL 19 suite in the approved local environment (11 isolated and 3 explicitly invoked guarded integration tests); no need to rerun the original PostgreSQL 16 experiment merely to preserve its exact source. No post-relocation runtime result is recorded yet.
 
 ### Visualization performance
 
