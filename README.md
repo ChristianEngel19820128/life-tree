@@ -27,6 +27,8 @@ Privacy, security and responsible handling of genealogical information are funda
 | [PROJECT.md](PROJECT.md) | Project goals and domain principles |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terminology and detailed domain principles |
 | [TECHNICAL.md](TECHNICAL.md) | Technical foundations, decisions and findings |
+| [SECURITY-CONCEPT.md](SECURITY-CONCEPT.md) | Technical security concept and protection limits (initial structure) |
+| [SECURITY-GUIDE.md](SECURITY-GUIDE.md) | Security information for users and operators (initial structure) |
 | [TODO.md](TODO.md) | Planned work and open investigations |
 | [BACKLOG.md](BACKLOG.md) | Temporarily captured ideas and questions |
 | [HANDOFF.md](HANDOFF.md) | Development status and next work step |

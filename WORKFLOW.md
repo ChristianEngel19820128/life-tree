@@ -59,7 +59,9 @@ Use an equivalent text format when interactive controls are unavailable. A separ
 | WORKFLOW.md | Project-specific working conventions |
 | PROJECT.md | Project goals and domain requirements |
 | GLOSSARY.md | Domain terminology and detailed domain principles |
-| TECHNICAL.md | Technical specifications, decisions and findings |
+| TECHNICAL.md | Technical specifications, decisions and findings; existing security investigations until explicitly transferred |
+| SECURITY-CONCEPT.md | Technical security concept, evidence and protection limits; initially a documentation structure |
+| SECURITY-GUIDE.md | User- and operator-facing security guidance; initially a documentation structure |
 | HANDOFF.md | Current work context and next concrete step |
 | TODO.md | Planned work and open investigations |
 | BACKLOG.md | Temporarily captured ideas, recalled requirements and questions outside the current work package |
