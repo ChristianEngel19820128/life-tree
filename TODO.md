@@ -73,7 +73,11 @@ Deferred validation (not a prerequisite for Phase D):
 
   - [x] D.7.1 – Technical starting point and development dependencies: completed 2026-12-11 at conceptual preparation scope. Repository organization established; both connectivity archives preserved with exact Git blobs (8/8); owner declined repeat runtime tests. Local workspace reference and external dependency acquisition direction recorded in TECHNICAL.md sections 1 and 6. Carry forward cryptography and psycopg as investigation candidates, not production selections. Exact local setup, package versions, verified acquisition and runtime compatibility remain to be established for authorized experiments. No new implementation.
   - [x] D.7.2 – Scope and sequence of practical feasibility investigations: completed 2026-12-11 at planning scope. All E.1–E.8 scopes and integrated overlapping investigation stages agreed, including separate E.3 generation/population, reusable datasets, staged workload sizing and common experiment evidence. Existing PostgreSQL 19 reuse, controlled cleanup and non-public experiment schemas planned; actual target and safe reset prerequisites remain to be established before separately authorized execution. See TECHNICAL.md section 6. No experiments, cleanup or implementation authorized.
-  - [ ] D.7.3 – Scope of the first coherent protected implementation.
+  - [ ] D.7.3 – Scope and structural preparation of the first coherent protected implementation.
+    - [ ] D.7.3.1 – Functional scope of the first coherent protected application core; initial proposal discussed, not yet confirmed.
+    - [ ] D.7.3.2 – Cross-component software structure and dependency model; define before application implementation, see SOURCE-ARCHITECTURE.md.
+    - [x] D.7.3.3 – Initial source structural principles: owner confirmed 2026-12-11, including responsibility-driven decomposition, readable sequential orchestration, semantic rather than syntactic reuse, replaceability and review indicators rather than rigid size limits. See SOURCE-ARCHITECTURE.md; evolve through justified joint decisions.
+    - [ ] D.7.3.4 – Integrated review of functional scope and source architecture.
   - [ ] D.7.4 – Verification methods and acceptance criteria.
   - [ ] D.7.5 – Integrated development planning and Phase D closure. Review documentation and repository consistency, then propose the verified develop revision as a reference state for main. A merge requires separate explicit owner approval; no production release implied.
 

@@ -62,6 +62,7 @@ Repository layout: reserve root source/ for actual applications. Keep applicatio
 | PROJECT.md | Project goals and domain requirements |
 | GLOSSARY.md | Domain terminology and detailed domain principles |
 | TECHNICAL.md | Technical specifications, decisions and findings; existing security investigations until explicitly transferred |
+| SOURCE-ARCHITECTURE.md | Long-term source organization, component boundaries and structural design principles |
 | SECURITY-CONCEPT.md | Technical security concept, evidence and protection limits; initially a documentation structure |
 | SECURITY-GUIDE.md | User- and operator-facing security guidance; initially a documentation structure |
 | HANDOFF.md | Current work context and next concrete step |
