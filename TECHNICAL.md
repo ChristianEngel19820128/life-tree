@@ -674,6 +674,24 @@ Integrated D.6.9 limitations summary (investigation status): protected repositor
 
 For subsequent D.7 validation, link limitations to affected assets, adversary/deployment assumptions, concrete controls, evidence, residual risk and an explicit acceptance decision. Communicate user-relevant limitations, operator prerequisites and responsibility, observable check scope/status, required responses and recovery consequences in proportionate language. Distinguish a future release-specific security guide from the technical investigation record; neither a guide nor a warning acknowledgement substitutes for mandatory protection or validation. The initial standalone document structures establish documentation coverage only; no new security protocol, implementation, executed test or residual-risk acceptance.
 
+### Integrated authorization and security architecture review (D.6.9)
+
+The owner accepted completion of D.6.1–D.6.9 on 2026-12-11 at conceptual investigation scope. Review the existing requirements and candidates in sections 2, 4 and 5 together with PROJECT.md and GLOSSARY.md. No fundamental conceptual contradiction requiring rejection of the preferred investigation basis was identified. This is not a proof of feasible key/authority bootstrapping, independent protection boundaries, correctness, performance or acceptable residual risk.
+
+Retain the distinction between account authentication and unlocking, organizational and operational authority, personal protection and actual processing prohibitions, technical object availability, permitted key reachability, PostgreSQL task privileges and currentness of the relevant state. Preferred directions include personal entry-key bootstrap, verified authoritative rule sources and on-demand effective permissions, bounded context/key reuse, logically scoped security zones and independently protected state reference candidates, controlled grouped saves, shared technical LOGIN with per-step functional roles, and simple private operation. Ordinary observation and administrative processing remain separate; no routine operator entitlement or universal operator decryption key. Apply relevant currentness and authorization checks before protected processing, at appropriate bounded job checkpoints and before commit or result release, coordinating concurrent revocation and security-state transitions. Invalidate affected contexts, keys, cached rules, search/reference structures, staged work and cooperation plans without needlessly invalidating unrelated valid components. No deferred enforcement of processing prohibitions or stale-result release. The security-zone and state-reference candidates must not allow mixed stale states or omitted rules; no finalized checkpoint or generation scheme.
+
+D.7 must select a small coherent initial scope and proportionate validation plan, reusing D.5.10 and the one-to-two-concurrent-user private workload assumption. Carry forward the following interdependent validation gates, as applicable to the selected scope:
+
+- Account/authority bootstrap, authentic key binding, enrollment and scoped provisioning, including absent participants and failure cases; no circular key dependency or unauthorized grant.
+- Key reachability and context separation, authorized processing and minimal usable-key/plaintext exposure, revocation and recovery; verify what is application-enforced versus independently protected.
+- Complete and current authorized search/direct access and result semantics, permitted precision, indirect disclosure and relationship traversal, including paired restricted-data cases, stale indices and changed rights.
+- Grouped persistence, independent objects and provenance, affected-zone/index consistency, current authorization at commit, role transitions, transaction rollback, retries and project isolation.
+- Authenticity, rule completeness and currentness, independently protected reference assumptions, interrupted transitions, restoration without reinstating withdrawn rights and necessary recovery coverage.
+- Observable configuration, input/session/SQL/process protections, operator/runtime trust limitations and actual threat-specific evidence; no claim of immunity to a hostile privileged host.
+- Representative interactive use, bounded resources, latency and security-component costs, with larger datasets and parallel/multi-project load as separate staged investigations.
+
+Record affected assets, adversary/deployment assumptions, concrete controls, evidence, remaining limitations and explicit risk decisions before approving applicable use. Establish fail-closed behavior and safe recovery for unverified mandatory protections; do not infer acceptance from conceptual closure. Distinguish initial synthetic feasibility experiments from a usable protected implementation and later release readiness. The new SECURITY-CONCEPT.md and SECURITY-GUIDE.md are initial outlines, to be elaborated as decisions/evidence mature, with user-facing guidance ultimately in English and German. No technical implementation, executed test, production mechanism selection, numeric performance target, deployment approval or residual-risk acceptance follows from D.6 closure.
+
 ## 5. Searchability of encrypted information
 
 Encrypted genealogical information must remain meaningfully searchable using SQL-based queries in PostgreSQL.
@@ -1021,7 +1039,7 @@ Prior performance experimentation in game development motivates investigating da
 
 ## 7. Architecture status
 
-D.2–D.5 are complete at their conceptual investigation scopes; the integrated domain-model review is recorded in section 2, the threat-model and cryptographic architecture reviews in section 4 and the search review and practical investigation plan in section 5. Installation-wide scalability is an open cross-cutting investigation in section 5, not a confirmed capacity. Concrete architecture, technical enforcement, measured feasibility and residual-risk assessment remain open and must be revisited against D.6–D.7 findings. The following areas remain open:
+D.2–D.6 are complete at their conceptual investigation scopes; the integrated domain-model review is recorded in section 2, the threat-model, cryptographic architecture and integrated authorization reviews in section 4 and the search review and practical investigation plan in section 5. Installation-wide scalability is an open cross-cutting investigation in section 5, not a confirmed capacity. Concrete architecture, technical enforcement, measured feasibility and residual-risk assessment remain open and must be revisited against D.7 and subsequent practical findings. The following areas remain open:
 
 - Application architecture
 - Database schema and domain model
