@@ -50,4 +50,6 @@ Provide applicable reporting channels, guidance for suspected compromise and the
 
 Identify the Life Tree release, supported deployment conditions, guide revision and relevant limitations. Update this guide when verified protection, required configuration, recovery procedures or material risks change.
 
+The completed user-facing guide is to be available in English and German in accordance with [WORKFLOW.md](WORKFLOW.md#7-language). Additional languages and the eventual localization structure remain open. No translation is required for this initial outline.
+
 The guide explains applicable protection and responsibilities; it does not replace mandatory technical safeguards, an assessment of residual risks or legal obligations. Unimplemented features and unverified assumptions must remain clearly identified.

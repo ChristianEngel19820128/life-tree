@@ -114,3 +114,5 @@ Process improvements require joint agreement. No routine formal review is requir
 Use German for collaborative discussions, Space content, internal defect investigations and developer test reports.
 
 Use English for key repository documents, source code identifiers, comments, commit messages, public setup guides and public defect reports.
+
+User-facing documentation must ultimately also be available in German alongside English. This initially applies to SECURITY-GUIDE.md (including its operator-facing guidance) and extends to future user-facing documents as appropriate. Additional languages may be supported later; no further language is mandatory at present. Translate and maintain the applicable content consistently, including security limitations, prerequisites and release applicability. The timing of translations, localized file names, directory structure and translation workflow remain open until needed. Initial English documentation structures and development-stage drafts do not require immediate translation. Technical development documentation continues to follow the English-language convention above.
