@@ -1042,6 +1042,36 @@ The owner raised removal of the archived PostgreSQL 19 source/lifetree/app.py. S
 
 Local workspace direction confirmed by the owner (2026-12-11): retain C:\python\ as the Windows working root. The existing life-tree and life-tree-dev directories are reported historical local experiment environments; their actual contents, paths of the current Git working copy and local configuration have not been independently inspected. Investigate separate local environments for actual application development and future standalone experiments, distinct from repository source and from each other as necessary, including interpreter/dependencies, database targets, local credentials, runtime data and configuration. Prefer avoiding unnecessary source copies and preserving reproducibility. Exact directory layout, working-copy location, database allocation and migration/reuse of existing local environments remain open. No local files or databases moved or changed.
 
+### Local workspace and storage-location reference (D.7.1)
+
+Owner-confirmed documentation direction (2026-12-11): maintain an accessible reference for future working contexts that identifies repository and local storage locations, their purposes and the environments in which individual experiments and application development are executed. Extend this reference as locations are agreed or actually established, rather than relying on chat history. Keep repository paths distinct from local runtime paths; explicitly distinguish planned, owner-reported and verified locations. Do not infer the contents of a directory from its name.
+
+| Location | Purpose | Status |
+| --- | --- | --- |
+| Repository root `source/` | Actual application source | Agreed allocation; currently no application files |
+| Repository root `tests/` | Application quality-assurance tests, grouped as needed | Agreed allocation |
+| `tests/experiments/` | Independent feasibility experiments, organized by topic and experiment | Agreed; connectivity archives present |
+| `tests/experiments/connectivity/postgresql16/` | Original connectivity archive | Repository verified |
+| `tests/experiments/connectivity/postgresql19/` | Second connectivity archive, including its own tests and dependency snapshot | Repository verified |
+| `C:\python\` | Windows local working root | Owner confirmed |
+| `C:\python\life-tree\` | Historical first local experiment environment | Owner reported; contents not independently inspected |
+| `C:\python\life-tree-dev\` | Historical second local experiment environment | Owner reported; contents not independently inspected |
+| `C:\python\life-tree-workspace\repository\` | Candidate shared local Git working copy | Proposed only; actual checkout location not verified |
+| `C:\python\life-tree-workspace\development\` | Candidate actual application development runtime environment | Proposed only |
+| `C:\python\life-tree-workspace\experiments\` | Candidate separate future experiment runtime environments | Proposed only; create individual environments as needed |
+
+The candidate workspace names illustrate the agreed separation, not a finalized directory layout or authorization to move existing files. No local folders are created by this documentation. A future Linux workspace is to be documented when applicable; Windows paths do not define production deployment paths.
+
+For each active experiment or application development/test environment, record the relevant information when available:
+
+- Purpose, repository-relative source/test location and local working-copy path; branch/revision used for execution.
+- Local execution working directory, interpreter or virtual-environment location and applicable dependency definition; approved and actually tested versions.
+- Database instance/cluster identifier, host, port, database and technical role as necessary to distinguish authorized targets; distinguish development, experimental, automated test and production environments.
+- Locations or agreed conventions for local configuration, credential storage (references only), runtime data, generated synthetic datasets, logs, backups and other artifacts where relevant.
+- Relevant startup and test commands, execution prerequisites, target safeguards and verification status; link historical or current results to the tested revision.
+
+Maintain only necessary non-secret information in the repository. Never record actual passwords, usable keys, private genealogical data or sensitive machine-specific details unsuitable for publication. Keep private operational details locally where required and document only their purpose or safe reference in the shared specification. Verify the actual working directory, revision, interpreter and authorized database target before executing a test; a documented path is not by itself proof of the current environment. Update this reference on establishment, relocation or retirement of relevant environments. HANDOFF.md should point to this reference rather than duplicate the inventory.
+
 ### Visualization performance
 
 If optional 3D family tree visualization is approved following investigation, interactive navigation should remain smooth on representative target devices for the supported graph sizes. Evaluate rendering performance, frame timing, responsiveness and memory use with representative synthetic genealogical networks. Concrete performance thresholds, device classes and rendering technology remain open.
