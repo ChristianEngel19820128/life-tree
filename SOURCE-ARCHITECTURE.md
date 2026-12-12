@@ -1,6 +1,6 @@
 # Life Tree – Source Architecture and Structural Principles
 
-**Status:** Initial structural principles confirmed by the project owner on 2026-12-11. The concrete cross-component architecture, dependency model and first application-core scope remain under development (D.7.3). No implementation or physical package layout is approved by this document.
+**Status:** Initial structural principles confirmed by the project owner on 2026-12-11. The top-level logical component model was confirmed on 2026-12-12. Internal capabilities, detailed interfaces/dependencies, physical source organization and first application-core scope remain under development (D.7.3). No implementation or physical package layout is approved by this document.
 
 ## 1. Purpose and design objectives
 
@@ -10,7 +10,7 @@ This document defines source organization and structural design principles, not 
 
 ## 2. Application structure and architectural boundaries
 
-The application coordinates cooperating components with distinct domain or technical responsibilities. Separate presentation, application orchestration, domain processing, protected persistence and security capabilities according to their actual responsibilities. The eventual component catalogue and permitted dependency directions will be developed in D.7.3.2; the above distinction is not a mandatory layered framework or deployment topology.
+The application coordinates cooperating components with distinct domain or technical responsibilities. Separate presentation, application orchestration, domain processing, protected persistence and security capabilities according to their actual responsibilities. The confirmed top-level component catalogue and initial dependency direction are recorded in section 11; detailed dependency boundaries remain D.7.3.2 work. These distinctions are not a mandatory layered framework or deployment topology.
 
 Retain the existing repository allocation: actual application source under source/, quality-assurance tests under tests/, independent feasibility experiments under tests/experiments/. Apply the principles proportionately to new experiments without imposing a production package hierarchy on small isolated tests. Do not restructure historical experiments merely to conform.
 
@@ -77,4 +77,29 @@ Design units and subunits so meaningful behavior can be verified independently w
 
 The structure should grow with actual responsibilities. Do not pre-create all prospective packages, classes or interfaces. Treat size, nesting, duplication, cross-component imports and expanding helper parameter lists as review signals, not mechanical acceptance limits. Review whether a change preserves a readable operation sequence, coherent responsibilities, independent evolution, clear interfaces and necessary protection boundaries. Prefer small coherent changes and evidence-driven refactoring under the existing authorization rules.
 
-The concrete component and dependency model remains the next architectural task. Record confirmed structural decisions here rather than duplicating technical specifications. Revisit the principles when practical experience provides a justified reason, with joint agreement for material changes.
+Refine the confirmed top-level component model through internal capability boundaries, interfaces and dependencies, physical organization and integrated workflow review before application implementation. Record confirmed structural decisions here rather than duplicating technical specifications. Revisit the principles when practical experience provides a justified reason, with joint agreement for material changes.
+
+## 11. Top-level logical component model
+
+Owner confirmed 2026-12-12 (D.7.3.2). Derive the application structure from interaction, application processing and technical operation responsibilities. Prefer a simple deployment for private use; these logical groups and components do not prescribe separate services, processes, packages or physical layers. The following English names are working identifiers for the confirmed responsibility model.
+
+| Component | Primary responsibility |
+| --- | --- |
+| presentation | User interaction and presentation, including browser visualization of authorized display data |
+| application | Coordination of complete application operations through purpose-specific units |
+| identity | Account identities, authentication, registered devices and sessions |
+| project | Project organization, participation and organizational responsibility |
+| authorization | Derivation and enforcement of current permitted processing and disclosure |
+| cryptography | Cryptographic operations and authenticated protected formats |
+| key_management | Key identities, authorized resolution/provisioning and lifecycle |
+| genealogy | Genealogical information, independent assertions, relationships, sources and network semantics |
+| search | Search interpretation, candidate selection and derived search structures |
+| persistence | Controlled technical database access, connection/role lifecycle and transaction mechanisms |
+| consistency | Integrity, completeness, currentness and consistent state transitions |
+| operations | Technical operation, resource management and maintenance |
+
+Application orchestration expresses meaningful steps in sequence and delegates to responsible capabilities rather than accumulating their implementation. Examples include account/project access, person management, genealogical search, family-tree preparation, project administration and system administration. A tree-view operation establishes and verifies a project context, determines the permitted network scope and display profile, resolves authorized relationships, retrieves necessary permitted values and validates release. A grouped person save prepares and validates changes, coordinates protected object/reference/index and state updates within the required consistency boundary, and reports only a verified outcome. These are illustrative logical operations, not fixed function signatures, transaction protocols or sufficient security implementations. Apply necessary checks before each affected processing step, not merely at final release.
+
+Initial dependency principles: presentation invokes defined application interfaces; application coordinates purpose-specific capabilities; components access other capabilities through bounded explicit contracts; cryptographic primitives and technical persistence mechanisms do not depend on genealogy or application workflows; backend processing does not depend on browser rendering. Keep domain-specific repository semantics with their responsible components, sharing only controlled technical persistence mechanisms where justified. Distinguish identity from authorization, cryptographic primitives from key lifecycle/authority, genealogy semantics from search access paths and technical transaction mechanisms from consistency policy. Avoid a universal repository, generic helper collection or all-capability context object. Assign shared types to their genuine responsible owner; pass minimal explicit context and capabilities. Resolve authority/key/currentness bootstrap dependencies through separately validated bounded entry paths, never a general authorization bypass. The detailed static dependency graph, contracts, permitted runtime capabilities and bootstrap protocol remain open; logical module boundaries alone are not security isolation. Reuse existing TECHNICAL.md and SECURITY-CONCEPT.md requirements rather than redefining them here.
+
+Next refine internal units/capabilities and ownership boundaries, then interfaces and dependency directions, derive proportionate physical organization, and review against representative complete workflows. Do not pre-create all prospective units or equate this long-term responsibility model with the first application increment. No implementation authorized.
