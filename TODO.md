@@ -79,6 +79,13 @@ Deferred validation (not a prerequisite for Phase D):
     - [x] D.7.3.3 – Initial source structural principles: owner confirmed 2026-12-11, including responsibility-driven decomposition, readable sequential orchestration, semantic rather than syntactic reuse, replaceability and review indicators rather than rigid size limits. See SOURCE-ARCHITECTURE.md; evolve through justified joint decisions.
     - [x] D.7.3.4 – Integrated review of functional scope and source architecture: completed 2026-12-12 at planning scope; five increments mapped to component responsibilities and relevant investigations, register-first information access, evidence-based experiment code reuse and safeguards throughout confirmed. See TECHNICAL.md section 6. No implementation or practical validation.
   - [ ] D.7.4 – Verification methods and acceptance criteria.
+    - [x] D.7.4.1 – Common verification and evaluation model: confirmed 2026-12-12 at planning scope, see TECHNICAL.md section 6.
+    - [ ] D.7.4.2 – Functional correctness and completeness.
+    - [ ] D.7.4.3 – Protection and authorization processing.
+    - [ ] D.7.4.4 – Consistency, failure handling and recovery.
+    - [ ] D.7.4.5 – Performance and resource requirements.
+    - [ ] D.7.4.6 – Source quality and structural suitability.
+    - [ ] D.7.4.7 – Integrated acceptance and release criteria.
   - [ ] D.7.5 – Integrated development planning and Phase D closure. Review documentation and repository consistency, then propose the verified develop revision as a reference state for main. A merge requires separate explicit owner approval; no production release implied.
 
 ## Planning principles
