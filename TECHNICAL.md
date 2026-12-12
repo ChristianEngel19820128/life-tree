@@ -1136,6 +1136,22 @@ Owner addition (2026-12-12): include an independent person register before searc
 
 Defer comprehensive protected file transfer/storage (retain domain associations and structural extension points), complex search grammar, advanced 2D/optional 3D visualization, project cooperation/consolidation, full discussion boards, standard interchange, full guided setup/administration and larger/public service deployment. Deferral is functional, not a waiver of protections for implemented features. Proposed staged build direction confirmed: I protected technical core; II protected account/project access; III protected genealogical objects and grouped persistence; IV register first, then search, details/navigation and minimal UI; V integrated authority-change, recovery and overall verification. Applicable checks accompany every increment; later integration does not postpone mandatory safeguards. The register may initially link to a minimal authorized person record as its usable direct-access target. Exact sequencing with E.1–E.8 remains D.7.5 work; no need to finish all experiments first, and no experimental code automatically adopted. D.7.4 defines evidence and acceptance gates. No implementation, measured feasibility, release readiness or residual-risk acceptance established.
 
+### Integrated application-core planning review (D.7.3.4)
+
+Owner confirmed closure of D.7.3 on 2026-12-12 at conceptual planning scope. Review the agreed functional core above with SOURCE-ARCHITECTURE.md (D.7.3.2–3), the existing protection requirements and E.1–E.8. No fundamental inconsistency requiring reopening an agreed package was identified. The following cross-reference is a non-exclusive development orientation, not a binding experiment schedule or permission to implement:
+
+| Application increment | Principal component responsibilities | Particularly relevant investigations |
+| --- | --- | --- |
+| I – Protected technical core | cryptography, persistence, key_management, consistency | E.1, E.2, E.4, E.7 |
+| II – Protected account/project access | identity, project, authorization, key_management | E.2, E.6, E.7 |
+| III – Genealogical information core | genealogy, application, persistence | E.3, E.4, E.6, E.7 |
+| IV – Information processing and minimal interface | application, genealogy, search, presentation | E.3, E.5, E.6, E.8 |
+| V – Integrated protection and recovery | cooperation of all components | E.2, E.6, E.7, E.8 |
+
+Apply all relevant protection, correctness, currentness and recovery prerequisites throughout; increment V does not defer mandatory safeguards. Develop purpose-specific usable capabilities across component boundaries rather than implement every theoretical unit first. In increment IV, start with authorized person enumeration, count, compact register and minimal direct person-record access, then integrate search, relationship navigation and simple network representation. Independently validate register/search/network semantics and completeness, including isolated persons and restricted information. Keep optional later appearance enhancements (BL-024) separate.
+
+Experiments establish evidence under controlled conditions, not production readiness or automatic source adoption. Reuse experimental code only after checking suitability, protection, error handling, responsibility boundaries, maintainability and integration; neither mandatory rewriting nor automatic copying. Keep experiments independent of application code where appropriate. D.7.4 defines verification methods and acceptance criteria; D.7.5 integrates the evidence-dependent investigation/development sequence and phase closure. Concrete interfaces, package details, algorithms, transaction/authorization protocols, measured feasibility and residual risks remain open. No experiment, cleanup, application implementation, actual-data processing, public deployment or merge authorized by this planning closure.
+
 ### Visualization performance
 
 If optional 3D family tree visualization is approved following investigation, interactive navigation should remain smooth on representative target devices for the supported graph sizes. Evaluate rendering performance, frame timing, responsiveness and memory use with representative synthetic genealogical networks. Concrete performance thresholds, device classes and rendering technology remain open.
