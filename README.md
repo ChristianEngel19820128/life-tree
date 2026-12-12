@@ -6,7 +6,7 @@ Life Tree is a genealogy software project designed to record, manage, investigat
 
 Life Tree is in an early stage of development.
 
-The project requirements, technical inventory, conceptual domain and security foundations, source architecture and initial development and verification plans have been established. The final review of this planning reference is in progress. Practical feasibility investigations and application implementation remain ahead.
+The project requirements, technical inventory, conceptual domain and security foundations, source architecture and initial development and verification plans have been established. The conceptual planning and documentary review of Phase D are complete; the reference merge remains subject to explicit approval. Practical feasibility investigations and application implementation remain ahead.
 
 No production-ready application is available yet.
 

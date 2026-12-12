@@ -27,6 +27,7 @@ This glossary defines domain terms and records the confirmed detailed domain pri
 - [Person–user association](#personuser-association)
 - [Preferred statement](#preferred-statement)
 - [Project](#project)
+- [Project access recovery](#project-access-recovery)
 - [Project administrator](#project-administrator)
 - [Project responsible person](#project-responsible-person)
 - [Project role](#project-role)
