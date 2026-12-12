@@ -82,7 +82,7 @@ Deferred validation (not a prerequisite for Phase D):
     - [x] D.7.4.1 – Common verification and evaluation model: confirmed 2026-12-12 at planning scope, see TECHNICAL.md section 6.
     - [x] D.7.4.2 – Functional correctness and completeness: confirmed 2026-12-12 at planning scope; independent reference identities/semantics and zero defined-case discrepancies, register/search/network and protected representations. See TECHNICAL.md section 6. Unnamed/hypothesized person creation is an open domain investigation, not a selected policy or implementation commitment.
     - [x] D.7.4.3 – Protection and authorization processing: confirmed 2026-12-12 at planning scope; threat-scoped positive/negative, paired disclosure, revocation and isolation checks and zero observed defined-case violations. See TECHNICAL.md section 6. Additional project-specific table coding remains an open defense-in-depth investigation.
-    - [ ] D.7.4.4 – Consistency, failure handling and recovery.
+    - [x] D.7.4.4 – Consistency, failure handling and recovery: confirmed 2026-12-12 at planning scope; grouped saves, concurrent conflicts, idempotent retry candidates, currentness, controlled fault injection, scoped failure containment and protected restoration. See TECHNICAL.md section 6. No selected final protocol or executed tests.
     - [ ] D.7.4.5 – Performance and resource requirements.
     - [ ] D.7.4.6 – Source quality and structural suitability.
     - [ ] D.7.4.7 – Integrated acceptance and release criteria.
