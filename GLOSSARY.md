@@ -55,7 +55,7 @@ An independent genealogical object representing a real-world person within a pro
 
 - **Principles:** A person can exist independently of known family relationships. Each project maintains its own person objects. Independent representations of the same real-world person in different projects are intentional.
 - **Distinction:** A person is not necessarily a user of the application. Cross-project consolidation of information does not merge the independent person objects into a single global object.
-- **Open questions:** Minimum information, identification, duplicate detection and consolidation within a project.
+- **Open questions:** Minimum information, identification, duplicate detection and consolidation within a project. Owner-requested investigation (2026-12-12): whether and under what conditions to create unnamed or hypothetical person objects, e.g. ancestors of known grandparents. Distinguish an individual whose existence is supported but identity/details are unknown, a hypothesis with uncertain existence or relationship/identity, and a purely presentational empty ancestry position. Preserve uncertainty and provenance; do not treat a graphical placeholder or a presumed relationship as an established historical fact or infer authority from it. See TECHNICAL.md D.7.4.2. No final minimum-data or creation policy selected.
 - **References:** [PROJECT.md](PROJECT.md), sections 3–4; F09, F10, F15.
 
 ### Real-world person

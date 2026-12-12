@@ -80,7 +80,7 @@ Deferred validation (not a prerequisite for Phase D):
     - [x] D.7.3.4 – Integrated review of functional scope and source architecture: completed 2026-12-12 at planning scope; five increments mapped to component responsibilities and relevant investigations, register-first information access, evidence-based experiment code reuse and safeguards throughout confirmed. See TECHNICAL.md section 6. No implementation or practical validation.
   - [ ] D.7.4 – Verification methods and acceptance criteria.
     - [x] D.7.4.1 – Common verification and evaluation model: confirmed 2026-12-12 at planning scope, see TECHNICAL.md section 6.
-    - [ ] D.7.4.2 – Functional correctness and completeness.
+    - [x] D.7.4.2 – Functional correctness and completeness: confirmed 2026-12-12 at planning scope; independent reference identities/semantics and zero defined-case discrepancies, register/search/network and protected representations. See TECHNICAL.md section 6. Unnamed/hypothesized person creation is an open domain investigation, not a selected policy or implementation commitment.
     - [ ] D.7.4.3 – Protection and authorization processing.
     - [ ] D.7.4.4 – Consistency, failure handling and recovery.
     - [ ] D.7.4.5 – Performance and resource requirements.
