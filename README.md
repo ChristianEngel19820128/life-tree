@@ -6,7 +6,7 @@ Life Tree is a genealogy software project designed to record, manage, investigat
 
 Life Tree is in an early stage of development.
 
-The initial consolidation of project requirements, technical foundations and development processes is complete. Detailed domain modeling, technical inventory and feasibility investigations remain ahead.
+The project requirements, technical inventory, conceptual domain and security foundations, source architecture and initial development and verification plans have been established. The final review of this planning reference is in progress. Practical feasibility investigations and application implementation remain ahead.
 
 No production-ready application is available yet.
 
@@ -14,7 +14,7 @@ No production-ready application is available yet.
 
 Life Tree is intended to be self-hosted.
 
-The repository provides the application source code, project documentation and, in the future, installation and configuration guidance.
+The repository currently contains project documentation and archived connectivity experiments. Application source code and applicable installation and configuration guidance will be added as development progresses.
 
 Privacy, security and responsible handling of genealogical information are fundamental project principles.
 
@@ -27,6 +27,7 @@ Privacy, security and responsible handling of genealogical information are funda
 | [PROJECT.md](PROJECT.md) | Project goals and domain principles |
 | [GLOSSARY.md](GLOSSARY.md) | Domain terminology and detailed domain principles |
 | [TECHNICAL.md](TECHNICAL.md) | Technical foundations, decisions and findings |
+| [SOURCE-ARCHITECTURE.md](SOURCE-ARCHITECTURE.md) | Source structure, component responsibilities and quality principles |
 | [SECURITY-CONCEPT.md](SECURITY-CONCEPT.md) | Technical security concept and protection limits (initial structure) |
 | [SECURITY-GUIDE.md](SECURITY-GUIDE.md) | Security information for users and operators (initial structure) |
 | [TODO.md](TODO.md) | Planned work and open investigations |
@@ -37,7 +38,7 @@ Privacy, security and responsible handling of genealogical information are funda
 
 Development follows the working rules defined in AGENTS.md.
 
-Active development takes place on the develop branch.
+Active development takes place on `develop`. The `main` branch represents explicitly approved, completed and verified work states within their declared scope, not necessarily production releases.
 
 ## License
 
